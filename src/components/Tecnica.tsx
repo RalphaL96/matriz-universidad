@@ -116,7 +116,7 @@ function cell(tec: T, X: number, Y: number, s: number, tt: number, sh: Shade, fl
     ? `M${h} 0 A${h} ${h} 0 0 1 0 ${h} M${s} ${h} A${h} ${h} 0 0 0 ${h} ${s}`
     : `M${h} 0 A${h} ${h} 0 0 0 ${s} ${h} M0 ${h} A${h} ${h} 0 0 1 ${h} ${s}`;
   return (
-    <svg key={k} x={X} y={Y} width={s} height={s} overflow="hidden">
+    <svg key={k} x={X} y={Y} width={s} height={s} overflow="hidden" role="presentation">
       <path d={d} stroke={sh.base} strokeWidth={w} fill="none" />
     </svg>
   );

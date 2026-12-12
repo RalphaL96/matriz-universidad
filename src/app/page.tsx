@@ -31,9 +31,9 @@ export default function Home() {
               <Link key={f.id} href={`/facultades/${f.id}`} style={{ display: "block" }}>
                 <p className="mo mut" style={{ fontSize: 11, marginBottom: 12 }}>{f.n} · {f.carreras.length} carreras · piso {f.piso}</p>
                 <Tecnica tec={f.tec} color={f.color} cols={7} rows={10} seed={i + 3} style={{ width: "100%", aspectRatio: "7/10", display: "block" }} />
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", borderTop: "1px solid rgba(255,255,255,.35)", marginTop: 12, paddingTop: 12 }}>
-                  <span className="sc" style={{ fontSize: 30 }}>{f.nombre}</span>
-                  <span className="mo" style={{ color: f.color }}>{f.verbo} →</span>
+                <div style={{ display: "flex", flexWrap: "wrap", columnGap: 12, rowGap: 4, justifyContent: "space-between", alignItems: "baseline", borderTop: "1px solid rgba(255,255,255,.35)", marginTop: 12, paddingTop: 12 }}>
+                  <span className="sc" style={{ fontSize: "clamp(22px, 2.2vw, 30px)" }}>{f.nombre}</span>
+                  <span className="mo" style={{ color: f.color, whiteSpace: "nowrap" }}>{f.verbo} →</span>
                 </div>
               </Link>
             ))}
