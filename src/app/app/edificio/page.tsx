@@ -26,7 +26,8 @@ export default function Edificio() {
   return (
     <main style={{ padding: "52px 20px 24px" }}>
       <h1 className="sa" style={{ fontSize: 40 }}>Edificio</h1>
-      <p className="mo mut" style={{ fontSize: 10.5, marginTop: 8 }}>Ir a · {P.salas[dest]} {code(dest)}</p>
+      <Link href="/app/ruta" className="btn btn-ink" style={{ width: "100%", marginTop: 14 }}><span>Ir a mi próxima clase · mapa 3D</span><span>→</span></Link>
+      <p className="mo mut" style={{ fontSize: 10.5, marginTop: 14 }}>Ir a · {P.salas[dest]} {code(dest)}</p>
       <div role="tablist" aria-label="Piso" style={{ display: "flex", border: "1px solid var(--ink)", marginTop: 14 }}>
         {PISOS.map((p) => (
           <button key={p.id} role="tab" aria-selected={piso === p.id} onClick={() => { setPiso(p.id); setDest(0); }} className="mo"
