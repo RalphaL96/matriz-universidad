@@ -51,7 +51,8 @@ export default function Hoy() {
         <div className="mo mut" style={{ fontSize: 10.5, display: "flex", justifyContent: "space-between" }}><span>Próxima clase</span><span>10:30 – 12:30</span></div>
         <div style={{ display: "flex", alignItems: "baseline", gap: 8, marginTop: 10 }}><span className="sa" style={{ fontSize: 72, color: "var(--pig)" }}>{mins}</span><span className="mo">min</span></div>
         <p className="sc" style={{ fontSize: 26, marginTop: 6 }}>Serigrafía II</p>
-        <div className="mo" style={{ fontSize: 10.5, color: "var(--sub-d)", marginTop: 8, display: "flex", justifyContent: "space-between" }}><span>Aula P1-04 · piso 1</span><span>Prof. C. Ledezma</span></div>
+        <div className="mo" style={{ fontSize: 10.5, color: "var(--sub-d)", marginTop: 8, display: "flex", justifyContent: "space-between" }}><span>Taller PIG-101 · nivel N1</span><span>Prof. C. Ledezma</span></div>
+        <Link href="/app/ruta?a=PIG-101" className="btn btn-paper" style={{ width: "100%", marginTop: 14 }}><span>Cómo llegar</span><span>→</span></Link>
       </section>
 
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 22 }}>Para tu momento · {mom}</p>
