@@ -1,5 +1,6 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import Icon from "@/components/Icon";
 import { FACULTADES } from "@/lib/data";
 
@@ -57,6 +58,7 @@ export default function Edificio() {
         <span style={{ fontSize: 14 }}>Ruta accesible (ascensor)</span>
         <input type="checkbox" checked={acc} onChange={(e) => setAcc(e.target.checked)} style={{ width: 22, height: 22, accentColor: "#f644b9" }} />
       </label>
+      <Link href="/app/biblioteca" className="btn btn-ink" style={{ width: "100%", marginTop: 16 }}><span>Buscar un libro en la biblioteca</span><span>→</span></Link>
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 20 }}>Llegar</p>
       {[["CI-13", "Metro", "acceso nivel −1"], ["CI-11", "Autobús", "bahía norte · 4 min"], ["CI-12", "Cola entre alumnos", "3 salen a las 17:00"]].map(([c, a, b]) => (
         <div key={a} style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", alignItems: "center", borderTop: "1px solid var(--ink)", padding: "9px 0", marginTop: a === "Metro" ? 6 : 0 }}>

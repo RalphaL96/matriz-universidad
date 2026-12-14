@@ -5,7 +5,7 @@ import { FACULTADES } from "@/lib/data";
 const COLS: [string, string][][] = [
   FACULTADES.map((f) => [f.nombre, `/facultades/${f.id}`]),
   [["Admisión", "/admision"], ["Costos y becas", "/admision#costos"], ["Visita guiada", "/edificio#visita"], ["Llegar", "/edificio#llegar"], ["Egresados", "/obra"]],
-  [["Tiraje anual", "/obra"], ["Archivo", "/obra"], ["Caja Negra", "/agenda"], ["Convocatorias", "/agenda"], ["Biblioteca", "/edificio"]],
+  [["Tiraje anual", "/obra"], ["Archivo", "/obra"], ["Caja Negra", "/agenda"], ["Convocatorias", "/agenda"], ["Biblioteca", "/biblioteca"]],
   [["Manifiesto", "/universidad"], ["Método", "/universidad#metodo"], ["Autoridades", "/universidad#autoridades"], ["Contacto", "/universidad#contacto"], ["App MATRIZ", "/app"]],
 ];
 export default function Footer() {
