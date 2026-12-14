@@ -11,7 +11,7 @@ import { ALUMNOS, COLOR, FACN, TOTEMS, nivel, ruta as calcular, sala, totem, typ
 const ESPERA = 45; // s que la ruta queda en pantalla antes de volver al reposo
 const DESTINOS = ["PB-01", "S1-04", "PB-03", "PB-12", "PB-04"];
 
-export default function Totem({ id, captura = false, inicial }: { id: string; captura?: boolean; inicial?: { alumno?: string; a?: string } }) {
+export default function Totem({ id, captura = false, inicial, congelar }: { id: string; captura?: boolean; inicial?: { alumno?: string; a?: string }; congelar?: number }) {
   const T = totem(id);
   const L = nivel(T.lv);
   const [al, setAl] = useState<Alumno | null>(inicial?.alumno ? ALUMNOS.find((a) => a.id === inicial.alumno) ?? null : null);
@@ -62,7 +62,7 @@ export default function Totem({ id, captura = false, inicial }: { id: string; ca
 
       {/* mapa 3D */}
       <div style={{ position: "absolute", top: 264, left: 0, width: 1080, height: 900 }}>
-        <Mapa3D ruta={R} totemId={T.id} escala={1.35} fijo={captura} />
+        <Mapa3D ruta={R} totemId={T.id} escala={1.35} fijo={captura && congelar == null} congelar={congelar} />
         {R?.ok && (
           <div className="mo" style={{ position: "absolute", left: 56, bottom: 28, fontSize: 20, color: "#cfcbc4", lineHeight: 1.6 }}>
             Se ocultan los pisos sobre {R.tope}<br />Ruta {R.via}{acc ? " · accesible" : ""}

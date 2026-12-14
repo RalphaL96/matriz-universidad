@@ -17,7 +17,7 @@ export default function Kiosco({ id }: { id: string }) {
     f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f);
   }, [captura]);
   const tarjeta = (a: string) => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: a, totem: id }); bc.close(); };
-  if (captura) return <Totem id={id} captura inicial={{ alumno: q.get("alumno") ?? undefined, a: q.get("a") ?? undefined }} />;
+  if (captura) return <Totem id={id} captura inicial={{ alumno: q.get("alumno") ?? undefined, a: q.get("a") ?? undefined }} congelar={q.get("t") ? Number(q.get("t")) : undefined} />;
   return (
     <div style={{ minHeight: "100dvh", background: "#1c1c22", display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "center", alignItems: "flex-start", padding: 16 }}>
       <div style={{ width: 1080 * k, height: 1920 * k, flex: "none" }}>
