@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Buscador from "@/components/Buscador";
+import Link from "next/link";
 export const metadata = { title: "Biblioteca" };
 const PASOS = [
   ["01", "Busca", "Por palabra clave, autor, tema, número Dewey o signatura, desde la web, la app o los terminales de la sala."],
@@ -29,7 +30,10 @@ export default function Biblioteca() {
         <section className="wrap" style={{ paddingBottom: 72 }} id="catalogo">
           <h2 className="sa" style={{ fontSize: "clamp(36px, 4vw, 56px)", marginBottom: 20 }}>Catálogo</h2>
           <Buscador />
-          <p className="mo mut" style={{ fontSize: 11, marginTop: 28 }}>Catálogo de prueba para la tesis: títulos reales, ejemplares y préstamos simulados.</p>
+          <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16, marginTop: 28 }}>
+            <p className="mo mut" style={{ fontSize: 11 }}>Catálogo de prueba para la tesis: títulos reales, ejemplares y préstamos simulados.</p>
+            <Link href="/biblioteca/mostrador" className="btn btn-line"><span>Mostrador: préstamos y arco</span><span>→</span></Link>
+          </div>
         </section>
       </main>
       <Footer />

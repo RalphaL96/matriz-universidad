@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
 import { useLocal } from "@/lib/store";
-import { BALDAS, COLOR, EJE_Y, LIB, LIBROS, MODULOS, NOMBRE, PUERTA, VANOS, buscar, disponibles, fechaCorta, ubicacion, type Libro, type Sec } from "@/lib/biblioteca";
+import { useRegistro, vivos } from "@/lib/prestamos";
+import { BALDAS, COLOR, EJE_Y, LIB, LIBROS, MODULOS, NOMBRE, PUERTA, VANOS, buscar, fechaCorta, ubicacion, type Libro, type Sec } from "@/lib/biblioteca";
 
 const SUGERENCIAS = ["retícula", "serigrafía", "color", "cine", "Arduino", "cerámica", "sonido", "Barthes"];
 const ESTADO: Record<string, string> = { disponible: "Disponible", prestado: "Prestado", reservado: "Reservado", consulta: "Solo en sala" };
@@ -69,6 +70,8 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
   const [sel, setSel] = useState<string>("");
   const [encendido, setEncendido] = useState(0);
   const [reservas, setReservas] = useLocal<string[]>("um-reservas", []);
+  const [reg, , listo] = useRegistro();
+  const ejs = (x: Libro) => vivos(x, listo ? reg : undefined);
   useEffect(() => { if (encendido <= 0) return; const t = setTimeout(() => setEncendido((s) => s - 1), 1000); return () => clearTimeout(t); }, [encendido]);
   const res = useMemo(() => buscar(q, sec), [q, sec]);
   const b = LIBROS.find((x) => x.id === sel) || (q || sec ? res[0] : undefined);
@@ -77,8 +80,8 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
   const reservar = (id: string) => {
     setReservas((r) => (r.includes(id) ? r.filter((x) => x !== id) : [...r, id]));
   };
-  const libre = b ? b.ejemplares.filter((e) => e.estado === "disponible" || e.estado === "consulta").length : 0;
-  const prox = b?.ejemplares.filter((e) => e.vence).map((e) => e.vence!).sort()[0];
+  const libre = b ? ejs(b).filter((e) => e.estado === "disponible" || e.estado === "consulta").length : 0;
+  const prox = b && ejs(b).filter((e) => e.vence).map((e) => e.vence!).sort()[0];
   const cols = compacto ? "1fr" : "minmax(320px, 5fr) 7fr";
   return (
     <div>
@@ -107,7 +110,7 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
           <p className="mo mut" style={{ marginBottom: 6 }}>{q || sec ? `${res.length} ${res.length === 1 ? "resultado" : "resultados"}` : `${LIBROS.length} títulos en el catálogo de prueba`}</p>
           <ul style={{ listStyle: "none", maxHeight: compacto ? 300 : 620, overflowY: "auto", borderTop: "1px solid var(--ink)" }}>
             {(q || sec ? res : LIBROS).map((x) => {
-              const mm = MODULOS[x.mod - 1], d = disponibles(x), on = b?.id === x.id;
+              const mm = MODULOS[x.mod - 1], d = ejs(x).filter((e) => e.estado === "disponible").length, on = b?.id === x.id;
               return (
                 <li key={x.id}>
                   <button onClick={() => elegir(x.id)} aria-current={on ? "true" : undefined}
@@ -137,7 +140,7 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
               ))}
             </div>
             <ul style={{ listStyle: "none", marginTop: 14 }}>
-              {b.ejemplares.map((e) => (
+              {ejs(b).map((e) => (
                 <li key={e.id} style={{ display: "flex", justifyContent: "space-between", gap: 12, padding: "8px 0", borderBottom: "1px solid #0e0e1322", fontSize: 14 }}>
                   <span className="mo" style={{ fontSize: 11 }}>Ejemplar {e.id}</span>
                   <span><b style={{ fontWeight: 500 }}>{ESTADO[e.estado]}</b>{e.vence ? ` hasta el ${fechaCorta(e.vence)}` : ""}</span>
