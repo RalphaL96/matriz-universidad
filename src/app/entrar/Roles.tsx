@@ -6,8 +6,8 @@ import Momento from "@/components/Momento";
 export const ROLES = [
   { id: "aspirante", t: "Aspirante", d: "Estado de tu postulación y tu entrevista", h: "/app/postulacion", c: "var(--luz)" },
   { id: "alumno", t: "Alumno", d: "Hoy, Taller, Obra, Edificio y Carnet", h: "/app", c: "var(--pig)" },
-  { id: "docente", t: "Docente", d: "Pruebas por criticar y tirajes por aprobar", h: "/app/docente", c: "var(--ond)" },
-  { id: "egresado", t: "Egresado", d: "Tu perfil de obra y tu carnet", h: "/app/egresado", c: "var(--cod)" },
+  { id: "docente", t: "Docente", d: "Tu clase, pruebas por criticar, talleres y grupos", h: "/app/docente", c: "var(--ond)" },
+  { id: "egresado", t: "Egresado", d: "Tu portafolio, encargos, convocatorias y taller", h: "/app/egresado", c: "var(--cod)" },
 ] as const;
 
 export default function Roles() {

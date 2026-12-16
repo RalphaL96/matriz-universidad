@@ -1,36 +1,76 @@
 "use client";
+import Link from "next/link";
+import { useState } from "react";
 import Rol from "../Rol";
-import { OBRAS } from "@/lib/data";
 import { useLocal } from "@/lib/store";
+import { DOCENTE, GRUPOS, POR_CRITICAR, RESERVAS_POR_APROBAR, CERTIFICACIONES_POR_FIRMAR, AGENDA_DOCENTE, MAQUINAS } from "@/lib/portales";
 
-// Cara de docente: pruebas por criticar y aprobar el tiraje, que publica la obra en la web.
-const PENDIENTES = [
-  { obra: OBRAS[0], prueba: "P15", alumno: OBRAS[0].alumno },
-  { obra: OBRAS[1], prueba: "P09", alumno: OBRAS[1].alumno },
-  { obra: OBRAS[5], prueba: "P11", alumno: OBRAS[5].alumno },
-];
-export default function Docente() {
-  const [hechos, setHechos] = useLocal<Record<string, string>>("um-docente", {});
+// Cara de docente · Hoy: su próxima clase con lista, lo que espera su firma y su día.
+export default function DocenteHoy() {
+  const [criticas] = useLocal<Record<string, unknown>>("um-doc-criticas", {});
+  const [aprob] = useLocal<Record<string, string>>("um-doc-aprob", {});
+  const [lista, setLista] = useLocal<Record<string, boolean>>("um-doc-lista", {});
+  const [abierta, setAbierta] = useState(false);
+  const g = GRUPOS[0];
+  const pend = [
+    { n: POR_CRITICAR.filter((p) => !criticas[p.id]).length, t: "pruebas por criticar", h: "/app/docente/pruebas" },
+    { n: POR_CRITICAR.filter((p) => p.tiraje && !criticas[p.id]).length, t: "tirajes por aprobar", h: "/app/docente/pruebas?f=tiraje" },
+    { n: RESERVAS_POR_APROBAR.filter((r) => !aprob[r.id]).length, t: "reservas por aprobar", h: "/app/docente/talleres" },
+    { n: CERTIFICACIONES_POR_FIRMAR.filter((c) => !aprob[c.id]).length, t: "certificaciones por firmar", h: "/app/docente/talleres#certificaciones" },
+  ];
+  const presentes = g.alumnos.filter((a) => lista[a.id]).length;
+  const mant = MAQUINAS.find((m) => m.estado === "mantenimiento");
   return (
-    <Rol rol="Docente · Prof. Carmen Ledezma" color="var(--ond)">
-      <h1 className="sa" style={{ fontSize: 40, marginTop: 12 }}>Pruebas por criticar</h1>
-      <div style={{ marginTop: 16 }}>
-        {PENDIENTES.map(({ obra, prueba, alumno }) => {
-          const k = `${obra.slug}-${prueba}`; const h = hechos[k];
-          return (
-            <div key={k} style={{ borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
-              <p className="mo mut" style={{ fontSize: 10.5 }}>{prueba} · {alumno}</p>
-              <p className="sc" style={{ fontSize: 24, marginTop: 4 }}>{obra.titulo}</p>
-              {h ? <p className="mo" style={{ marginTop: 8, fontSize: 11 }}>{h}</p> : (
-                <div style={{ display: "flex", gap: 8, marginTop: 10 }}>
-                  <button className="btn btn-line" style={{ flex: 1, padding: "10px 12px" }} onClick={() => setHechos({ ...hechos, [k]: "Crítica enviada" })}>Criticar</button>
-                  <button className="btn btn-ink" style={{ flex: 1, padding: "10px 12px" }} onClick={() => setHechos({ ...hechos, [k]: "Tiraje aprobado · se publica en Obra" })}>Aprobar tiraje</button>
-                </div>
-              )}
-            </div>
-          );
-        })}
+    <Rol rol={`Docente · ${DOCENTE.area}`} color="var(--ond)">
+      <h1 className="sa" style={{ fontSize: 44, marginTop: 8 }}>Hola, {DOCENTE.nombre.split(" ")[0]}</h1>
+
+      <section aria-label="Próxima clase" className="dark" style={{ background: "var(--ink)", color: "#fff", padding: 18, marginTop: 18 }}>
+        <div className="mo" style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, color: "#9a968f" }}><span>Próxima clase</span><span>{g.horario.split("·")[1]}</span></div>
+        <p className="sc" style={{ fontSize: 30, marginTop: 10 }}>{g.nombre}</p>
+        <div className="mo" style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, marginTop: 8, color: "#c9c5be" }}><span>Aula {g.aula} · piso 1</span><span>{g.alumnos.length} alumnos</span></div>
+        <button className="btn btn-paper" style={{ width: "100%", marginTop: 14 }} onClick={() => setAbierta(!abierta)} aria-expanded={abierta}>
+          <span>{abierta ? "Cerrar lista" : "Pasar lista"}</span><span>{presentes}/{g.alumnos.length}</span>
+        </button>
+        {abierta && (
+          <ul style={{ listStyle: "none", marginTop: 10 }}>
+            {g.alumnos.map((a) => (
+              <li key={a.id}>
+                <label style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "10px 0", borderTop: "1px solid #ffffff26", fontSize: 15 }}>
+                  {a.nombre}
+                  <input type="checkbox" checked={!!lista[a.id]} onChange={(e) => setLista({ ...lista, [a.id]: e.target.checked })} style={{ width: 22, height: 22, accentColor: "var(--ond)" }} />
+                </label>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+
+      <p className="mo mut" style={{ marginTop: 24, fontSize: 11 }}>Esperan tu firma</p>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
+        {pend.map((x) => (
+          <Link key={x.t} href={x.h} style={{ border: "1px solid var(--ink)", padding: "12px 12px 14px" }}>
+            <span className="sa" style={{ fontSize: 40, display: "block", color: x.n ? "var(--ink)" : "#9a968f" }}>{x.n}</span>
+            <span className="mo" style={{ fontSize: 10, display: "block", marginTop: 4 }}>{x.t} →</span>
+          </Link>
+        ))}
       </div>
+
+      <p className="mo mut" style={{ marginTop: 24, fontSize: 11 }}>Tu día</p>
+      <ul style={{ listStyle: "none", marginTop: 6 }}>
+        {AGENDA_DOCENTE.map((a) => (
+          <li key={a.h} style={{ display: "grid", gridTemplateColumns: "56px 1fr", gap: 8, padding: "12px 0", borderTop: "1px solid #0e0e1326" }}>
+            <span className="mo" style={{ fontSize: 13 }}>{a.h}</span>
+            <span><span style={{ fontSize: 15.5, display: "block" }}>{a.t}</span><span className="mo mut" style={{ fontSize: 10, display: "block", marginTop: 3 }}>{a.d}</span></span>
+          </li>
+        ))}
+      </ul>
+
+      {mant && (
+        <div style={{ display: "flex", gap: 10, alignItems: "baseline", borderTop: "3px solid var(--ink)", paddingTop: 12, marginTop: 16 }}>
+          <span className="mo" style={{ fontSize: 10.5 }}>Aviso</span>
+          <span style={{ fontSize: 14 }}>La {mant.nombre.toLowerCase()} está en mantenimiento hasta el {mant.hasta}. Las reservas pasaron a la insoladora 1.</span>
+        </div>
+      )}
     </Rol>
   );
 }
