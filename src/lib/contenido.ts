@@ -131,3 +131,49 @@ export const PREGUNTAS: { p: string; o: [string, FacId, string][] }[] = [
   { p: "¿Qué te frustra menos repetir?", o: [["Imprimir hasta que el color coincida", "pigmento", "grafica-y-estampa"], ["Lijar hasta que la forma calce", "materia", "diseno-industrial"], ["Repetir una toma hasta que salga", "luz", "animacion"], ["Mezclar hasta que suene bien", "onda", "diseno-sonoro-y-foley"], ["Depurar hasta que corra", "codigo", "diseno-de-videojuegos"]] },
   { p: "¿Cómo quieres que la gente vea tu obra?", o: [["Colgada en una pared o en la calle", "pigmento", "publicidad"], ["Usándola con el cuerpo", "materia", "indumentaria-y-textil"], ["Proyectada sobre un edificio", "luz", "mapping-y-vjing"], ["Con los ojos cerrados", "onda", "arte-sonoro"], ["Tocándola en una pantalla", "codigo", "diseno-de-interaccion"]] },
 ];
+
+// Espacios del edificio, de abajo hacia arriba y de afuera hacia adentro. Imágenes: renders del proyecto (public/img/espacios).
+export type Espacio = { img: string; t: string; d: string };
+export const ESPACIOS: { grupo: string; nivel: string; items: Espacio[] }[] = [
+  { grupo: "Llegada", nivel: "Calle", items: [
+    { img: "llegada_aire", t: "El edificio en su manzana", d: "Plaza abierta, parada de autobús y el logo UM en la fachada." },
+    { img: "llegada", t: "Llegada", d: "La entrada principal desde la avenida." },
+    { img: "sobreventana_calle", t: "La calle", d: "Las sobreventanas de color marcan cada facultad desde afuera." },
+  ] },
+  { grupo: "Metro", nivel: "S1", items: [
+    { img: "metro_anden", t: "Andén", d: "La estación con la gráfica de las cinco facultades." },
+    { img: "bajada_metro", t: "Bajada al metro", d: "La escalera de la plaza baja directo al andén." },
+  ] },
+  { grupo: "Plaza y feria", nivel: "PB", items: [
+    { img: "plaza", t: "Plaza", d: "Espacio público frente al Ágora." },
+    { img: "feria_puestos", t: "Feria", d: "Puestos bajo los toldos de color." },
+    { img: "arepera", t: "Kioscos", d: "Comida en la feria, abierta a la calle." },
+  ] },
+  { grupo: "Ágora", nivel: "PB", items: [
+    { img: "agora_acceso", t: "Ágora", d: "Recepción, galería y la escalera que sube a Pigmento." },
+    { img: "pozo", t: "Pozo de luz", d: "Los cinco estandartes cuelgan en el vacío central." },
+    { img: "totem", t: "Tótems de ruta", d: "Uno junto a cada núcleo, en todos los niveles." },
+  ] },
+  { grupo: "Biblioteca", nivel: "PB-01", items: [
+    { img: "biblioteca_entrada", t: "Entrada", d: "Estantes por facultad, con el color de cada técnica." },
+    { img: "biblioteca_grada", t: "Grada de lectura", d: "Mesas de estudio frente a la grada de libros." },
+  ] },
+  { grupo: "Talleres", nivel: "N1 a N8", items: [
+    { img: "taller_pigmento", t: "Pigmento", d: "Serigrafía, grabado e ilustración." },
+    { img: "taller_materia", t: "Materia", d: "Cerámica, fundición y madera, en el pabellón." },
+    { img: "taller_luz", t: "Luz", d: "Plató de fotografía y cine." },
+    { img: "taller_onda", t: "Onda", d: "Sala de ensayo y grabación." },
+    { img: "estudio_grabacion", t: "Estudio de grabación", d: "Cabina, control y piano de cola." },
+    { img: "taller_codigo", t: "Código", d: "Laboratorio de programación e interacción." },
+    { img: "aula", t: "Aulas", d: "Clases teóricas en cada piso de taller." },
+  ] },
+  { grupo: "Circulación", nivel: "Núcleos", items: [
+    { img: "ascensor_vitral", t: "Ascensor", d: "El vitral de las cinco tramas, visto desde la cabina." },
+  ] },
+  { grupo: "Techo y noche", nivel: "Cubierta", items: [
+    { img: "techo_aire", t: "Jardines del techo", d: "Terrazas verdes sobre cada pabellón." },
+    { img: "avila", t: "Terraza frente al Ávila", d: "La vista al norte desde los pisos altos." },
+    { img: "aire", t: "Vista aérea", d: "El conjunto completo con la plaza." },
+    { img: "noche", t: "De noche", d: "Las pantallas de admisión encendidas." },
+  ] },
+];

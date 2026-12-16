@@ -3,7 +3,8 @@ import Footer from "@/components/Footer";
 import Llegar from "@/components/Llegar";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
-import { HORARIOS, SEGURIDAD } from "@/lib/contenido";
+import { ESPACIOS, HORARIOS, SEGURIDAD } from "@/lib/contenido";
+import Link from "next/link";
 import Visita from "./Visita";
 import { FACULTADES } from "@/lib/data";
 export const metadata = { title: "Edificio" };
@@ -13,7 +14,6 @@ const PISOS = [
   { p: "−1", n: "Caja Negra y metro", d: "Auditorio, proyección y acceso directo al metro", c: "#9A968F" },
   { p: "−2", n: "Estacionamiento", d: "Carros, motos y bicicletas", c: "#9A968F" },
 ];
-const RENDERS = [["03_plaza", "Plaza"], ["07_agora_acceso", "Ágora"], ["04_avila", "Terraza frente al Ávila"], ["21_bajada_metro", "Bajada al metro"], ["23_jardin", "Jardín perimetral"], ["02_axonometrica", "Axonometría"]];
 export default function Edificio() {
   return (
     <>
@@ -22,7 +22,7 @@ export default function Edificio() {
         <section className="wrap" style={{ paddingTop: 40, paddingBottom: 48 }}>
           <p className="mo mut">Edificio</p>
           <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12, maxWidth: 1000 }}>Un edificio que es un taller</h1>
-          <Momento id="edificio-portada" style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/edificio/01_llegada.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
+          <Momento id="edificio-portada" style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/espacios/llegada_aire.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
         </section>
         <section className="wrap" style={{ paddingBottom: 64, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 48 }}>
           <Momento id="edificio-pisos">
@@ -46,12 +46,26 @@ export default function Edificio() {
             {HORARIOS.map(([k, v]) => <p key={k} className="mo" style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "13px 0" }}><span>{k}</span><span className="mut">{v}</span></p>)}
           </div>
         </section>
-        <section className="wrap" style={{ paddingBottom: 64 }}>
-          <div className="grid3">
-            {RENDERS.map(([f, t]) => (
-              <figure key={f}><div style={{ aspectRatio: "16/10", background: `url(/img/edificio/${f}.jpg) center/cover` }} role="img" aria-label={t} /><figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{t}</figcaption></figure>
+        <section className="wrap" id="espacios" style={{ paddingBottom: 64 }}>
+          <Momento id="edificio-espacios">
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "end", gap: 24, marginBottom: 8 }}>
+              <h2 className="sa" style={{ fontSize: "clamp(40px, 5vw, 72px)" }}>Los espacios</h2>
+              <Link href="/universidad#ubica" className="btn btn-line"><span>Ubica tu clase en el mapa 3D</span><span>→</span></Link>
+            </div>
+            {ESPACIOS.map((g) => (
+              <div key={g.grupo} style={{ marginTop: 40 }}>
+                <p style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid var(--ink)", paddingTop: 12, marginBottom: 16 }}><span className="sc" style={{ fontSize: 30 }}>{g.grupo}</span><span className="mo mut" style={{ fontSize: 11 }}>{g.nivel}</span></p>
+                <div className="espacios">
+                  {g.items.map((x) => (
+                    <figure key={x.img}>
+                      <div style={{ aspectRatio: "16/10", background: `url(/img/espacios/${x.img}.jpg) center/cover` }} role="img" aria-label={x.t} />
+                      <figcaption style={{ marginTop: 10 }}><span className="sc" style={{ fontSize: 20 }}>{x.t}</span><br /><span className="mo mut" style={{ fontSize: 11 }}>{x.d}</span></figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
+          </Momento>
         </section>
         <section className="dark wrap" id="visita" style={{ paddingTop: 56, paddingBottom: 64 }}>
           <h2 className="sa" style={{ fontSize: 56 }}>Agenda una visita guiada</h2>
