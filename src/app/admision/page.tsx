@@ -22,6 +22,7 @@ export default function Admision() {
             ))}
           </ol>
         </Cabecera>
+        <figure className="wrap" style={{ paddingBottom: 40 }}><div style={{ aspectRatio: "21/8", background: "url(/img/tomas/T46.jpg) center/cover" }} role="img" aria-label="Oficina de admisión en planta baja" /></figure>
 
         <section className="dark wrap" style={{ paddingTop: 56, paddingBottom: 56 }}>
           <h2 className="sc" style={{ fontSize: 36, marginBottom: 20 }}>Calendario 2028</h2>

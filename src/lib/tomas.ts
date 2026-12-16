@@ -27,11 +27,35 @@ export const TOMAS = {
   T50: t("T50", "Tótem de ruta con lector de carnet"),
   T51: t("T51", "Aula de clase"),
   T52: t("T52", "Pozo de luz con la gráfica de la temporada"),
+  T25: t("T25", "Sala de diseño gráfico digital de Pigmento"),
+  T26: t("T26", "Sala de tutorías de Publicidad"),
+  T28: t("T28", "Taller de grabado e imprenta de Pigmento"),
+  T30: t("T30", "Carpintería y maquetas de Materia"),
+  T32: t("T32", "Sala de animación y posproducción de Luz"),
+  T33: t("T33", "Sala de mapping de Luz"),
+  T34: t("T34", "Plató B de Luz"),
+  T36: t("T36", "Laboratorio de electroacústica de Onda"),
+  T38: t("T38", "Sala inmersiva de Código"),
+  T44: t("T44", "Sala de conferencias"),
+  T45: t("T45", "Sala de exposiciones"),
+  T46: t("T46", "Admisión"),
+  T47: t("T47", "Servicio médico"),
+  T48: t("T48", "Tienda UM"),
+  LUZ609: t("LUZ-609", "Sala de trabajo de Luz"),
 } satisfies Record<string, Toma>;
 
-// Taller donde se ve cada carrera (por nombre de carrera). Las que faltan esperan su toma final.
+// Taller donde se ve cada carrera (por nombre de carrera). Faltan las que no tienen sala propia aún.
 export const TOMA_CARRERA: Record<string, Toma> = {
   "Ilustración": TOMAS.T27,
+  "Diseño Gráfico": TOMAS.T25,
+  "Publicidad": TOMAS.T26,
+  "Gráfica y Estampa": TOMAS.T28,
+  "Arquitectura": TOMAS.T30,
+  "Animación": TOMAS.T32,
+  "Mapping y VJing": TOMAS.T33,
+  "Diseño de Iluminación": TOMAS.T34,
+  "Arte Sonoro": TOMAS.T36,
+  "Arte Generativo": TOMAS.T38,
   "Diseño Industrial": TOMAS.T29,
   "Escultura": TOMAS.T31,
   "Producción Musical": TOMAS.T37,
@@ -44,9 +68,9 @@ export const TOMA_CARRERA: Record<string, Toma> = {
 
 // Fotos de taller por facultad (sección «Del taller al Tiraje»).
 export const TOMAS_FACULTAD: Record<string, Toma[]> = {
-  pigmento: [TOMAS.T27, TOMAS.T52, TOMAS.T51],
-  materia: [TOMAS.T29, TOMAS.T31, TOMAS.T17],
-  luz: [TOMAS.T49, TOMAS.T16, TOMAS.T20],
+  pigmento: [TOMAS.T27, TOMAS.T28, TOMAS.T25],
+  materia: [TOMAS.T29, TOMAS.T31, TOMAS.T30],
+  luz: [TOMAS.T34, TOMAS.T33, TOMAS.LUZ609],
   onda: [TOMAS.T21, TOMAS.T35, TOMAS.T37],
   codigo: [TOMAS.T40, TOMAS.T41, TOMAS.T39],
 };
