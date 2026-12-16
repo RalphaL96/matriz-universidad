@@ -26,7 +26,7 @@ export const TOMAS = {
   T49: t("T49", "Pasillo de Luz a primera hora", "final"),
   T50: t("T50", "Tótem de ruta con lector de carnet", "final"),
   T51: t("T51", "Aula de clase", "final"),
-  T52: t("T52", "Pozo de luz con la gráfica de la temporada"),
+  T52: t("T52", "Pozo de luz con la gráfica de la temporada", "final"),
   T25: t("T25", "Sala de diseño gráfico digital de Pigmento", "final"),
   T26: t("T26", "Sala de tutorías de Publicidad", "final"),
   T28: t("T28", "Taller de grabado e imprenta de Pigmento", "final"),
@@ -42,6 +42,12 @@ export const TOMAS = {
   T47: t("T47", "Servicio médico", "final"),
   T48: t("T48", "Tienda UM", "final"),
   LUZ609: t("LUZ-609", "Sala de trabajo de Luz"),
+  V06: t("V06", "Exterior de Materia", "final"),
+  V08: t("V08", "Ágora con el pozo de luz", "final"),
+  V13: t("V13", "Terraza de Código", "final"),
+  V14: t("V14", "Terraza de Luz frente al Ávila", "final"),
+  V22: t("V22", "Gradas de la bajada al metro", "final"),
+  V25: t("V25", "Lavado de serigrafía en el taller de Pigmento", "final"),
 } satisfies Record<string, Toma>;
 
 // Taller donde se ve cada carrera (por nombre de carrera). Faltan las que no tienen sala propia aún.
@@ -68,7 +74,7 @@ export const TOMA_CARRERA: Record<string, Toma> = {
 
 // Fotos de taller por facultad (sección «Del taller al Tiraje»).
 export const TOMAS_FACULTAD: Record<string, Toma[]> = {
-  pigmento: [TOMAS.T27, TOMAS.T28, TOMAS.T25],
+  pigmento: [TOMAS.V25, TOMAS.T27, TOMAS.T28],
   materia: [TOMAS.T29, TOMAS.T31, TOMAS.T30],
   luz: [TOMAS.T34, TOMAS.T33, TOMAS.LUZ609],
   onda: [TOMAS.T21, TOMAS.T35, TOMAS.T37],

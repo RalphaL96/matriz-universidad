@@ -13,7 +13,7 @@ const PISOS = [
   { p: "−1", n: "Caja Negra y metro", d: "Auditorio, proyección y acceso directo al metro", c: "#9A968F" },
   { p: "−2", n: "Estacionamiento", d: "Carros, motos y bicicletas", c: "#9A968F" },
 ];
-const RENDERS = [["/img/tomas/T20.jpg", "Vista aérea con la sobreventana"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/tomas/T18.jpg", "Terraza de Onda"], ["/img/tomas/T19.jpg", "Bajada al metro"], ["/img/tomas/T12.jpg", "Control de acceso del metro"], ["/img/edificio/23_jardin.jpg", "Jardín perimetral"], ["/img/tomas/T49.jpg", "Pasillo de Luz a primera hora"], ["/img/tomas/T52.jpg", "Pozo de luz"]];
+const RENDERS = [["/img/tomas/T20.jpg", "Vista aérea con la sobreventana"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/tomas/T18.jpg", "Terraza de Onda"], ["/img/tomas/T19.jpg", "Bajada al metro"], ["/img/tomas/T12.jpg", "Control de acceso del metro"], ["/img/tomas/V22.jpg", "Gradas del metro"], ["/img/tomas/V08.jpg", "Ágora con el pozo de luz"], ["/img/tomas/V06.jpg", "Exterior de Materia"], ["/img/tomas/V13.jpg", "Terraza de Código"], ["/img/tomas/V14.jpg", "Terraza de Luz frente al Ávila"], ["/img/edificio/23_jardin.jpg", "Jardín perimetral"], ["/img/tomas/T49.jpg", "Pasillo de Luz a primera hora"], ["/img/tomas/T52.jpg", "Pozo de luz"]];
 export default function Edificio() {
   return (
     <>
