@@ -79,7 +79,16 @@ export default function Mapa3D({ ruta, totemId, claro = false, escala = 1, fijo 
   useEffect(() => {
     const el = host.current!;
     const W = () => el.clientWidth, H = () => el.clientHeight;
-    const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true });
+    // sin WebGL (navegador viejo o sin aceleración) el mapa no se dibuja, pero la página sigue en pie
+    let renderer: THREE.WebGLRenderer;
+    try { renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, alpha: true }); }
+    catch {
+      const aviso = document.createElement("p");
+      aviso.textContent = "Este navegador no puede dibujar el mapa 3D. Los pasos de la ruta siguen abajo.";
+      Object.assign(aviso.style, { color: claro ? "#0e0e13" : "#c9c5be", font: "12px 'Geist Mono', monospace", padding: "20px", margin: "0" });
+      el.appendChild(aviso); onListo?.();
+      return () => { aviso.remove(); };
+    }
     renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     renderer.setSize(W(), H());
     el.appendChild(renderer.domElement);
