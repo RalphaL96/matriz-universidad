@@ -57,3 +57,31 @@ h1, h2, h3, p, .t { text-wrap: balance; }
 .ubicador { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 40px; align-items: start; }
 @media (max-width: 860px) { .ubicador { grid-template-columns: 1fr; } }
 .espacios { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+
+/* Elige tu matriz */
+.elige { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }
+.elige-um { position: sticky; top: 32px; padding-top: 32px; }
+.elige-ops { list-style: none; display: grid; gap: 8px; }
+.elige-op { width: 100%; text-align: left; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: baseline; padding: 16px 18px; border: 1px solid rgba(255,255,255,.28); transition: border-color .2s, background .2s, transform .2s; }
+.elige-op:hover { border-color: #fff; transform: translateX(4px); }
+.elige-op.on { background: #fff; color: var(--ink); border-color: #fff; }
+.elige-op.on .mut { color: rgba(14,14,19,.6); }
+.elige-op.tex { display: block; padding: 10px; }
+.elige-op.tex:hover { transform: translateY(-4px); }
+.elige-tex { list-style: none; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.elige-escala { width: 100%; margin-top: 24px; accent-color: #fff; height: 28px; }
+.elige-entra { animation: elige-entra .45s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes elige-entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.um-celda { animation: um-celda .5s cubic-bezier(.2,.8,.2,1.2) both; }
+@keyframes um-celda { from { opacity: 0; transform: scale(.3); } to { opacity: 1; transform: scale(1); } }
+.um-activo { animation: um-activo 1.2s ease-in-out infinite; }
+@keyframes um-activo { 50% { stroke: rgba(255,255,255,.7); } }
+@media (max-width: 900px) {
+  .elige { grid-template-columns: 1fr; }
+  .elige-um { order: -1; position: sticky; top: 0; z-index: 5; background: var(--ink); padding: 12px 0; }
+  .elige-um svg { max-width: 300px; }
+  .elige-tex { grid-template-columns: repeat(3, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .elige-entra, .um-celda, .um-activo { animation: none; } }
+
+@media (max-width: 480px) { .hide-s { display: none; } }

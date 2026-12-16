@@ -1,3 +1,4 @@
+import { TOMAS, type Toma } from "./tomas";
 import type { FacId } from "./data";
 
 // Contenido de las secciones nuevas de la propuesta (S03, S10, S14 a S18).
@@ -132,48 +133,18 @@ export const PREGUNTAS: { p: string; o: [string, FacId, string][] }[] = [
   { p: "¿Cómo quieres que la gente vea tu obra?", o: [["Colgada en una pared o en la calle", "pigmento", "publicidad"], ["Usándola con el cuerpo", "materia", "indumentaria-y-textil"], ["Proyectada sobre un edificio", "luz", "mapping-y-vjing"], ["Con los ojos cerrados", "onda", "arte-sonoro"], ["Tocándola en una pantalla", "codigo", "diseno-de-interaccion"]] },
 ];
 
-// Espacios del edificio, de abajo hacia arriba y de afuera hacia adentro. Imágenes: renders del proyecto (public/img/espacios).
-export type Espacio = { img: string; t: string; d: string };
+// Espacios del edificio, de abajo hacia arriba y de afuera hacia adentro.
+// Imágenes: las tomas de la auditoría (src/lib/tomas.ts). Un espacio sin toma final no se publica.
+export type Espacio = { toma: Toma; t: string };
+const e = (toma: Toma, t: string): Espacio => ({ toma, t });
 export const ESPACIOS: { grupo: string; nivel: string; items: Espacio[] }[] = [
-  { grupo: "Llegada", nivel: "Calle", items: [
-    { img: "llegada_aire", t: "El edificio en su manzana", d: "Plaza abierta, parada de autobús y el logo UM en la fachada." },
-    { img: "llegada", t: "Llegada", d: "La entrada principal desde la avenida." },
-    { img: "sobreventana_calle", t: "La calle", d: "Las sobreventanas de color marcan cada facultad desde afuera." },
-  ] },
-  { grupo: "Metro", nivel: "S1", items: [
-    { img: "metro_anden", t: "Andén", d: "La estación con la gráfica de las cinco facultades." },
-    { img: "bajada_metro", t: "Bajada al metro", d: "La escalera de la plaza baja directo al andén." },
-  ] },
-  { grupo: "Plaza y feria", nivel: "PB", items: [
-    { img: "plaza", t: "Plaza", d: "Espacio público frente al Ágora." },
-    { img: "feria_puestos", t: "Feria", d: "Puestos bajo los toldos de color." },
-    { img: "arepera", t: "Kioscos", d: "Comida en la feria, abierta a la calle." },
-  ] },
-  { grupo: "Ágora", nivel: "PB", items: [
-    { img: "agora_acceso", t: "Ágora", d: "Recepción, galería y la escalera que sube a Pigmento." },
-    { img: "pozo", t: "Pozo de luz", d: "Los cinco estandartes cuelgan en el vacío central." },
-    { img: "totem", t: "Tótems de ruta", d: "Uno junto a cada núcleo, en todos los niveles." },
-  ] },
-  { grupo: "Biblioteca", nivel: "PB-01", items: [
-    { img: "biblioteca_entrada", t: "Entrada", d: "Estantes por facultad, con el color de cada técnica." },
-    { img: "biblioteca_grada", t: "Grada de lectura", d: "Mesas de estudio frente a la grada de libros." },
-  ] },
-  { grupo: "Talleres", nivel: "N1 a N8", items: [
-    { img: "taller_pigmento", t: "Pigmento", d: "Serigrafía, grabado e ilustración." },
-    { img: "taller_materia", t: "Materia", d: "Cerámica, fundición y madera, en el pabellón." },
-    { img: "taller_luz", t: "Luz", d: "Plató de fotografía y cine." },
-    { img: "taller_onda", t: "Onda", d: "Sala de ensayo y grabación." },
-    { img: "estudio_grabacion", t: "Estudio de grabación", d: "Cabina, control y piano de cola." },
-    { img: "taller_codigo", t: "Código", d: "Laboratorio de programación e interacción." },
-    { img: "aula", t: "Aulas", d: "Clases teóricas en cada piso de taller." },
-  ] },
-  { grupo: "Circulación", nivel: "Núcleos", items: [
-    { img: "ascensor_vitral", t: "Ascensor", d: "El vitral de las cinco tramas, visto desde la cabina." },
-  ] },
-  { grupo: "Techo y noche", nivel: "Cubierta", items: [
-    { img: "techo_aire", t: "Jardines del techo", d: "Terrazas verdes sobre cada pabellón." },
-    { img: "avila", t: "Terraza frente al Ávila", d: "La vista al norte desde los pisos altos." },
-    { img: "aire", t: "Vista aérea", d: "El conjunto completo con la plaza." },
-    { img: "noche", t: "De noche", d: "Las pantallas de admisión encendidas." },
-  ] },
+  { grupo: "Llegada", nivel: "Calle", items: [e(TOMAS.T16, "Llegada por la calle"), e(TOMAS.T20, "Vista aérea"), e(TOMAS.T17, "Plaza")] },
+  { grupo: "Metro y sótano", nivel: "S1", items: [e(TOMAS.T19, "Bajada al metro"), e(TOMAS.V22, "Gradas del metro"), e(TOMAS.T12, "Control de acceso"), e(TOMAS.T44, "Sala de conferencias")] },
+  { grupo: "Ágora", nivel: "PB", items: [e(TOMAS.T24, "Ágora"), e(TOMAS.V08, "Ágora con el pozo de luz"), e(TOMAS.T52, "Pozo de luz"), e(TOMAS.T50, "Tótem de ruta"), e(TOMAS.T45, "Sala de exposiciones")] },
+  { grupo: "Servicios", nivel: "Edificio", items: [e(TOMAS.T46, "Admisión"), e(TOMAS.T47, "Servicio médico"), e(TOMAS.T48, "Tienda UM")] },
+  { grupo: "Pigmento", nivel: "N1 y N2", items: [e(TOMAS.V25, "Lavado de serigrafía"), e(TOMAS.T27, "Taller de dibujo"), e(TOMAS.T28, "Grabado e imprenta"), e(TOMAS.T25, "Diseño gráfico digital"), e(TOMAS.T26, "Sala de tutorías"), e(TOMAS.T51, "Aula de clase")] },
+  { grupo: "Materia", nivel: "Pabellón", items: [e(TOMAS.V06, "Exterior del pabellón"), e(TOMAS.T29, "Taller de máquinas"), e(TOMAS.T31, "Cerámica y hornos"), e(TOMAS.T30, "Carpintería y maquetas")] },
+  { grupo: "Onda", nivel: "N3 y N4", items: [e(TOMAS.T21, "Sala de ensayo"), e(TOMAS.T35, "Sala de foley"), e(TOMAS.T37, "Sala de mezcla"), e(TOMAS.T36, "Electroacústica"), e(TOMAS.T18, "Terraza ajardinada")] },
+  { grupo: "Luz", nivel: "N5 y N6", items: [e(TOMAS.T49, "Pasillo a primera hora"), e(TOMAS.T34, "Plató B"), e(TOMAS.T33, "Sala de mapping"), e(TOMAS.T32, "Animación y posproducción"), e(TOMAS.V14, "Terraza frente al Ávila")] },
+  { grupo: "Código", nivel: "N7 y N8", items: [e(TOMAS.T39, "Laboratorio de juegos"), e(TOMAS.T40, "Robótica"), e(TOMAS.T41, "Soldadura de placas"), e(TOMAS.T38, "Sala inmersiva"), e(TOMAS.V13, "Terraza")] },
 ];

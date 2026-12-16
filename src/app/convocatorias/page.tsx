@@ -16,6 +16,7 @@ export default function Convocatorias() {
       <Nav />
       <main id="main">
         <Cabecera migas="Comunidad / Convocatorias" titulo="Convocatorias abiertas" lead="Para egresados, docentes y alumnos. Las empresas y aliados publican aquí a través de vinculación." />
+        <figure className="wrap" style={{ paddingBottom: 40 }}><div style={{ aspectRatio: "21/8", background: "url(/img/tomas/T52.jpg) center/cover" }} role="img" aria-label="Pozo de luz con la gráfica de la temporada, donde se cuelga cada convocatoria" /></figure>
         <section className="wrap" style={{ paddingBottom: 56 }}>
           <Momento id="convocatorias-tablon">
             {CONVOCATORIAS.map((c) => (

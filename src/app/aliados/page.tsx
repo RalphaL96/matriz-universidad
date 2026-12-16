@@ -21,6 +21,7 @@ export default function Aliados() {
       <Nav />
       <main id="main">
         <Cabecera migas="Información para / Aliados" titulo="Talento, convenios y talleres" lead="Empresas, estudios e instituciones trabajan con MATRIZ por uno de tres caminos. Todos pasan por vinculación, que responde en cinco días hábiles." />
+        <figure className="wrap" style={{ paddingBottom: 40 }}><div style={{ aspectRatio: "21/8", background: "url(/img/tomas/T44.jpg) center/cover" }} role="img" aria-label="Sala de conferencias donde se reciben los aliados" /></figure>
         <section className="wrap" style={{ paddingBottom: 56 }}>
           <Momento id="aliados-caminos" className="grid3">
             {CAMINOS_ALIADO.map((c) => (

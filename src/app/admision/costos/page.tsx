@@ -17,6 +17,7 @@ export default function Costos() {
         <Cabecera migas="Admisión 2028 / Costos y becas" titulo="Cuánto cuesta y cómo pagarlo" lead="Todo lo que una familia necesita para decidir, en una página que se puede compartir.">
           <div style={{ marginTop: 24, display: "flex", gap: 12, flexWrap: "wrap" }}><Compartir titulo="Costos y becas · Universidad Matriz" texto="Compartir con mi familia" /></div>
         </Cabecera>
+        <figure className="wrap" style={{ paddingBottom: 40 }}><div style={{ aspectRatio: "21/8", background: "url(/img/tomas/T48.jpg) center/cover" }} role="img" aria-label="Tienda UM, donde se compran los kits" /></figure>
 
         <section className="wrap cols2" style={{ paddingBottom: 56 }}>
           <div>

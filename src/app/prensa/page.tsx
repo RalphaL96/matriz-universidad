@@ -8,7 +8,7 @@ import UM from "@/components/UM";
 import { DATOS_CLAVE, NOTAS_PRENSA, VOCEROS } from "@/lib/contenido";
 export const metadata = { title: "Sala de prensa", description: "Kit de prensa, datos clave, notas y voceros de Universidad Matriz." };
 
-const FOTOS = [["llegada_aire", "El edificio en su manzana"], ["llegada", "Llegada al edificio"], ["pozo", "Pozo de luz del Ágora"], ["biblioteca_grada", "Biblioteca"], ["metro_anden", "Andén del metro"], ["taller_pigmento", "Taller de Pigmento"], ["taller_luz", "Taller de Luz"], ["techo_aire", "Jardines del techo"], ["noche", "De noche"]];
+const FOTOS = [["/img/tomas/T16.jpg", "Llegada al edificio"], ["/img/tomas/T20.jpg", "Vista aérea"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/edificio/16_taller_pigmento.jpg", "Taller de Pigmento"], ["/img/tomas/T40.jpg", "Robótica de Código"]];
 
 // Sala de prensa (S18): lo que necesitan periodistas e investigadores, sin escribir un correo.
 export default function Prensa() {
@@ -30,8 +30,8 @@ export default function Prensa() {
               <p className="mo" style={{ marginTop: 10 }}>Logo UM · SVG ↓</p>
             </a>
             {FOTOS.map(([f, t]) => (
-              <a key={f} href={`/img/espacios/${f}.jpg`} download style={{ display: "block" }}>
-                <div style={{ aspectRatio: "16/10", background: `url(/img/espacios/${f}.jpg) center/cover` }} role="img" aria-label={t} />
+              <a key={f} href={f} download style={{ display: "block" }}>
+                <div style={{ aspectRatio: "16/10", background: `url(${f}) center/cover` }} role="img" aria-label={t} />
                 <p className="mo" style={{ marginTop: 10 }}>{t} · JPG ↓</p>
               </a>
             ))}

@@ -21,7 +21,7 @@ export default function Nav({ dark = false }: { dark?: boolean }) {
   return (
     <header className={dark ? "dark" : ""} style={{ position: "relative", zIndex: 20, background: dark ? "var(--ink)" : "var(--paper)" }}>
       <a href="#main" className="skip">Saltar al contenido</a>
-      <div className="wrap" style={{ display: "flex", alignItems: "center", gap: 32, height: 96, borderBottom: `1px solid ${dark ? "rgba(255,255,255,.35)" : "var(--ink)"}`, marginInline: "var(--pad)", paddingInline: 0 }}>
+      <div className="wrap" style={{ display: "flex", alignItems: "center", gap: "clamp(12px, 2.4vw, 32px)", height: 96, borderBottom: `1px solid ${dark ? "rgba(255,255,255,.35)" : "var(--ink)"}`, marginInline: "var(--pad)", paddingInline: 0 }}>
         <Link href="/" aria-label="Inicio"><UM color={c} width={96} /></Link>
         <nav className="mo hide-m" style={{ display: "flex", gap: "clamp(14px, 1.8vw, 28px)", fontSize: 13, marginLeft: 8, whiteSpace: "nowrap" }} aria-label="Principal">
           {MENU.map(([t, h]) => <Link key={h} href={h}>{t}</Link>)}
@@ -36,7 +36,7 @@ export default function Nav({ dark = false }: { dark?: boolean }) {
           )}
         </div>
         <Link className="mo hide-m" style={{ fontSize: 13, whiteSpace: "nowrap" }} href="/entrar">Entrar</Link>
-        <Link className={`btn ${dark ? "btn-paper" : "btn-ink"}`} href="/admision/postular" style={{ whiteSpace: "nowrap" }}>Postular · 2028</Link>
+        <Link className={`btn ${dark ? "btn-paper" : "btn-ink"}`} href="/admision/postular" style={{ whiteSpace: "nowrap" }}>Postular<span className="hide-s"> · 2028</span></Link>
         <button className="mo" style={{ display: "none" }} id="menu-m" aria-expanded={open} onClick={() => setOpen(!open)}>Menú</button>
       </div>
       <style>{`@media (max-width:900px){#menu-m{display:block!important}} @media (max-width:1240px){.hide-l{display:none!important}}`}</style>

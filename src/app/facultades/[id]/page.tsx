@@ -8,6 +8,7 @@ import { FACULTADES, OBRAS, EVENTOS, fac } from "@/lib/data";
 import { DOCENTES } from "@/lib/contenido";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
+import { TOMAS_FACULTAD } from "@/lib/tomas";
 
 export function generateStaticParams() { return FACULTADES.map((f) => ({ id: f.id })); }
 export async function generateMetadata({ params }: PageProps<"/facultades/[id]">) {
@@ -95,7 +96,7 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
             <h2 className="sa" style={{ fontSize: 40, marginTop: 10, marginBottom: 32 }}>Del taller al Tiraje</h2>
             <div className="grid3" style={{ rowGap: 48 }}>
               {obras.map((o) => <ObraCard key={o.slug} o={o} />)}
-              {f.fotos.slice(obras.length, 3).map((p) => <div key={p} style={{ aspectRatio: "16/10", background: `url(/img/taller/${p}.jpg) center/cover` }} role="img" aria-label={`Taller de ${f.nombre}`} />)}
+              {TOMAS_FACULTAD[f.id].slice(obras.length, 3).map((t) => <figure key={t.src}><div style={{ aspectRatio: "16/10", background: `url(${t.src}) center/cover` }} role="img" aria-label={t.alt} /><figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{t.alt}</figcaption></figure>)}
             </div>
           </div>
         </section>

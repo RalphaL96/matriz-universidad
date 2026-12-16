@@ -66,7 +66,7 @@ export default function Home() {
         </section>
 
         <section className="wrap" style={{ paddingTop: 64, paddingBottom: 64, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
-          <Momento id="portada-edificio" style={{ minHeight: 420, background: "url(/img/edificio/01_llegada.jpg) center/cover", gridColumn: "span 2" }} role="img" aria-label="Render del edificio de Universidad Matriz" />
+          <Momento id="portada-edificio" style={{ minHeight: 420, background: "url(/img/tomas/T16.jpg) center/cover", gridColumn: "span 2" }} role="img" aria-label="Render del edificio de Universidad Matriz" />
           <div>
             <p className="mo mut">04 · Edificio</p>
             <h2 className="sa" style={{ fontSize: 56, marginTop: 12 }}>Un edificio que es un taller</h2>

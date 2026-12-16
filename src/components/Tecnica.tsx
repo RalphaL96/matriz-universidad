@@ -26,14 +26,14 @@ function mix(c: string, k: number, to = 0) {
   return `rgb(${f(r)},${f(g)},${f(b)})`;
 }
 
-type Shade = { base: string; d16: string; d22: string; d28: string; d35: string; d45: string; d55: string; d18: string; l35: string; d08: string };
-function shades(col: string): Shade {
+export type Shade = { base: string; d16: string; d22: string; d28: string; d35: string; d45: string; d55: string; d18: string; l35: string; d08: string };
+export function shades(col: string): Shade {
   return { base: col, d08: mix(col, 0.08), d16: mix(col, 0.16), d18: mix(col, 0.18), d22: mix(col, 0.22), d28: mix(col, 0.28), d35: mix(col, 0.35), d45: mix(col, 0.45), d55: mix(col, 0.55), l35: mix(col, 0.35, 255) };
 }
 
 const P = (pts: [number, number][]) => pts.map((p) => `${p[0].toFixed(2)},${p[1].toFixed(2)}`).join(" ");
 
-function cell(tec: T, X: number, Y: number, s: number, tt: number, sh: Shade, flip: boolean, back: boolean, k: string, det: number) {
+export function cell(tec: T, X: number, Y: number, s: number, tt: number, sh: Shade, flip: boolean, back: boolean, k: string, det: number) {
   const t = Math.max(0, Math.min(1, tt));
   if (tec === "PIG") {
     // Diafragma de punto: disco de 8 hojas que crece; dos planos en damero para que los puntos se fundan.

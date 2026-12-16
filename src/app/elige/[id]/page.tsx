@@ -2,11 +2,11 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import Tecnica from "@/components/Tecnica";
 import ObraCard from "@/components/ObraCard";
 import Compartir from "@/components/Compartir";
 import Momento from "@/components/Momento";
 import Carreras from "./Carreras";
+import Signo from "./Signo";
 import { FACULTADES, OBRAS, fac } from "@/lib/data";
 
 // Resultado de Elige tu matriz: tiene su propia dirección para compartir (principio 6).
@@ -26,14 +26,14 @@ export default async function Resultado({ params }: PageProps<"/elige/[id]">) {
       <main id="main">
         <section className="dark wrap" style={{ paddingTop: 40, paddingBottom: 56 }}>
           <p className="mo mut"><Link href="/elige">Elige tu matriz</Link> / Resultado</p>
-          <Momento id="elige-resultado" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 40, marginTop: 16, alignItems: "end" }}>
+          <Momento id="elige-resultado" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 420px), 1fr))", gap: 48, marginTop: 16, alignItems: "end" }}>
             <div>
               <p className="mo" style={{ color: f.color }}>Tu matriz es</p>
-              <h1 className="sa" style={{ fontSize: "clamp(72px, 10vw, 150px)", lineHeight: 0.9, marginTop: 8 }}>{f.nombre}</h1>
+              <h1 className="sa" style={{ fontSize: "clamp(56px, 7.4vw, 120px)", lineHeight: 0.9, marginTop: 8 }}>{f.nombre}</h1>
               <p className="sa" style={{ fontSize: "clamp(32px, 3.6vw, 52px)", color: f.color, marginTop: 16 }}>La matriz {f.verbo}.</p>
               <p className="lead" style={{ marginTop: 16, maxWidth: 520 }}>{f.intro}</p>
             </div>
-            <Tecnica tec={f.tec} color={f.color} cols={14} rows={8} seed={9} style={{ width: "100%", aspectRatio: "14/8" }} />
+            <Signo fac={f.id} />
           </Momento>
           <Carreras fac={f.id} />
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 32 }}>
