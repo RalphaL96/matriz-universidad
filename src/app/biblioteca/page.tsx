@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Buscador from "@/components/Buscador";
 import Link from "next/link";
+import Siguiente from "@/components/Siguiente";
 export const metadata = { title: "Biblioteca" };
 const PASOS = [
   ["01", "Busca", "Por palabra clave, autor, tema, número Dewey o signatura, desde la web, la app o los terminales de la sala."],
@@ -35,6 +36,7 @@ export default function Biblioteca() {
             <Link href="/biblioteca/mostrador" className="btn btn-line"><span>Mostrador: préstamos y arco</span><span>→</span></Link>
           </div>
         </section>
+        <Siguiente de="biblioteca" />
       </main>
       <Footer />
     </>

@@ -1,0 +1,21 @@
+import Nav from "@/components/Nav";
+import Footer from "@/components/Footer";
+import Roles from "./Roles";
+export const metadata = { title: "Entrar" };
+
+// Entrar (S19): una cuenta de por vida; la app abre con la cara que toca según el rol.
+export default function Entrar() {
+  return (
+    <>
+      <Nav dark />
+      <main id="main" className="dark wrap" style={{ paddingTop: 40, paddingBottom: 80, minHeight: "70vh" }}>
+        <p className="mo mut">Entrar a la app MATRIZ</p>
+        <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12 }}>Una cuenta, cuatro caras</h1>
+        <p className="lead" style={{ maxWidth: 600, marginTop: 16 }}>Postulas, estudias, enseñas o egresas con la misma cuenta. Elige con qué rol entras.</p>
+        <Roles />
+        <p className="mo mut" style={{ marginTop: 24, fontSize: 10.5 }}>Prototipo de tesis: el rol se guarda en este navegador, sin contraseña</p>
+      </main>
+      <Footer />
+    </>
+  );
+}
