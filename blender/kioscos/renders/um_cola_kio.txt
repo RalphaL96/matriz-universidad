@@ -1,0 +1,29 @@
+23:45:27 inicio kio final pid 18100
+23:45:29 script um_materiales_v1.py 2.0 s
+23:45:29 script um_iluminacion_v1.py 0.0 s
+23:45:29 script um_graficas_v1.py 0.0 s
+23:45:29 script um_kioscos_v1.py 0.0 s
+23:45:30 build {"kioscos": 8, "ocultos_ifc": 16, "objetos": 203}
+23:45:30 camaras ["cam_kio_1_arepera", "cam_kio_1_arepera_dentro", "cam_kio_2_cachapas", "cam_kio_2_cachapas_dentro", "cam_kio_3_empanadas", "cam_kio_3_empanadas_dentro", "cam_kio_4_parrilla", "cam_kio_4_parrilla_dentro", "cam_kio_5_almuerzo", "cam_kio_5_almuerzo_dentro", "cam_kio_6_pasta", "cam_kio_6_pasta_dentro", "cam_kio_7_cafe", "cam_kio_7_cafe_dentro", "cam_kio_8_jugos", "cam_kio_8_jugos_dentro", "cam_kio_corte_1_2", "cam_kio_corte_3_4", "cam_kio_corte_5_6", "cam_kio_corte_7_8"]
+23:45:31 GUARDADO C:\Users\rafa_\Claude\matriz-medios\universidad_matriz_bim.blend
+23:47:41 render cam_kio_1_arepera 129.8
+23:49:55 render cam_kio_2_cachapas 134.1
+23:52:12 render cam_kio_3_empanadas 136.6
+23:54:30 render cam_kio_4_parrilla 137.8
+23:56:46 render cam_kio_5_almuerzo 135.7
+23:58:59 render cam_kio_6_pasta 133.0
+00:01:10 render cam_kio_7_cafe 131.5
+00:03:27 render cam_kio_8_jugos 136.3
+00:05:41 render cam_kio_1_arepera_dentro 134.6
+00:08:00 render cam_kio_2_cachapas_dentro 138.3
+00:10:17 render cam_kio_3_empanadas_dentro 137.1
+00:12:35 render cam_kio_4_parrilla_dentro 137.9
+00:14:50 render cam_kio_5_almuerzo_dentro 135.6
+00:17:04 render cam_kio_6_pasta_dentro 133.5
+00:19:22 render cam_kio_7_cafe_dentro 138.2
+00:21:37 render cam_kio_8_jugos_dentro 134.6
+00:23:50 render cam_kio_corte_1_2 133.1
+00:26:05 render cam_kio_corte_3_4 135.4
+00:28:19 render cam_kio_corte_5_6 133.6
+00:30:26 render cam_kio_corte_7_8 127.4
+00:30:27 fin kio
