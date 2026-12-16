@@ -3,7 +3,12 @@ import { notFound } from "next/navigation";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Tecnica from "@/components/Tecnica";
-import { FACULTADES, fac } from "@/lib/data";
+import { FACULTADES, OBRAS, fac } from "@/lib/data";
+import { CALENDARIO_2028, REQUISITOS } from "@/lib/contenido";
+import ObraCard from "@/components/ObraCard";
+import CostosResumen from "@/components/CostosResumen";
+import Momento from "@/components/Momento";
+import Siguiente from "@/components/Siguiente";
 
 export function generateStaticParams() {
   return FACULTADES.flatMap((f) => f.carreras.map((c) => ({ id: f.id, carrera: c.slug })));
@@ -19,6 +24,9 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
   const f = fac(p.id);
   const c = f?.carreras.find((x) => x.slug === p.carrera);
   if (!f || !c) notFound();
+  const obras = OBRAS.filter((o) => o.carrera === c.nombre);
+  const otras = obras.length ? [] : OBRAS.filter((o) => o.facultad === f.id).slice(0, 3);
+  const postular = `/admision/postular?facultad=${f.id}&carrera=${c.slug}`;
   return (
     <>
       <Nav />
@@ -31,11 +39,11 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
           </div>
           <div style={{ width: "min(400px, 100%)" }}>
             <div className="dark" style={{ padding: 16 }}><Tecnica tec={f.tec} color={f.color} cols={9} rows={4} seed={5} style={{ width: "100%", aspectRatio: "9/4" }} /></div>
-            <Link href={`/admision?facultad=${f.id}&carrera=${c.slug}#postular`} className="btn" style={{ background: f.color, color: "var(--ink)", width: "100%", marginTop: 12 }}><span>Postular a {c.nombre}</span><span>→</span></Link>
+            <Link href={postular} className="btn" style={{ background: f.color, color: "var(--ink)", width: "100%", marginTop: 12 }}><span>Postular a {c.nombre}</span><span>→</span></Link>
           </div>
         </section>
         <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
-          <div>
+          <Momento id="carrera-plan">
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Plan de estudios</h2>
             <ol className="mo" style={{ listStyle: "none" }}>
               {SEM.map((s, i) => (
@@ -44,7 +52,7 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
                 </li>
               ))}
             </ol>
-          </div>
+          </Momento>
           <div>
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Talleres de la carrera</h2>
             {c.talleres.map((t) => (
@@ -56,6 +64,28 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
             <p className="lead">Egresas con un portafolio público de proyectos con su bitácora completa, las certificaciones de las máquinas de tu facultad y una pieza en la exposición de grado.</p>
           </div>
         </section>
+
+        <section className="wrap" style={{ paddingBottom: 64 }}>
+          <div style={{ borderTop: "1px solid var(--ink)", paddingTop: 40 }}>
+            <p className="mo mut">Obra de egresados · {obras.length ? c.nombre : f.nombre}</p>
+            <h2 className="sa" style={{ fontSize: 40, marginTop: 10, marginBottom: 32 }}>Lo que sale de esta carrera</h2>
+            <div className="grid3" style={{ rowGap: 48 }}>{(obras.length ? obras : otras).map((o) => <ObraCard key={o.slug} o={o} />)}</div>
+          </div>
+        </section>
+
+        <section className="dark wrap cols2" style={{ paddingTop: 56, paddingBottom: 56 }} aria-label="Cómo entrar">
+          <div>
+            <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Requisitos</h2>
+            {REQUISITOS.map((r) => <p key={r} style={{ borderTop: "1px solid currentColor", padding: "12px 0", fontSize: 16 }}>{r}</p>)}
+            <h2 className="sc" style={{ fontSize: 34, margin: "32px 0 16px" }}>Fechas 2028</h2>
+            {CALENDARIO_2028.slice(1, 4).map(([d, t]) => <p key={t} className="mo" style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid currentColor", padding: "12px 0" }}><span>{t}</span><span className="mut">{d}</span></p>)}
+          </div>
+          <div>
+            <CostosResumen fac={f.id} />
+            <Link href={postular} className="btn" style={{ background: f.color, color: "var(--ink)", width: "100%", marginTop: 32 }}><span>Postular a esta carrera</span><span>→</span></Link>
+          </div>
+        </section>
+        <Siguiente pasos={[{ t: "Postular a esta carrera", h: postular }, { t: "Costos y becas", h: "/admision/costos" }]} />
       </main>
       <Footer />
     </>

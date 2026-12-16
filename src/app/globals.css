@@ -41,3 +41,16 @@ h1, h2, h3, p, .t { text-wrap: balance; }
   .hide-m { display: none !important; }
 }
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: var(--ink); padding: 8px; }
+
+/* Momentos de diseño (ver MOMENTOS.md). --p va de 0 a 1 mientras el momento cruza la pantalla. */
+.momento { position: relative; --p: 0; }
+[data-guia="momentos"] .momento { outline: 1px dashed var(--pig); outline-offset: -1px; }
+[data-guia="momentos"] .momento::before { content: attr(data-momento) " · " attr(data-momento-tipo); position: absolute; top: 0; left: 0; z-index: 60; pointer-events: none; background: var(--pig); color: var(--ink); font: 500 10px/1.6 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; }
+@media (prefers-reduced-motion: reduce) { .momento * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { padding: 10px 14px; border: 1px solid currentColor; display: inline-flex; gap: 8px; align-items: center; font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
+.chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+.dark .chip[aria-pressed="true"], .dark .chip[aria-checked="true"] { background: #fff; color: var(--ink); border-color: #fff; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; }

@@ -4,7 +4,10 @@ import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import Tecnica from "@/components/Tecnica";
 import ObraCard from "@/components/ObraCard";
-import { FACULTADES, OBRAS, fac } from "@/lib/data";
+import { FACULTADES, OBRAS, EVENTOS, fac } from "@/lib/data";
+import { DOCENTES } from "@/lib/contenido";
+import Momento from "@/components/Momento";
+import Siguiente from "@/components/Siguiente";
 
 export function generateStaticParams() { return FACULTADES.map((f) => ({ id: f.id })); }
 export async function generateMetadata({ params }: PageProps<"/facultades/[id]">) {
@@ -23,6 +26,8 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
   const f = fac((await params).id);
   if (!f) notFound();
   const obras = OBRAS.filter((o) => o.facultad === f.id);
+  const docentes = DOCENTES.filter((d) => d.fac === f.id);
+  const eventos = EVENTOS.filter((e) => e.fac === f.id);
   const control = [f.color, "#c43893", "#8f2a6c", "#5a1c46", "#2b0f22", "#fff", "#cfcbc4", "#9A968F", "#6f6b65", "#0E0E13"];
   return (
     <>
@@ -34,14 +39,14 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
             <p className="mo mut"><Link href="/facultades">Facultades</Link> / {f.n} · Piso {f.piso}</p>
             <h1 className="sa" style={{ fontSize: "clamp(72px, 10.4vw, 150px)", marginTop: 12, lineHeight: 0.9 }}>{f.nombre}</h1>
           </div>
-          <div style={{ display: "grid", gridTemplateColumns: "minmax(0, 72%) 1fr", gap: 40, marginTop: 40, alignItems: "start" }}>
+          <Momento id="facultad-portada" style={{ display: "grid", gridTemplateColumns: "minmax(0, 72%) 1fr", gap: 40, marginTop: 40, alignItems: "start" }}>
             <Tecnica tec={f.tec} color={f.color} cols={26} rows={9} seed={21} style={{ width: "100%", aspectRatio: "26/9" }} />
             <div style={{ paddingRight: "var(--pad)" }}>
               <p className="sa" style={{ fontSize: "clamp(36px, 4vw, 58px)", color: f.color }}>La matriz {f.verbo}.</p>
               <p className="lead" style={{ marginTop: 20 }}>{f.intro}</p>
-              <Link href={`/admision?facultad=${f.id}#postular`} className="btn" style={{ background: f.color, color: "var(--ink)", marginTop: 28, width: "100%" }}><span>Postular a {f.nombre}</span><span>→</span></Link>
+              <Link href={`/admision/postular?facultad=${f.id}`} className="btn" style={{ background: f.color, color: "var(--ink)", marginTop: 28, width: "100%" }}><span>Postular a {f.nombre}</span><span>→</span></Link>
             </div>
-          </div>
+          </Momento>
           <div className="wrap" style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 28 }}>
             <div style={{ display: "flex", gap: 2 }}>{control.map((c) => <span key={c} style={{ width: 22, height: 22, background: c }} />)}</div>
             <span className="mo mut hide-m" style={{ fontSize: 11 }}>Barra de control · {f.tecnica} · 26 × 9 celdas</span>
@@ -53,7 +58,7 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
           </dl>
         </section>
 
-        <section className="wrap" style={{ paddingTop: 56, paddingBottom: 64 }}>
+        <section className="wrap" id="carreras" style={{ paddingTop: 56, paddingBottom: 64 }}>
           <p className="mo mut">Carreras · 8 semestres · licenciatura</p>
           <h2 className="sa" style={{ fontSize: "clamp(40px, 4vw, 56px)", marginTop: 12, marginBottom: 32 }}>{f.carreras.length} carreras en el piso {f.piso}</h2>
           {f.carreras.map((c, i) => (
@@ -68,7 +73,7 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
         </section>
 
         <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
-          <div style={{ gridColumn: "span 2", minHeight: 420, background: `url(${f.render}) center/cover` }} role="img" aria-label={`Taller de ${f.nombre}`} />
+          <Momento id="facultad-taller" style={{ gridColumn: "span 2", minHeight: 420, background: `url(${f.render}) center/cover` }} role="img" aria-label={`Taller de ${f.nombre}`} />
           <div>
             <p className="mo mut">Talleres del piso {f.piso}</p>
             <h2 className="sa" style={{ fontSize: 48, marginTop: 12 }}>Las máquinas se ganan</h2>
@@ -94,6 +99,30 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
             </div>
           </div>
         </section>
+
+        <section className="wrap cols2" style={{ paddingBottom: 72 }}>
+          <div>
+            <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Docentes de {f.nombre}</h2>
+            {docentes.map((d) => (
+              <div key={d.nombre} style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
+                <span style={{ fontSize: 17 }}>{d.nombre}</span><span className="mo mut">{d.area}</span>
+              </div>
+            ))}
+            <div style={{ borderTop: "1px solid var(--ink)" }} />
+          </div>
+          <div>
+            <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Eventos de {f.nombre}</h2>
+            {eventos.map((e) => (
+              <Link key={e.slug} href={`/agenda/${e.slug}`} style={{ display: "grid", gridTemplateColumns: "90px 1fr auto", gap: 12, alignItems: "baseline", borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
+                <span><span className="sa" style={{ fontSize: 32 }}>{e.dia}</span> <span className="mo">{e.mes}</span></span>
+                <span className="sc" style={{ fontSize: 24 }}>{e.titulo}</span><span className="mo">{e.hora} →</span>
+              </Link>
+            ))}
+            {eventos.length === 0 && <p className="lead" style={{ borderTop: "1px solid var(--ink)", paddingTop: 14 }}>Sin eventos este mes.</p>}
+            <div style={{ borderTop: "1px solid var(--ink)" }} />
+          </div>
+        </section>
+        <Siguiente pasos={[{ t: `Ver carreras de ${f.nombre}`, h: `/facultades/${f.id}#carreras` }, { t: `Obra de ${f.nombre}`, h: `/obra?facultad=${f.id}` }]} />
       </main>
       <Footer />
     </>

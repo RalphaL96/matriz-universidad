@@ -1,6 +1,9 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
-import Icon from "@/components/Icon";
+import Llegar from "@/components/Llegar";
+import Momento from "@/components/Momento";
+import Siguiente from "@/components/Siguiente";
+import { HORARIOS, SEGURIDAD } from "@/lib/contenido";
 import Visita from "./Visita";
 import { FACULTADES } from "@/lib/data";
 export const metadata = { title: "Edificio" };
@@ -19,25 +22,28 @@ export default function Edificio() {
         <section className="wrap" style={{ paddingTop: 40, paddingBottom: 48 }}>
           <p className="mo mut">Edificio</p>
           <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12, maxWidth: 1000 }}>Un edificio que es un taller</h1>
-          <div style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/edificio/01_llegada.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
+          <Momento id="edificio-portada" style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/edificio/01_llegada.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
         </section>
         <section className="wrap" style={{ paddingBottom: 64, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 48 }}>
-          <div>
-            <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Pisos</h2>
+          <Momento id="edificio-pisos">
+            <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>46 talleres en 5 pisos</h2>
             {PISOS.map((x) => (
               <div key={x.p} style={{ display: "grid", gridTemplateColumns: "56px 8px 1fr", gap: 16, alignItems: "center", borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
                 <span className="sa" style={{ fontSize: 32 }}>{x.p}</span><span style={{ width: 8, height: 40, background: x.c }} />
                 <span><span className="sc" style={{ fontSize: 26 }}>{x.n}</span><br /><span className="mo mut" style={{ fontSize: 11 }}>{x.d}</span></span>
               </div>
             ))}
+          </Momento>
+          <Momento id="edificio-llegar"><Llegar /></Momento>
+        </section>
+        <section className="wrap cols2" style={{ paddingBottom: 64 }}>
+          <div>
+            <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Seguridad</h2>
+            {SEGURIDAD.map((x) => <p key={x} style={{ borderTop: "1px solid var(--ink)", padding: "13px 0", fontSize: 16 }}>{x}</p>)}
           </div>
-          <div id="llegar">
-            <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Llegar</h2>
-            {[["CI-13", "Metro", "Bajas del andén y subes directo al nivel −1, sin salir a la calle."], ["CI-11", "Autobús", "Bahía techada en la fachada norte, a 4 minutos del Ágora."], ["CI-08", "Carro", "Estacionamiento subterráneo con rampa y pasarela al Ágora."], ["CI-10", "Bicicleta", "Estacionamiento cubierto en el nivel −2."], ["CI-12", "Cola entre alumnos", "Desde la app MATRIZ, por rutas y horarios."]].map(([c, a, b]) => (
-              <div key={a} style={{ display: "grid", gridTemplateColumns: "32px 1fr", gap: 14, borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
-                <Icon code={c} size={24} /><div><p className="sc" style={{ fontSize: 24 }}>{a}</p><p style={{ fontSize: 15, color: "var(--body)", marginTop: 4 }}>{b}</p></div>
-              </div>
-            ))}
+          <div>
+            <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Horarios</h2>
+            {HORARIOS.map(([k, v]) => <p key={k} className="mo" style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "13px 0" }}><span>{k}</span><span className="mut">{v}</span></p>)}
           </div>
         </section>
         <section className="wrap" style={{ paddingBottom: 64 }}>
@@ -52,6 +58,7 @@ export default function Edificio() {
           <p className="lead" style={{ maxWidth: 520, marginTop: 14 }}>Recorremos la plaza, el Ágora y los cinco pisos de talleres. Dura 90 minutos y sale del Ágora.</p>
           <Visita />
         </section>
+        <Siguiente de="edificio" />
       </main>
       <Footer />
     </>

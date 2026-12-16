@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
+import MomentosMotor from "@/components/MomentosMotor";
 
 export const metadata: Metadata = {
   title: { default: "Universidad Matriz", template: "%s · Universidad Matriz" },
@@ -14,7 +15,7 @@ export const viewport: Viewport = { themeColor: "#0e0e13" };
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="es">
-      <body>{children}</body>
+      <body>{children}<MomentosMotor /></body>
     </html>
   );
 }
