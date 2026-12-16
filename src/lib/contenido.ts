@@ -138,7 +138,7 @@ export const PREGUNTAS: { p: string; o: [string, FacId, string][] }[] = [
 export type Espacio = { toma: Toma; t: string };
 const e = (toma: Toma, t: string): Espacio => ({ toma, t });
 export const ESPACIOS: { grupo: string; nivel: string; items: Espacio[] }[] = [
-  { grupo: "Llegada", nivel: "Calle", items: [e(TOMAS.T16, "Llegada por la calle"), e(TOMAS.T20, "Vista aérea"), e(TOMAS.T17, "Plaza")] },
+  { grupo: "Llegada", nivel: "Calle", items: [e(TOMAS.T16, "Llegada por la calle"), e(TOMAS.T17, "Plaza")] },
   { grupo: "Metro y sótano", nivel: "S1", items: [e(TOMAS.T19, "Bajada al metro"), e(TOMAS.V22, "Gradas del metro"), e(TOMAS.T12, "Control de acceso"), e(TOMAS.T44, "Sala de conferencias")] },
   { grupo: "Ágora", nivel: "PB", items: [e(TOMAS.T24, "Ágora"), e(TOMAS.V08, "Ágora con el pozo de luz"), e(TOMAS.T52, "Pozo de luz"), e(TOMAS.T50, "Tótem de ruta"), e(TOMAS.T45, "Sala de exposiciones")] },
   { grupo: "Servicios", nivel: "Edificio", items: [e(TOMAS.T46, "Admisión"), e(TOMAS.T47, "Servicio médico"), e(TOMAS.T48, "Tienda UM")] },

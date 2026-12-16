@@ -59,7 +59,7 @@ export default function Edificio() {
                   {g.items.map((x) => (
                     <figure key={x.toma.src}>
                       <div style={{ aspectRatio: "16/10", background: `url(${x.toma.src}) center/cover` }} role="img" aria-label={x.toma.alt} />
-                      <figcaption style={{ marginTop: 10 }}><span className="sc" style={{ fontSize: 20 }}>{x.t}</span><br /><span className="mo mut" style={{ fontSize: 11 }}>{x.toma.alt}</span></figcaption>
+                      <figcaption style={{ marginTop: 10 }}><span className="sc" style={{ fontSize: 20 }}>{x.t}</span>{x.toma.alt !== x.t && <><br /><span className="mo mut" style={{ fontSize: 11 }}>{x.toma.alt}</span></>}</figcaption>
                     </figure>
                   ))}
                 </div>
