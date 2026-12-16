@@ -17,7 +17,7 @@ export default function Familias() {
       <main id="main">
         <Cabecera migas="Información para / Familias" titulo="Lo que una familia necesita saber" lead="Cuánto cuesta, qué tan seguro es, cómo se llega y quién dirige. Todo aquí, y al final una visita para verlo con sus propios ojos." />
         <section className="wrap" style={{ paddingBottom: 56 }}>
-          <Momento id="familias-portada" style={{ minHeight: "48vh", background: "url(/img/edificio/07_agora_acceso.jpg) center/cover" }} role="img" aria-label="Acceso al Ágora de Universidad Matriz" />
+          <Momento id="familias-portada" style={{ minHeight: "48vh", background: "url(/img/tomas/T24.jpg) center/cover" }} role="img" aria-label="Acceso al Ágora de Universidad Matriz" />
         </section>
         <section className="wrap cols2" style={{ paddingBottom: 56 }}>
           <CostosResumen />

@@ -9,6 +9,7 @@ import ObraCard from "@/components/ObraCard";
 import CostosResumen from "@/components/CostosResumen";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
+import { TOMA_CARRERA } from "@/lib/tomas";
 
 export function generateStaticParams() {
   return FACULTADES.flatMap((f) => f.carreras.map((c) => ({ id: f.id, carrera: c.slug })));
@@ -42,6 +43,12 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
             <Link href={postular} className="btn" style={{ background: f.color, color: "var(--ink)", width: "100%", marginTop: 12 }}><span>Postular a {c.nombre}</span><span>→</span></Link>
           </div>
         </section>
+        {TOMA_CARRERA[c.nombre] && (
+          <figure className="wrap" style={{ paddingBottom: 56 }}>
+            <div style={{ aspectRatio: "21/9", background: `url(${TOMA_CARRERA[c.nombre].src}) center/cover` }} role="img" aria-label={TOMA_CARRERA[c.nombre].alt} />
+            <figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{TOMA_CARRERA[c.nombre].alt}</figcaption>
+          </figure>
+        )}
         <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
           <Momento id="carrera-plan">
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Plan de estudios</h2>

@@ -13,7 +13,7 @@ const PISOS = [
   { p: "−1", n: "Caja Negra y metro", d: "Auditorio, proyección y acceso directo al metro", c: "#9A968F" },
   { p: "−2", n: "Estacionamiento", d: "Carros, motos y bicicletas", c: "#9A968F" },
 ];
-const RENDERS = [["03_plaza", "Plaza"], ["07_agora_acceso", "Ágora"], ["04_avila", "Terraza frente al Ávila"], ["21_bajada_metro", "Bajada al metro"], ["23_jardin", "Jardín perimetral"], ["02_axonometrica", "Axonometría"]];
+const RENDERS = [["/img/tomas/T20.jpg", "Vista aérea con la sobreventana"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/tomas/T18.jpg", "Terraza de Onda"], ["/img/tomas/T19.jpg", "Bajada al metro"], ["/img/tomas/T12.jpg", "Control de acceso del metro"], ["/img/edificio/23_jardin.jpg", "Jardín perimetral"], ["/img/tomas/T49.jpg", "Pasillo de Luz a primera hora"], ["/img/tomas/T52.jpg", "Pozo de luz"]];
 export default function Edificio() {
   return (
     <>
@@ -22,7 +22,7 @@ export default function Edificio() {
         <section className="wrap" style={{ paddingTop: 40, paddingBottom: 48 }}>
           <p className="mo mut">Edificio</p>
           <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12, maxWidth: 1000 }}>Un edificio que es un taller</h1>
-          <Momento id="edificio-portada" style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/edificio/01_llegada.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
+          <Momento id="edificio-portada" style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/tomas/T16.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
         </section>
         <section className="wrap" style={{ paddingBottom: 64, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 48 }}>
           <Momento id="edificio-pisos">
@@ -49,7 +49,7 @@ export default function Edificio() {
         <section className="wrap" style={{ paddingBottom: 64 }}>
           <div className="grid3">
             {RENDERS.map(([f, t]) => (
-              <figure key={f}><div style={{ aspectRatio: "16/10", background: `url(/img/edificio/${f}.jpg) center/cover` }} role="img" aria-label={t} /><figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{t}</figcaption></figure>
+              <figure key={f}><div style={{ aspectRatio: "16/10", background: `url(${f}) center/cover` }} role="img" aria-label={t} /><figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{t}</figcaption></figure>
             ))}
           </div>
         </section>
