@@ -17,7 +17,7 @@ export default function Biblioteca() {
         <section className="wrap" style={{ paddingTop: 40, paddingBottom: 40 }}>
           <p className="mo mut">Biblioteca · planta baja · PB-01</p>
           <h1 className="sa" style={{ fontSize: "clamp(44px, 6vw, 88px)", marginTop: 12, maxWidth: 1100 }}>Busca un libro y el estante te lo señala</h1>
-          <div style={{ marginTop: 32, minHeight: "46vh", background: "url(/img/biblioteca/localizador.jpg) center/cover" }} role="img" aria-label="Tramo de luz rosa encendido bajo una balda de la sección Pigmento" />
+          <div style={{ marginTop: 32, minHeight: "46vh", background: "url(/img/tomas/G-bib-localizador.jpg) center/cover" }} role="img" aria-label="Tramo de luz rosa encendido bajo una balda de la sección Pigmento" />
         </section>
         <section className="wrap" style={{ paddingBottom: 48 }}>
           <div className="grid3">
