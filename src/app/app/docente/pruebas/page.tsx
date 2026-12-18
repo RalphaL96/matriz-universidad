@@ -13,7 +13,11 @@ export default function DocentePruebas() {
   const [hechas, setHechas] = useLocal<Record<string, Critica>>("um-doc-criticas", {});
   const [filtro, setFiltro] = useState<"pend" | "tiraje" | "hechas">("pend");
   const [sel, setSel] = useState<PorCriticar | null>(null);
-  useEffect(() => { if (new URLSearchParams(window.location.search).get("f") === "tiraje") setFiltro("tiraje"); }, []);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    if (q.get("f") === "tiraje") setFiltro("tiraje");
+    const p = q.get("p"); if (p) setSel(POR_CRITICAR.find((x) => x.id === p) ?? null); // ?p=<id> abre la crítica (capturas del manual)
+  }, []);
   const lista = POR_CRITICAR.filter((p) => filtro === "hechas" ? hechas[p.id] : !hechas[p.id] && (filtro === "pend" || p.tiraje));
   if (sel) return <Detalle p={sel} hecha={hechas[sel.id]} volver={() => setSel(null)} guardar={(c) => { setHechas({ ...hechas, [sel.id]: c }); }} />;
   return (

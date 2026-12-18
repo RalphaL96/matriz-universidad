@@ -67,6 +67,7 @@ export default function Egresado() {
       <label className="mo mut" htmlFor="bio" style={{ fontSize: 10.5, display: "block", marginTop: 20 }}>Tu presentación</label>
       <textarea id="bio" value={bio} onChange={(e) => setBio(e.target.value)} rows={3} style={{ width: "100%", marginTop: 6, border: "1px solid var(--ink)", padding: 10, fontSize: 15, fontFamily: "inherit", background: "transparent" }} />
       <button className="btn btn-ink" style={{ marginTop: 12, width: "100%" }} onClick={() => { navigator.clipboard?.writeText(`${location.origin}/obra/${O.slug}`); setCopiado(true); }}><span>{copiado ? "Enlace copiado" : "Copiar el enlace de mi perfil"}</span><span>↗</span></button>
+      <Link href="/app/egresado/red" className="btn btn-line" style={{ width: "100%", marginTop: 20 }}><span>Red de egresados y bolsa</span><span>→</span></Link>
     </Rol>
   );
 }
