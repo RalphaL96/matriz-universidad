@@ -27,6 +27,7 @@ export default function Edificio() {
     <main style={{ padding: "52px 20px 24px" }}>
       <h1 className="sa" style={{ fontSize: 40 }}>Edificio</h1>
       <Link href="/app/ruta" className="btn btn-ink" style={{ width: "100%", marginTop: 14 }}><span>Ir a mi próxima clase · mapa 3D</span><span>→</span></Link>
+      <Link href="/edificio/ar" className="btn" style={{ width: "100%", marginTop: 8, border: "1px solid var(--ink)" }}><span>Maqueta en realidad aumentada</span><span>→</span></Link>
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 14 }}>Ir a · {P.salas[dest]} {code(dest)}</p>
       <div role="tablist" aria-label="Piso" style={{ display: "flex", border: "1px solid var(--ink)", marginTop: 14 }}>
         {PISOS.map((p) => (
