@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useMemo, useState } from "react";
-import { useLocal } from "@/lib/store";
 import { useRegistro, vivos } from "@/lib/prestamos";
+import Link from "next/link";
+import { useListas, useReservasBib } from "@/lib/guardados";
 import { BALDAS, COLOR, EJE_Y, LIB, LIBROS, MODULOS, NOMBRE, PUERTA, VANOS, buscar, fechaCorta, ubicacion, type Libro, type Sec } from "@/lib/biblioteca";
 
 const SUGERENCIAS = ["retícula", "serigrafía", "color", "cine", "Arduino", "cerámica", "sonido", "Barthes"];
@@ -69,7 +70,8 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
   const [sec, setSec] = useState<Sec | "">("");
   const [sel, setSel] = useState<string>("");
   const [encendido, setEncendido] = useState(0);
-  const [reservas, setReservas] = useLocal<string[]>("um-reservas", []);
+  const [reservas, setReservas] = useReservasBib();
+  const [listas, setListas] = useListas();
   const [reg, , listo] = useRegistro();
   const ejs = (x: Libro) => vivos(x, listo ? reg : undefined);
   useEffect(() => { if (encendido <= 0) return; const t = setTimeout(() => setEncendido((s) => s - 1), 1000); return () => clearTimeout(t); }, [encendido]);
@@ -179,6 +181,17 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
                 <p style={{ fontSize: 14, color: "var(--body)", marginTop: 10 }}>No hay ejemplares en el estante. Cuando vuelva uno, la app te avisa y la barra de su lugar se enciende al recogerlo.</p>
               </div>
             )}
+            <div style={{ marginTop: 20, borderTop: "1px solid var(--ink)", paddingTop: 12 }}>
+              <p className="mo mut" style={{ fontSize: 10.5 }}>Guardar en una lista</p>
+              <div style={{ display: "flex", flexWrap: "wrap", gap: 6, marginTop: 8 }}>
+                {Object.keys(listas).map((n) => {
+                  const dentro = listas[n].includes(b.id);
+                  return <button key={n} className="mo" aria-pressed={dentro} onClick={() => setListas({ ...listas, [n]: dentro ? listas[n].filter((x) => x !== b.id) : [...listas[n], b.id] })}
+                    style={{ fontSize: 10.5, padding: "7px 10px", border: "1px solid var(--ink)", background: dentro ? "var(--ink)" : "transparent", color: dentro ? "var(--paper)" : "var(--ink)" }}>{dentro ? "✓ " : "+ "}{n}</button>;
+                })}
+              </div>
+              <Link href="/biblioteca/mi-biblioteca?s=listas" className="mo" style={{ display: "inline-block", fontSize: 10.5, marginTop: 10, borderBottom: "1px solid var(--ink)" }}>Ver mi biblioteca →</Link>
+            </div>
           </article>
         ) : (
           <div style={{ border: "1px solid var(--ink)", padding: 24 }}>

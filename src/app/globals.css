@@ -92,3 +92,5 @@ h1, h2, h3, p, .t { text-wrap: balance; }
 .signo27-celda { transition: opacity .2s; cursor: pointer; }
 .signo27-celda:hover { box-shadow: inset 0 0 0 2px var(--paper) !important; }
 @media (max-width: 900px) { .signo27 { grid-template-columns: 1fr; } .signo27 aside { position: static; } }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media print { .no-print { display: none !important; } body { background: #fff; } }
