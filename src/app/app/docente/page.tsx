@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Rol from "../Rol";
 import { useLocal } from "@/lib/store";
 import { DOCENTE, GRUPOS, POR_CRITICAR, RESERVAS_POR_APROBAR, CERTIFICACIONES_POR_FIRMAR, AGENDA_DOCENTE, MAQUINAS } from "@/lib/portales";
@@ -11,6 +11,7 @@ export default function DocenteHoy() {
   const [aprob] = useLocal<Record<string, string>>("um-doc-aprob", {});
   const [lista, setLista] = useLocal<Record<string, boolean>>("um-doc-lista", {});
   const [abierta, setAbierta] = useState(false);
+  useEffect(() => { if (new URLSearchParams(window.location.search).get("lista")) setAbierta(true); }, []); // ?lista=1 abre la lista
   const g = GRUPOS[0];
   const pend = [
     { n: POR_CRITICAR.filter((p) => !criticas[p.id]).length, t: "pruebas por criticar", h: "/app/docente/pruebas" },

@@ -1,4 +1,5 @@
 "use client";
+import Link from "next/link";
 import { useMemo, useState } from "react";
 import { fac } from "@/lib/data";
 import { useLocal, hhmm, type Reserva } from "@/lib/store";
@@ -47,6 +48,7 @@ export default function Taller() {
     <main style={{ padding: "52px 20px 24px" }}>
       <h1 className="sa" style={{ fontSize: 40 }}>Taller</h1>
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 8 }}>Piso {F.piso} · {F.nombre}</p>
+      <Link href="/app/taller/reservar" className="btn btn-ink" style={{ width: "100%", marginTop: 16 }}><span>Reservar una máquina</span><span>→</span></Link>
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 24 }}>Tus certificaciones · toca una máquina</p>
       <div style={{ marginTop: 6 }}>
         {F.maquinas.map((m) => {
