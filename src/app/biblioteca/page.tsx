@@ -33,7 +33,7 @@ export default function Biblioteca() {
           <Buscador />
           <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "center", gap: 16, marginTop: 28 }}>
             <p className="mo mut" style={{ fontSize: 11 }}>Catálogo de prueba para la tesis: títulos reales, ejemplares y préstamos simulados.</p>
-            <Link href="/biblioteca/mostrador" className="btn btn-line"><span>Mostrador: préstamos y arco</span><span>→</span></Link>
+            <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}><Link href="/biblioteca/mi-biblioteca" className="btn btn-ink"><span>Mi biblioteca: préstamos, reservas y listas</span><span>→</span></Link><Link href="/biblioteca/mostrador" className="btn btn-line"><span>Mostrador: préstamos y arco</span><span>→</span></Link></div>
           </div>
         </section>
         <Siguiente de="biblioteca" />
