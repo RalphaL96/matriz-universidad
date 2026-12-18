@@ -23,6 +23,7 @@ export default function Edificio() {
           <p className="mo mut">Edificio</p>
           <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12, maxWidth: 1000 }}>Un edificio que es un taller</h1>
           <Momento id="edificio-portada" style={{ marginTop: 36, minHeight: "56vh", background: "url(/img/tomas/T16.jpg) center/cover" }} role="img" aria-label="Llegada al edificio" />
+          <a href="/edificio/ar" className="btn btn-ink" style={{ marginTop: 16, width: "100%", maxWidth: 520 }}><span>Recorre la maqueta en 3D y en realidad aumentada</span><span>→</span></a>
         </section>
         <section className="wrap" style={{ paddingBottom: 64, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(340px, 1fr))", gap: 48 }}>
           <Momento id="edificio-pisos">
