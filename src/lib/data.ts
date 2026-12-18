@@ -55,7 +55,7 @@ export const FACULTADES: Facultad[] = [
       { nombre: "Grabado en metal", detalle: "2 tórculos", nivel: 2 },
       { nombre: "Plotter de corte", detalle: "1 equipo", nivel: 1 },
     ],
-    render: "/img/edificio/16_taller_pigmento.jpg",
+    render: "/img/tomas/G-taller-pigmento.jpg",
     fotos: ["PIG-L3", "PIG-L2", "PIG-L4", "PIG-L5"],
   },
   {
@@ -76,7 +76,7 @@ export const FACULTADES: Facultad[] = [
       { nombre: "Horno de fundición", detalle: "1 horno de crisol", nivel: 2 },
       { nombre: "Fresadora CNC", detalle: "1 router de 2 × 1 m", nivel: 2 },
     ],
-    render: "/img/edificio/15_taller_materia.jpg",
+    render: "/img/tomas/G-taller-materia.jpg",
     fotos: ["MAT-L3", "MAT-L2", "MAT-L4", "MAT-L5"],
   },
   {
@@ -97,7 +97,7 @@ export const FACULTADES: Facultad[] = [
       { nombre: "Proyectores", detalle: "6 de 10.000 lúmenes", nivel: 2 },
       { nombre: "Consola de luces", detalle: "1 consola DMX", nivel: 1 },
     ],
-    render: "/img/edificio/18_taller_luz.jpg",
+    render: "/img/tomas/G-taller-luz.jpg",
     fotos: ["LUZ-L2", "LUZ-L3", "LUZ-L4", "LUZ-L5"],
   },
   {
@@ -117,7 +117,7 @@ export const FACULTADES: Facultad[] = [
       { nombre: "Grabadoras de campo", detalle: "10 kits", nivel: 1 },
       { nombre: "Sintetizadores modulares", detalle: "3 racks", nivel: 2 },
     ],
-    render: "/img/edificio/17_taller_onda.jpg",
+    render: "/img/tomas/G-taller-onda.jpg",
     fotos: ["OND-L3", "OND-L2", "OND-L4", "OND-L5"],
   },
   {
@@ -137,7 +137,7 @@ export const FACULTADES: Facultad[] = [
       { nombre: "Robótica", detalle: "2 brazos", nivel: 2 },
       { nombre: "Granja de render", detalle: "16 nodos", nivel: 2 },
     ],
-    render: "/img/edificio/19_taller_codigo.jpg",
+    render: "/img/tomas/G-taller-codigo.jpg",
     fotos: ["COD-L3", "COD-L5", "COD-L2", "COD-L4"],
   },
 ];

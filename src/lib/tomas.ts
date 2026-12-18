@@ -12,7 +12,7 @@ export const TOMAS = {
   T17: t("T17", "La plaza bajo el volumen de Onda al mediodía", "final"),
   T18: t("T18", "Terraza ajardinada de Onda al atardecer", "final"),
   T19: t("T19", "Bajada al metro con las líneas de la Supergráfica", "final"),
-  T20: t("T20", "Vista aérea del edificio con la sobreventana"),
+  T20: t("T20", "Vista aérea del edificio con la sobreventana"), // sin personas por diseño; la web usa G-aerea-avila
   T21: t("T21", "Sala de ensayo de Onda", "final"),
   T24: t("T24", "El Ágora en día de puertas abiertas", "final"),
   T27: t("T27", "Taller de dibujo de Pigmento", "final"),
@@ -41,7 +41,7 @@ export const TOMAS = {
   T46: t("T46", "Admisión", "final"),
   T47: t("T47", "Servicio médico", "final"),
   T48: t("T48", "Tienda UM", "final"),
-  LUZ609: t("LUZ-609", "Sala de trabajo de Luz"),
+  LUZ609: t("LUZ-609", "Sala de trabajo de Luz", "final"),
   V06: t("V06", "Exterior de Materia", "final"),
   V08: t("V08", "Ágora con el pozo de luz", "final"),
   V13: t("V13", "Terraza de Código", "final"),

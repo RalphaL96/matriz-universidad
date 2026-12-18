@@ -8,7 +8,7 @@ import UM from "@/components/UM";
 import { DATOS_CLAVE, NOTAS_PRENSA, VOCEROS } from "@/lib/contenido";
 export const metadata = { title: "Sala de prensa", description: "Kit de prensa, datos clave, notas y voceros de Universidad Matriz." };
 
-const FOTOS = [["/img/tomas/T16.jpg", "Llegada al edificio"], ["/img/tomas/T20.jpg", "Vista aérea"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/edificio/16_taller_pigmento.jpg", "Taller de Pigmento"], ["/img/tomas/T40.jpg", "Robótica de Código"]];
+const FOTOS = [["/img/tomas/T16.jpg", "Llegada al edificio"], ["/img/tomas/G-aerea-avila.jpg", "El edificio frente al Ávila"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/tomas/G-taller-pigmento.jpg", "Taller de Pigmento"], ["/img/tomas/T40.jpg", "Robótica de Código"]];
 
 // Sala de prensa (S18): lo que necesitan periodistas e investigadores, sin escribir un correo.
 export default function Prensa() {
