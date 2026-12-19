@@ -1,8 +1,8 @@
 "use client";
 // Maqueta del edificio en realidad aumentada y en 3D.
 // · 3D: el edificio gira 360° y se recorre arrastrando; cada piso se abre volando los de arriba y su techo.
-// · AR (Android/Chrome con WebXR): se coloca sobre una mesa a escala 1:200, 1:400 o 1:800; se gira y escala con los dedos.
-// · iPhone (AR Quick Look): se exporta a USDZ el estado actual (piso abierto, techos, despiece) y se abre en la mesa.
+// · AR (Android/Chrome con WebXR): se busca la mesa y se coloca a 1:600 (o 1:300, 1:1000); se gira y escala con los dedos.
+// · iPhone (AR Quick Look): abre un USDZ ya preparado a 1:600 (edificio completo o solo el piso abierto); Quick Look busca la mesa.
 // Modelo: un GLB por nivel exportado de Blender (um_cola_fondo_ar.py). Mientras no esté, se dibuja la maqueta
 // de planos a partir de niveles.json (los mismos datos de zones.py que usan los tótems).
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -20,11 +20,14 @@ const IDS = NIVELES.map((n) => n.id);
 const ALTO = (id: string) => { const i = IDS.indexOf(id); return i < IDS.length - 1 ? NIVELES[i + 1].z - NIVELES[i].z : 4; };
 const KIND: Record<string, string> = { taller: "Taller", aula: "Aula", admin: "Decanato y oficinas", comun: "Espacio común", serv: "Servicio", ext: "Exterior", oscuro: "Sala oscura" };
 const GRIS: Record<string, string> = { comun: "#cfcbc4", serv: "#8d8984", ext: "#a7c79a", oscuro: "#3a3a44", admin: "#b9b4ac" };
-const ESCALAS = [200, 400, 800];
+const ESCALAS = [300, 600, 1000]; // 1:600 por defecto: unos 45 cm, toda la universidad cabe en una mesa
 const GAP = 22; // separación del despiece (m)
 const FONDO = "#0e0e13";
 type SalaL = Sala & { lv: string };
 const SALAS: SalaL[] = LV.flatMap((l) => l.rooms.filter((r) => r.c).map((r) => ({ ...r, lv: l.id })));
+// archivo de AR Quick Look que corresponde a lo elegido en la web
+const archivoAR = (v: { nivel: string | null; techos: boolean; despiece: boolean }) =>
+  v.nivel ?? (v.despiece ? (v.techos ? "despiece_techos" : "despiece") : v.techos ? "techos" : "todo");
 const nombreSala = (s: SalaL) => (s.n === "Aulas" ? `Aula ${s.c!.split("-")[1]}` : s.n);
 const colorSala = (s: SalaL) => (s.f && (s.k === "taller" || s.k === "aula") ? COLOR[s.f] : GRIS[s.k] ?? "#b9b4ac");
 // zones.py (x, y) en planta, z altura → three (Y arriba)
@@ -60,7 +63,7 @@ type Nivel = {
 type Vista = { nivel: NivelId | null; techos: boolean; despiece: boolean; usos: boolean };
 type Api = {
   vista: (v: Vista) => void; sala: (s: SalaL | null, enfocar: boolean) => void; entrar: (s: SalaL) => void; salir: () => void;
-  ar: (escala: number) => Promise<void>; finAR: () => void; recolocar: () => void; usdz: (escala: number) => Promise<Blob>; centrar: () => void; tapa: (px: number) => void;
+  ar: (escala: number) => Promise<void>; finAR: () => void; recolocar: () => void; centrar: () => void; tapa: (px: number) => void;
 };
 
 export default function Maqueta() {
@@ -74,7 +77,7 @@ export default function Maqueta() {
   const [modo, setModo] = useState<"3d" | "ar">("3d");
   const [arOk, setArOk] = useState<boolean | null>(null);
   const [ios, setIos] = useState(false);
-  const [escala, setEscala] = useState(400);
+  const [escala, setEscala] = useState(600);
   const [colocado, setColocado] = useState(false);
   const [carga, setCarga] = useState<{ hechos: number; total: number; detalle: boolean }>({ hechos: 0, total: 0, detalle: false });
   const [panel, setPanel] = useState(true);
@@ -160,6 +163,8 @@ export default function Maqueta() {
     const draco = new DRACOLoader(); draco.setDecoderPath("/draco/");
     const loader = new GLTFLoader(); loader.setDRACOLoader(draco);
     let vivo = true;
+    // iPhone/iPad: versión simplificada del modelo (¼ de triángulos, texturas de 512) para que AR Quick Look la abra rápido
+    const ligero = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.userAgent.includes("Mac") && navigator.maxTouchPoints > 1) || new URLSearchParams(location.search).has("ligero");
     fetch("/ar/manifiesto.json").then((r) => (r.ok ? r.json() : null)).then(async (man: { niveles: { id: string; archivo: string }[] } | null) => {
       if (!man || !vivo) return;
       const lista = man.niveles.filter((x) => IDS.includes(x.id));
@@ -170,7 +175,7 @@ export default function Maqueta() {
       let hechos = 0;
       for (const x of lista) {
         try {
-          const gl = await loader.loadAsync(`/ar/${x.archivo}`);
+          const gl = await loader.loadAsync(`/ar/${ligero ? "ios/" : ""}${x.archivo}`);
           if (!vivo) return;
           const N = niveles.find((n) => n.id === x.id)!;
           // fuera lo que no cabe en la maqueta: montaña del Ávila, cielo, terreno gigante (en coordenadas del GLB: z = −y)
@@ -201,6 +206,7 @@ export default function Maqueta() {
     }).catch(() => {});
 
     // ---------- estado de la vista
+    let sesion: XRSession | null = null, hitSrc: XRHitTestSource | null = null, colocadoAR = false;
     let V: Vista = vistaRef.current;
     const aplicar = (v: Vista, inmediato = false) => {
       V = v; const t = inmediato ? -1e9 : ahora();
@@ -209,6 +215,8 @@ export default function Maqueta() {
         let y = 0, op = 1;
         if (v.despiece) y = i * GAP;
         if (iSel >= 0 && i > iSel) { y = (v.despiece ? i * GAP : 0) + 140 + (i - iSel) * 26; op = 0; }
+        // en AR el piso elegido va solo sobre la mesa, como en el iPhone
+        if (sesion && iSel >= 0 && i < iSel) { y = (v.despiece ? i * GAP : 0) - 60; op = 0; }
         if (v.techos && N.id === "CUB") { y = 160; op = 0; }
         N.y.ir(y, t, 1300, iSel >= 0 && i > iSel ? (i - iSel) * 70 : 0); N.op.ir(op, t, 1100);
         const vuelaTecho = (iSel === i) || (v.techos && iSel < 0) || (v.despiece && v.techos);
@@ -254,11 +262,10 @@ export default function Maqueta() {
     const yNivel = (N: Nivel) => N.y.b; // altura final del nivel tras la animación
 
     // ---------- AR
-    let sesion: XRSession | null = null, hitSrc: XRHitTestSource | null = null, colocadoAR = false;
     const reticula = new THREE.Mesh(new THREE.RingGeometry(0.06, 0.08, 40).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xffffff }));
     reticula.matrixAutoUpdate = false; reticula.visible = false; scene.add(reticula);
     const ctrl = renderer.xr.getController(0); scene.add(ctrl);
-    let escalaAR = 400;
+    let escalaAR = 600;
     const ponerEscala = () => { const s = 1 / escalaAR; maqueta.scale.setScalar(s); };
     const tocarSala = (ray: THREE.Raycaster) => {
       const iSel = V.nivel ? IDS.indexOf(V.nivel) : -1;
@@ -283,7 +290,7 @@ export default function Maqueta() {
     });
 
     // gestos en AR sobre la capa de interfaz: 1 dedo gira, 2 dedos escalan
-    let toques: { x: number; y: number }[] = [], rot0 = 0, dist0 = 0, esc0 = 400;
+    let toques: { x: number; y: number }[] = [], rot0 = 0, dist0 = 0, esc0 = 600;
     const tStart = (e: TouchEvent) => {
       if (!sesion || !colocadoAR || (e.target as HTMLElement).closest("[data-ui]")) return;
       toques = Array.from(e.touches).map((t) => ({ x: t.clientX, y: t.clientY })); rot0 = maqueta.rotation.y; esc0 = escalaAR;
@@ -295,7 +302,7 @@ export default function Maqueta() {
       if (ts.length === 1 && toques.length === 1) maqueta.rotation.y = rot0 + (ts[0].clientX - toques[0].x) * 0.012;
       if (ts.length === 2 && dist0 > 0) {
         const d = Math.hypot(ts[0].clientX - ts[1].clientX, ts[0].clientY - ts[1].clientY);
-        escalaAR = Math.min(1600, Math.max(100, esc0 * dist0 / d)); ponerEscala();
+        escalaAR = Math.min(2000, Math.max(150, esc0 * dist0 / d)); ponerEscala();
       }
     };
     const tEnd = () => { toques = []; setEscala(Math.round(escalaAR)); };
@@ -307,7 +314,7 @@ export default function Maqueta() {
       sesion = null; hitSrc = null; colocadoAR = false; reticula.visible = false;
       maqueta.scale.setScalar(1); maqueta.position.set(0, 0, 0); maqueta.rotation.set(0, 0, 0); maqueta.visible = true;
       scene.background = new THREE.Color(FONDO); plinto.visible = true; camera.near = 0.5; camera.far = 4000; camera.updateProjectionMatrix();
-      setModo("3d"); setColocado(false); setTimeout(onResize, 50);
+      aplicar(V, true); setModo("3d"); setColocado(false); setTimeout(onResize, 50);
     };
 
     // ---------- bucle
@@ -413,7 +420,7 @@ export default function Maqueta() {
         renderer.xr.setReferenceSpaceType("local");
         await renderer.xr.setSession(s);
         scene.background = null; camera.near = 0.01; camera.far = 50; camera.updateProjectionMatrix();
-        maqueta.visible = false; ponerEscala(); colocadoAR = false;
+        maqueta.visible = false; ponerEscala(); colocadoAR = false; aplicar(V, true);
         const vs = await s.requestReferenceSpace("viewer");
         hitSrc = (await s.requestHitTestSource?.({ space: vs })) ?? null;
         s.addEventListener("end", alTerminarAR);
@@ -421,33 +428,9 @@ export default function Maqueta() {
       },
       finAR,
       recolocar: () => { colocadoAR = false; maqueta.visible = false; setColocado(false); },
-      usdz: async (esc) => {
-        const { USDZExporter } = await import("three/examples/jsm/exporters/USDZExporter.js");
-        // copia del estado actual, sin la maqueta de planos si ya hay modelo detallado, a escala de mesa
-        const out = new THREE.Group(); out.scale.setScalar(1 / esc);
-        for (const N of niveles) {
-          if (N.op.b < 0.5) continue;
-          const g = new THREE.Group(); g.position.y = N.y.b; out.add(g);
-          const fuente = N.glb ?? N.plano;
-          fuente.updateMatrixWorld(true);
-          fuente.traverse((o) => {
-            const me = o as THREE.Mesh; if (!me.isMesh || !me.visible) return;
-            const esTecho = N.techos.some((tt) => { let p: THREE.Object3D | null = o; while (p) { if (p === tt) return true; p = p.parent; } return false; });
-            if (esTecho && N.techoY.b > 0) return;
-            const mm = Array.isArray(me.material) ? me.material[0] : me.material;
-            const std = mm instanceof THREE.MeshStandardMaterial ? mm.clone() : new THREE.MeshStandardMaterial({ color: (mm as THREE.MeshBasicMaterial).color ?? 0xdddddd });
-            std.transparent = false; std.opacity = 1;
-            const c = new THREE.Mesh(me.geometry, std);
-            const local = new THREE.Matrix4().copy(N.g.matrixWorld).invert().multiply(me.matrixWorld);
-            local.decompose(c.position, c.quaternion, c.scale); g.add(c);
-          });
-          if (N.usos.visible) N.usos.children.forEach((u) => { const m = u as THREE.Mesh; const c = new THREE.Mesh(m.geometry, new THREE.MeshStandardMaterial({ color: (m.material as THREE.MeshBasicMaterial).color })); c.position.copy(m.position); g.add(c); });
-        }
-        const ab = await new USDZExporter().parseAsync(out);
-        return new Blob([ab as unknown as ArrayBuffer], { type: "model/vnd.usdz+zip" });
-      },
     };
 
+    (window as unknown as { __maqueta?: Api | null }).__maqueta = api.current; // para pruebas automáticas
     return () => {
       vivo = false; renderer.setAnimationLoop(null); sesion?.end().catch(() => {});
       window.removeEventListener("resize", onResize);
@@ -477,13 +460,9 @@ export default function Maqueta() {
     setAviso("");
     if (arOk) { try { await api.current?.ar(escala); } catch { setAviso("No se pudo abrir la cámara. Revisa el permiso de cámara del navegador."); } return; }
     if (ios) {
-      setAviso("Preparando el modelo para tu mesa…");
-      try {
-        const blob = await api.current!.usdz(escala);
-        const a = document.createElement("a"); a.rel = "ar"; a.href = URL.createObjectURL(blob);
-        a.appendChild(document.createElement("img")); document.body.appendChild(a); a.click(); a.remove();
-        setAviso("");
-      } catch { setAviso("No se pudo preparar el modelo para AR Quick Look."); }
+      // AR Quick Look: archivos ya preparados a 1:600 (todo el edificio, o solo el piso abierto); Quick Look busca la mesa
+      const a = document.createElement("a"); a.rel = "ar"; a.href = `/ar/usdz/${archivoAR(vista)}.usdz`;
+      a.appendChild(document.createElement("img")); document.body.appendChild(a); a.click(); a.remove();
       return;
     }
     setAviso("Este navegador no abre realidad aumentada. Usa Chrome en Android o Safari en iPhone; aquí puedes recorrer la maqueta en 3D.");
@@ -537,10 +516,11 @@ export default function Maqueta() {
             <button style={btn(vista.despiece)} aria-pressed={vista.despiece} onClick={() => setVista((v) => ({ ...v, despiece: !v.despiece }))}>Despiece</button>
             <button style={btn(vista.usos)} aria-pressed={vista.usos} onClick={() => setVista((v) => ({ ...v, usos: !v.usos }))}>Colores por uso</button>
             {modo === "3d" && <button style={btn(false)} onClick={() => api.current?.centrar()}>Centrar</button>}
-            {modo === "3d" && (arOk || ios) && (
+            {modo === "3d" && ios && <span className="mo" style={{ fontSize: 11, color: "#cfcbc4" }}>AR a 1:600 · {vista.nivel ? `solo ${vista.nivel}` : vista.despiece ? `despiece${vista.techos ? " sin techos" : ""}` : vista.techos ? "sin techos" : "edificio completo"}</span>}
+            {modo === "3d" && arOk && !ios && (
               <label className="mo" style={{ fontSize: 11, color: "#cfcbc4", display: "inline-flex", gap: 6, alignItems: "center" }}>Escala
                 <select value={escala} onChange={(e) => setEscala(Number(e.target.value))} style={{ background: "transparent", color: "#fff", border: "1px solid rgba(255,255,255,.28)", padding: "8px 6px", fontFamily: "inherit" }}>
-                  {ESCALAS.map((e) => <option key={e} value={e} style={{ color: FONDO }}>1:{e} · {Math.round(272 / e * 100)} cm</option>)}
+                  {ESCALAS.map((e) => <option key={e} value={e} style={{ color: FONDO }}>1:{e} · {Math.round(29200 / e)} cm</option>)}
                 </select>
               </label>
             )}
