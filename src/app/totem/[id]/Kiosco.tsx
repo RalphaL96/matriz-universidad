@@ -25,7 +25,7 @@ export default function Kiosco({ id }: { id: string }) {
       </div>
       <aside className="dark" style={{ width: 330, padding: 20, color: "#fff" }} aria-label="Demostración">
         <p className="mo mut" style={{ fontSize: 10.5 }}>Demostración · simular lector</p>
-        <p style={{ fontSize: 14, marginTop: 8, color: "#cfcbc4", lineHeight: 1.45 }}>En el edificio, el alumno acerca el QR de su carnet al lector bajo la pantalla. Aquí se simula con un clic, o desde la app abierta en este navegador (Carnet → Acercar al tótem).</p>
+        <p style={{ fontSize: 14, marginTop: 8, color: "#cfcbc4", lineHeight: 1.45 }}>En el edificio, el alumno acerca su teléfono o su carnet al anillo NFC bajo la pantalla. Aquí se simula con un clic, o desde la app abierta en este navegador (Carnet → Acercar al tótem).</p>
         <div style={{ marginTop: 14 }}>
           {ALUMNOS.map((a) => (
             <button key={a.id} onClick={() => tarjeta(a.id)} style={{ display: "flex", justifyContent: "space-between", width: "100%", borderTop: "1px solid #ffffff33", padding: "10px 0", textAlign: "left" }}>
