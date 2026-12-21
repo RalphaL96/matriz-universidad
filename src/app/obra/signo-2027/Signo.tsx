@@ -40,13 +40,13 @@ export default function Signo() {
   return (
     <div className="signo27" onKeyDown={(e) => { if (e.key === "ArrowRight") mover(1); if (e.key === "ArrowLeft") mover(-1); }}>
       <div>
-        <div role="group" aria-label="UM 2027 con 91 obras" style={{ display: "grid", gridTemplateColumns: "repeat(18, 1fr)", gridTemplateRows: "repeat(9, 1fr)", aspectRatio: "2 / 1", width: "100%" }}>
+        <div role="group" aria-label="UM 2027 con 91 obras" style={{ display: "grid", gridTemplateColumns: "repeat(18, minmax(0, 1fr))", gridTemplateRows: "repeat(9, minmax(0, 1fr))", aspectRatio: "2 / 1", width: "100%" }}>
           {SIGNO_2027.map((o) => {
             const activa = sel.celda === o.celda, marcada = filtro === o.fac;
             return (
               <button key={o.celda} onClick={() => elegir(o)} aria-pressed={activa} aria-label={`${o.celda}: ${o.titulo}, ${o.autor}`}
                 className="signo27-celda"
-                style={{ gridColumn: o.col + 1, gridRow: o.fila + 1, background: "var(--ink)", padding: "12.5%", display: "grid", placeItems: "center",
+                style={{ gridColumn: o.col + 1, gridRow: o.fila + 1, background: "var(--ink)", padding: "12.5%", display: "grid", placeItems: "center", minWidth: 0, minHeight: 0, overflow: "hidden",
                   boxShadow: activa ? "inset 0 0 0 2px var(--paper)" : marcada ? `inset 0 0 0 2px ${fac(o.fac)!.color}` : "none", opacity: filtro && !marcada ? 0.55 : 1 }}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={`/img/signo2027/m/${o.celda}.jpg`} alt="" loading="lazy" style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain", display: "block" }} />
