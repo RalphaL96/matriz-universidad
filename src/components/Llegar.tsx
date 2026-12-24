@@ -3,7 +3,7 @@ import Icon from "./Icon";
 // Bloque «Llegar» que viaja: Edificio, Evento, Familias y la visita guiada lo muestran
 // en su propia página, sin mandar a /edificio#llegar (hallazgo 7).
 const MODOS: [string, string, string][] = [
-  ["CI-13", "Metro", "Bajas del andén y subes directo al nivel −1, sin salir a la calle."],
+  ["CI-14", "Metro", "Bajas del andén y subes directo al nivel −1, sin salir a la calle."],
   ["CI-11", "Autobús", "Bahía techada en la fachada sur, a 4 minutos del Ágora."],
   ["CI-08", "Carro", "Estacionamiento subterráneo con rampa y pasarela al Ágora."],
   ["CI-10", "Bicicleta", "Puestos cubiertos en el sótano, nivel −1."],
