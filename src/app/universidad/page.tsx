@@ -14,7 +14,7 @@ export default function Universidad() {
         <section className="dark wrap" style={{ paddingTop: 48, paddingBottom: 72 }}>
           <Momento id="universidad-manifiesto">
           <p className="mo mut">Manifiesto</p>
-          <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 92px)", marginTop: 12, maxWidth: 1100 }}>La marca es el molde. Cada facultad es una técnica.</h1>
+          <h1 className="sa" style={{ fontSize: "clamp(min(10.2vw, 48px), 6vw, 92px)", marginTop: 12, maxWidth: 1100 }}>La marca es el molde. Cada facultad es una técnica.</h1>
           <p className="lead" style={{ maxWidth: 640, marginTop: 24 }}>MATRIZ se presenta como un taller. No enseña disciplinas sueltas, enseña medios: imprimir, moldear, proyectar, sonar y programar. Todo lo que se hace aquí pasa por el mismo método.</p>
           </Momento>
         </section>
@@ -30,7 +30,7 @@ export default function Universidad() {
           <Momento id="universidad-ubicador">
             <p className="mo mut">Los tótems, en la web</p>
             <h2 className="sa" style={{ fontSize: "clamp(40px, 5vw, 72px)", marginTop: 10 }}>Ubica tu clase</h2>
-            <p className="lead" style={{ maxWidth: 620, marginTop: 14, marginBottom: 28 }}>El mismo mapa de los tótems y de la app. Escribe tu carnet, tu clase o el código de la sala y te mostramos el camino desde donde estés, piso por piso.</p>
+            <p className="lead" style={{ maxWidth: 620, marginTop: 14, marginBottom: 28 }}>El mismo mapa de los tótems y de la app. Escribe tu carnet, tu clase o el código de la sala y te mostramos el camino desde donde estés, nivel por nivel.</p>
             <Ubicador />
           </Momento>
         </section>

@@ -1,4 +1,5 @@
 "use client";
+import { nv } from "@/lib/texto";
 import { useState } from "react";
 import { COLOR, LIBROS, MODULOS } from "@/lib/biblioteca";
 import {
@@ -117,14 +118,14 @@ export default function Mostrador() {
                 const a = alumno(p.alumno)!, b = titulo(p.libro), d = diasHasta(p.vence), sec = MODULOS[b.mod - 1].sec;
                 return (
                   <tr key={p.id} style={{ borderBottom: "1px solid #0e0e1322" }}>
-                    <td style={{ padding: "10px 10px 10px 0" }}>{a.nombre}<br /><span className="mo mut" style={{ fontSize: 10 }}>{a.id} · {a.carrera}</span></td>
+                    <td style={{ padding: "10px 10px 10px 0" }}>{a.nombre}<br /><span className="mo mut" style={{ fontSize: 10 }}>{a.id} · {nv(a.carrera)}</span></td>
                     <td style={{ padding: "10px 10px 10px 0" }}><span className="sq" style={{ background: COLOR[sec], marginRight: 8 }} />{b.titulo}</td>
                     <td className="mo" style={{ fontSize: 11 }}>{p.ej}</td>
                     <td className="mo" style={{ fontSize: 11 }}>{p.salida ? `${dm(p.salida.slice(0, 10))} · ${hora(p.salida)}` : <span className="mut">Aún en la sala</span>}</td>
                     <td className="mo" style={{ fontSize: 11 }}>{dm(p.vence)}{p.renov ? <span className="mut"> · renovado {p.renov}</span> : null}</td>
                     <td className="mo" style={{ fontSize: 11 }}>
                       <span style={{ padding: "4px 7px", background: d < 0 ? "var(--mat)" : d <= 3 ? "var(--ink)" : "transparent", color: d <= 3 ? "#fff" : "var(--ink)", border: d > 3 ? "1px solid var(--ink)" : "none" }}>
-                        {d < 0 ? `Vencido ${-d} d` : d === 0 ? "Vence hoy" : `${d} d`}
+                        {d < 0 ? `Vencido ${-d}\u00a0d` : d === 0 ? "Vence hoy" : `${d} d`}
                       </span>
                     </td>
                   </tr>
@@ -136,7 +137,7 @@ export default function Mostrador() {
         </div>
       </section>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 40, marginTop: 48 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 40, marginTop: 48 }}>
         <section aria-label="Movimientos">
           <h2 className="sc" style={{ fontSize: 32 }}>Movimientos</h2>
           <ul style={{ listStyle: "none", marginTop: 12, borderTop: "1px solid var(--ink)" }}>

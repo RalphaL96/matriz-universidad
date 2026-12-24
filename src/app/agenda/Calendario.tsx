@@ -2,6 +2,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { fac, type Evento } from "@/lib/data";
+import { nv } from "@/lib/texto";
 
 export default function Calendario({ eventos }: { eventos: Evento[] }) {
   const [sala, setSala] = useState(""); const [tipo, setTipo] = useState("");
@@ -23,10 +24,10 @@ export default function Calendario({ eventos }: { eventos: Evento[] }) {
       {list.map((e) => {
         const f = fac(e.fac)!;
         return (
-          <Link key={e.slug} href={`/agenda/${e.slug}`} style={{ display: "grid", gridTemplateColumns: "120px minmax(140px, 200px) 1fr minmax(120px, 220px)", gap: 16, alignItems: "center", borderTop: "1px solid var(--ink)", minHeight: 104 }}>
+          <Link key={e.slug} href={`/agenda/${e.slug}`} className="fila fila-agenda" style={{ borderTop: "1px solid var(--ink)", minHeight: 104 }}>
             <span style={{ display: "flex", alignItems: "baseline", gap: 8 }}><span className="sa" style={{ fontSize: 52 }}>{e.dia}</span><span className="mo">{e.mes}</span></span>
             <span className="mo mut" style={{ display: "flex", gap: 8, alignItems: "center" }}><span className="sq" style={{ background: f.color }} />{e.tipo}</span>
-            <h2 className="sc" style={{ fontSize: 32 }}>{e.titulo}</h2>
+            <h2 className="sc" style={{ fontSize: 32 }}>{nv(e.titulo)}</h2>
             <span className="mo">{e.hora} · {e.sala}<br /><span className="mut">{e.libres} cupos · Reservar →</span></span>
           </Link>
         );

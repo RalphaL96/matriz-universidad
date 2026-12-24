@@ -49,13 +49,13 @@ export default function Costos() {
         </section>
 
         <section className="dark wrap" id="simulador" style={{ paddingTop: 56, paddingBottom: 56 }}>
-          <h2 className="sa" style={{ fontSize: 56 }}>Simula tu beca</h2>
+          <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Simula tu beca</h2>
           <p className="lead" style={{ maxWidth: 560, marginTop: 14 }}>Elige la facultad y la beca a la que aplicarías. El resultado es una referencia; la beca se confirma después del taller de prueba.</p>
           <Simulador />
         </section>
 
         <section className="wrap" id="pago" style={{ paddingTop: 56, paddingBottom: 56 }}>
-          <h2 className="sa" style={{ fontSize: 56 }}>Pagar la inscripción</h2>
+          <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Pagar la&nbsp;inscripción</h2>
           <p className="lead" style={{ maxWidth: 560, marginTop: 14 }}>Con pago móvil o transferencia, cuando tengas tu resultado de admisión. Necesitas el folio de tu postulación.</p>
           <Pago />
         </section>

@@ -11,7 +11,7 @@ export const MENU = [
 
 /** «Información para»: seis puertas, cada una a una página pensada para ese perfil (hallazgo 1). */
 export const PUERTAS = [
-  ["Aspirantes", "/admision"], ["Familias", "/familias"], ["Alumnos y docentes", "/entrar"],
+  ["Aspirantes", "/admision"], ["Familias", "/familias"], ["Alumnos y docentes", "/entrar"],
   ["Egresados", "/egresados"], ["Aliados", "/aliados"], ["Prensa", "/prensa"],
 ] as const;
 

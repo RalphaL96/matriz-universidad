@@ -3,7 +3,7 @@
 @font-face { font-family: "Geist Mono"; src: url("/fonts/GeistMono.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
 
 :root {
-  --ink: #0e0e13; --paper: #eeebe5; --paper-2: #e3dfd8; --mut: #6f6b65; --mut-d: #9a968f; --sub-d: #cfcbc4; --body: #3d3b37;
+  --ink: #0e0e13; --paper: #eeebe5; --paper-2: #e3dfd8; --mut: #635f59; --mut-d: #9a968f; --sub-d: #cfcbc4; --body: #3d3b37;
   --pig: #f644b9; --mat: #f45340; --luz: #fcde3d; --ond: #4490fe; --cod: #49de78;
   --pad: clamp(20px, 3.4vw, 48px);
 }
@@ -40,6 +40,38 @@ h1, h2, h3, p, .t { text-wrap: balance; }
   .grid5 { grid-template-columns: 1fr 1fr; }
   .hide-m { display: none !important; }
 }
+/* Filas de lista: una rejilla en escritorio y una pila en el teléfono. */
+.fila { display: grid; gap: 16px; align-items: center; }
+.fila-fac { grid-template-columns: minmax(300px, 1fr) 2fr minmax(200px, 1.2fr); gap: 32px; }
+.fila-evento { grid-template-columns: 120px minmax(140px, 220px) 1fr minmax(60px, auto); }
+.fila-agenda { grid-template-columns: 120px minmax(140px, 200px) 1fr minmax(120px, 220px); }
+.fila-conv { grid-template-columns: 130px 1fr minmax(160px, 220px) minmax(120px, 180px); }
+.fila-conv.corta { grid-template-columns: 130px 1fr minmax(120px, 180px); }
+.fila-momento { grid-template-columns: minmax(180px, 1fr) 110px minmax(160px, 1fr) 2fr; align-items: baseline; }
+.fila-carrera { grid-template-columns: minmax(220px, 1.2fr) 1.4fr auto; gap: 20px; }
+.fila-plan { grid-template-columns: 56px minmax(220px, 1.4fr) 1fr 1fr auto; }
+.fila-obra { grid-template-columns: 12px minmax(200px, 2fr) 1fr 1fr 60px; }
+.dos-uno { display: grid; grid-template-columns: minmax(320px, 5fr) 7fr; gap: 40px; align-items: start; }
+.dos-uno > * { min-width: 0; }
+.portada-fac { display: grid; grid-template-columns: minmax(0, 72%) 1fr; gap: 40px; align-items: start; }
+.bitacora { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 32px; align-items: start; }
+.span2 { grid-column: span 2; }
+@media (max-width: 900px) {
+  .fila-fac, .fila-conv, .fila-conv.corta, .fila-momento, .fila-carrera, .dos-uno { grid-template-columns: minmax(0, 1fr); }
+  .fila-fac { gap: 20px; }
+  .fila-conv, .fila-momento { gap: 8px; padding: 18px 0 !important; }
+  .fila-evento, .fila-agenda { grid-template-columns: 96px minmax(0, 1fr); gap: 8px 12px; padding: 18px 0; align-items: start; }
+  .fila-evento > :first-child, .fila-agenda > :first-child { grid-row: 1 / span 3; }
+  .fila-evento > :not(:first-child), .fila-agenda > :not(:first-child) { grid-column: 2; }
+  .fila-plan { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 12px; }
+  .fila-obra { grid-template-columns: 12px minmax(0, 1fr) auto; gap: 4px 12px; padding: 14px 0; }
+  .fila-obra > :nth-child(3) { grid-row: 2; grid-column: 2; }
+  .portada-fac { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .portada-fac > :last-child { padding-inline: var(--pad); }
+  .bitacora { grid-template-columns: minmax(0, 1fr); }
+  .bitacora > :first-child:not(:last-child) { max-width: 170px; }
+  .span2 { grid-column: 1 / -1; }
+}
 .skip { position: absolute; left: -999px; } .skip:focus { left: 12px; top: 12px; z-index: 99; background: #fff; color: var(--ink); padding: 8px; }
 
 /* Momentos de diseño (ver MOMENTOS.md). --p va de 0 a 1 mientras el momento cruza la pantalla. */
@@ -48,7 +80,7 @@ h1, h2, h3, p, .t { text-wrap: balance; }
 [data-guia="momentos"] .momento::before { content: attr(data-momento) " · " attr(data-momento-tipo); position: absolute; top: 0; left: 0; z-index: 60; pointer-events: none; background: var(--pig); color: var(--ink); font: 500 10px/1.6 "Geist Mono", monospace; letter-spacing: .06em; text-transform: uppercase; padding: 2px 6px; }
 @media (prefers-reduced-motion: reduce) { .momento * { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 
-.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.field-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 18px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { padding: 10px 14px; border: 1px solid currentColor; display: inline-flex; gap: 8px; align-items: center; font-family: "Geist Mono", monospace; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; }
 .chip[aria-pressed="true"], .chip[aria-checked="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
@@ -56,7 +88,8 @@ h1, h2, h3, p, .t { text-wrap: balance; }
 .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 48px; }
 .ubicador { display: grid; grid-template-columns: minmax(280px, 380px) 1fr; gap: 40px; align-items: start; }
 @media (max-width: 860px) { .ubicador { grid-template-columns: 1fr; } }
-.espacios { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+.espacios { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 24px; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 48px; }
 
 /* Elige tu matriz */
 .elige { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(280px, 1fr); gap: clamp(32px, 5vw, 80px); align-items: start; }

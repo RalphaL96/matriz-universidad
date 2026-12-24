@@ -10,6 +10,7 @@ import CostosResumen from "@/components/CostosResumen";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import { TOMA_CARRERA } from "@/lib/tomas";
+import { nv, tam } from "@/lib/texto";
 
 export function generateStaticParams() {
   return FACULTADES.flatMap((f) => f.carreras.map((c) => ({ id: f.id, carrera: c.slug })));
@@ -35,8 +36,8 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
         <section className="wrap" style={{ paddingTop: 40, paddingBottom: 48, display: "flex", flexWrap: "wrap", gap: 40, justifyContent: "space-between" }}>
           <div style={{ maxWidth: 820 }}>
             <p className="mo mut"><Link href="/facultades">Facultades</Link> / <Link href={`/facultades/${f.id}`}>{f.nombre}</Link> / Carrera</p>
-            <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12 }}>{c.nombre}</h1>
-            <p className="lead" style={{ marginTop: 20, maxWidth: 560 }}>{c.resumen} Licenciatura de 8 semestres en la facultad {f.nombre}, piso {f.piso}.</p>
+            <h1 className="sa" style={{ fontSize: tam(c.nombre, 48, 6, 88), marginTop: 12 }}>{nv(c.nombre)}</h1>
+            <p className="lead" style={{ marginTop: 20, maxWidth: 560 }}>{c.resumen} Licenciatura de 8 semestres en la facultad {f.nombre}, en {f.donde}.</p>
           </div>
           <div style={{ width: "min(400px, 100%)" }}>
             <div className="dark" style={{ padding: 16 }}><Tecnica tec={f.tec} color={f.color} cols={9} rows={4} seed={5} style={{ width: "100%", aspectRatio: "9/4" }} /></div>
@@ -49,7 +50,7 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
             <figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{TOMA_CARRERA[c.nombre].alt}</figcaption>
           </figure>
         )}
-        <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
+        <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 48 }}>
           <Momento id="carrera-plan">
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Plan de estudios</h2>
             <ol className="mo" style={{ listStyle: "none" }}>
@@ -74,7 +75,7 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
 
         <section className="wrap" style={{ paddingBottom: 64 }}>
           <div style={{ borderTop: "1px solid var(--ink)", paddingTop: 40 }}>
-            <p className="mo mut">Obra de egresados · {obras.length ? c.nombre : f.nombre}</p>
+            <p className="mo mut">Obra del Tiraje · {obras.length ? c.nombre : f.nombre}</p>
             <h2 className="sa" style={{ fontSize: 40, marginTop: 10, marginBottom: 32 }}>Lo que sale de esta carrera</h2>
             <div className="grid3" style={{ rowGap: 48 }}>{(obras.length ? obras : otras).map((o) => <ObraCard key={o.slug} o={o} />)}</div>
           </div>

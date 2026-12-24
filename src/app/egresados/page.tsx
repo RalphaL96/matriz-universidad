@@ -4,12 +4,14 @@ import Footer from "@/components/Footer";
 import Cabecera from "@/components/Cabecera";
 import ObraCard from "@/components/ObraCard";
 import Siguiente from "@/components/Siguiente";
-import { OBRAS, fac } from "@/lib/data";
+import { OBRAS, OBRA_EGRESADA, fac } from "@/lib/data";
+import { TITULAR } from "@/lib/cuenta";
 import { CONVOCATORIAS, MENTORES } from "@/lib/contenido";
 export const metadata = { title: "Egresados" };
 
 // Egresados (S15): su obra, sus oportunidades y su comunidad (antes el menú lo mandaba a /obra).
 export default function Egresados() {
+  const obras = [OBRA_EGRESADA, ...OBRAS.filter((o) => o !== OBRA_EGRESADA && o.alumno !== TITULAR.nombre)].slice(0, 3);
   return (
     <>
       <Nav dark />
@@ -27,7 +29,7 @@ export default function Egresados() {
           </div>
           <div style={{ marginTop: 16 }}>
             {CONVOCATORIAS.slice(0, 3).map((c) => (
-              <Link key={c.slug} href={`/convocatorias/${c.slug}`} style={{ display: "grid", gridTemplateColumns: "130px 1fr minmax(120px, 180px)", gap: 16, alignItems: "center", borderTop: "1px solid var(--ink)", minHeight: 80 }}>
+              <Link key={c.slug} href={`/convocatorias/${c.slug}`} className="fila fila-conv corta" style={{ borderTop: "1px solid var(--ink)", minHeight: 80 }}>
                 <span className="mo mut" style={{ display: "flex", gap: 8, alignItems: "center" }}>{c.fac !== "todas" && <span className="sq" style={{ background: fac(c.fac)!.color }} />}{c.tipo}</span>
                 <span className="sc" style={{ fontSize: 26 }}>{c.titulo}</span>
                 <span className="mo">Cierra {c.cierre} →</span>
@@ -48,7 +50,7 @@ export default function Egresados() {
         </section>
         <section className="wrap" style={{ paddingBottom: 32 }}>
           <p className="mo mut">Obra de egresados</p>
-          <div className="grid3" style={{ rowGap: 48, marginTop: 24 }}>{OBRAS.slice(0, 3).map((o) => <ObraCard key={o.slug} o={o} />)}</div>
+          <div className="grid3" style={{ rowGap: 48, marginTop: 24 }}>{obras.map((o) => <ObraCard key={o.slug} o={o} />)}</div>
         </section>
         <Siguiente de="egresados" />
       </main>

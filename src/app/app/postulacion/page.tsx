@@ -15,7 +15,7 @@ export default function Postulacion() {
   const car = f?.carreras.find((c) => c.slug === p?.carrera);
   return (
     <Rol rol="Aspirante" color="var(--luz)">
-      <h1 className="sa" style={{ fontSize: 40, marginTop: 12 }}>Mi postulación</h1>
+      <h1 className="sa" style={{ fontSize: "min(8.6vw, 40px)", marginTop: 12 }}>Mi&nbsp;postulación</h1>
       {ready && !p && (
         <div style={{ marginTop: 20 }}>
           <p className="lead">Aún no hay una postulación en este navegador.</p>
@@ -24,17 +24,18 @@ export default function Postulacion() {
       )}
       {p && (
         <>
+          <p className="lead" style={{ marginTop: 8 }}>{p.nombre}</p>
           <section className="dark" style={{ marginTop: 20, padding: 16 }}>
             <p className="mo mut" style={{ fontSize: 10.5 }}>Folio</p>
             <p className="sa" style={{ fontSize: 34, color: f?.color, marginTop: 6 }}>{p.folio}</p>
             <p className="sc" style={{ fontSize: 24, marginTop: 8 }}>{car?.nombre ?? p.carrera}</p>
-            <p className="mo" style={{ fontSize: 10.5, color: "var(--sub-d)", marginTop: 6 }}>{f?.nombre} · piso {f?.piso}</p>
+            <p className="mo" style={{ fontSize: 10.5, color: "var(--sub-d)", marginTop: 6 }}>{f?.nombre} · nivel {f?.nivel}</p>
           </section>
           <ol style={{ listStyle: "none", marginTop: 20 }}>
             {ETAPAS.map((e, i) => (
               <li key={e} style={{ display: "grid", gridTemplateColumns: "24px 1fr", gap: 10, borderTop: "1px solid var(--ink)", padding: "12px 0", color: i === 0 ? "var(--ink)" : "var(--mut)" }}>
                 <span className="mo">{i === 0 ? "■" : "□"}</span>
-                <span><span className="sc" style={{ fontSize: 22 }}>{e}</span>{i === 1 && <><br /><span className="mo" style={{ fontSize: 10.5 }}>Entre el 4 y el 15 de mayo · la fecha llega por correo</span></>}</span>
+                <span><span className="sc" style={{ fontSize: 22 }}>{e}</span>{i === 1 && <><br /><span className="mo" style={{ fontSize: 10.5 }}>Entre el 9 y el 20 de agosto · la fecha llega por correo</span></>}</span>
               </li>
             ))}
           </ol>

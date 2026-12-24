@@ -13,7 +13,7 @@ export default function Kiosco({ id }: { id: string }) {
   const [k, setK] = useState(captura ? 1 : 0.4);
   useEffect(() => {
     if (captura) return;
-    const f = () => setK(Math.min((window.innerHeight - 32) / 1920, (window.innerWidth - (window.innerWidth > 900 ? 380 : 24)) / 1080));
+    const f = () => setK(Math.min((window.innerHeight - 32) / 1920, (window.innerWidth - (window.innerWidth > 900 ? 380 : 36)) / 1080));
     f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f);
   }, [captura]);
   const tarjeta = (a: string) => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: a, totem: id }); bc.close(); };
@@ -23,7 +23,7 @@ export default function Kiosco({ id }: { id: string }) {
       <div style={{ width: 1080 * k, height: 1920 * k, flex: "none" }}>
         <div style={{ transform: `scale(${k})`, transformOrigin: "0 0" }}><Totem id={id} /></div>
       </div>
-      <aside className="dark" style={{ width: 330, padding: 20, color: "#fff" }} aria-label="Demostración">
+      <aside className="dark" style={{ width: 330, maxWidth: "100%", padding: 20, color: "#fff" }} aria-label="Demostración">
         <p className="mo mut" style={{ fontSize: 10.5 }}>Demostración · simular lector</p>
         <p style={{ fontSize: 14, marginTop: 8, color: "#cfcbc4", lineHeight: 1.45 }}>En el edificio, el alumno acerca el QR de su carnet al lector bajo la pantalla. Aquí se simula con un clic, o desde la app abierta en este navegador (Carnet → Acercar al tótem).</p>
         <div style={{ marginTop: 14 }}>

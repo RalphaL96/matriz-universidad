@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import QRCode from "qrcode";
 import UM from "@/components/UM";
 import Tecnica from "@/components/Tecnica";
+import Retrato from "@/components/Retrato";
 import { fac } from "@/lib/data";
 import { useLocal, ALUMNA, type Mov } from "@/lib/store";
 
@@ -36,7 +37,7 @@ export default function Carnet() {
           <p className="mo mut" style={{ fontSize: 9.5, textAlign: "right" }}>Alumna<br />Válido hasta 03/2028</p>
         </div>
         <div style={{ display: "flex", gap: 14, padding: "0 18px" }}>
-          <div style={{ width: 84, height: 104, background: "#2a2a31", display: "flex", alignItems: "center", justifyContent: "center" }}><span className="mo mut" style={{ fontSize: 9 }}>foto</span></div>
+          <Retrato nombre={ALUMNA.nombre} fac={F} />
           <div>
             <p className="sc" style={{ fontSize: 28 }}>{ALUMNA.nombre.split(" ")[0]}<br />{ALUMNA.nombre.split(" ").slice(1).join(" ")}</p>
             <p className="mo mut" style={{ fontSize: 9.5, marginTop: 8 }}>{ALUMNA.carrera}<br />C.I. {ALUMNA.ci}</p>

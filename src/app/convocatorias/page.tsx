@@ -7,6 +7,7 @@ import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import { fac } from "@/lib/data";
 import { CONVOCATORIAS } from "@/lib/contenido";
+import { nv } from "@/lib/texto";
 export const metadata = { title: "Convocatorias" };
 
 // Convocatorias (S16): empleo, residencias, concursos y exposiciones en un solo tablón.
@@ -20,10 +21,10 @@ export default function Convocatorias() {
         <section className="wrap" style={{ paddingBottom: 56 }}>
           <Momento id="convocatorias-tablon">
             {CONVOCATORIAS.map((c) => (
-              <Link key={c.slug} href={`/convocatorias/${c.slug}`} style={{ display: "grid", gridTemplateColumns: "130px 1fr minmax(160px, 220px) minmax(120px, 180px)", gap: 16, alignItems: "center", borderTop: "1px solid var(--ink)", minHeight: 96 }}>
+              <Link key={c.slug} href={`/convocatorias/${c.slug}`} className="fila fila-conv" style={{ borderTop: "1px solid var(--ink)", minHeight: 96 }}>
                 <span className="mo mut" style={{ display: "flex", gap: 8, alignItems: "center" }}>{c.fac !== "todas" && <span className="sq" style={{ background: fac(c.fac)!.color }} />}{c.tipo}</span>
-                <span className="sc" style={{ fontSize: 30 }}>{c.titulo}</span>
-                <span className="mo mut hide-m">{c.quien}</span>
+                <span className="sc" style={{ fontSize: 30 }}>{nv(c.titulo)}</span>
+                <span className="mo mut hide-m">{nv(c.quien)}</span>
                 <span className="mo">Cierra {c.cierre} →</span>
               </Link>
             ))}
@@ -37,7 +38,7 @@ export default function Convocatorias() {
             <Formulario dark clave="um-avisos" prefijo="AVI" titulo="Aviso activado" gracias="Te avisaremos de cada convocatoria nueva." enviar="Activar aviso" campos={[{ id: "correo", label: "Correo", tipo: "email", requerido: true }, { id: "facultad", label: "Facultad", tipo: "select", opciones: ["Todas", "Pigmento", "Materia", "Luz", "Onda", "Código"], requerido: true }]} />
           </div>
           <div>
-            <h2 className="sc" style={{ fontSize: 36 }}>Publicar una convocatoria</h2>
+            <h2 className="sc" style={{ fontSize: 36 }}>Publicar una&nbsp;convocatoria</h2>
             <p className="lead" style={{ marginTop: 10 }}>Empresas, galerías e instituciones publican a través de vinculación. Revisamos cada llamado antes de abrirlo.</p>
             <Link href="/aliados?camino=convenio#solicitud" className="btn btn-paper" style={{ marginTop: 20 }}><span>Publicar vía vinculación</span><span>→</span></Link>
           </div>
