@@ -179,7 +179,7 @@ export function ruta(totemId: string, code: string, accesible = false): Ruta {
     const w = caminarASala(T.lv, T.p, S);
     if (!w) return { ...base, ok: false, sala: S };
     tramos.push({ lv: T.lv, pts: w.pts }); metros = largo(w.pts); seg = metros / WALK;
-    pasos.push({ ic: "OR-12", t: `Estás en ${T.lv}`, d: `Tu clase está en este mismo nivel` });
+    pasos.push({ ic: "OR-09", t: `Estás en ${T.lv}`, d: `Tu clase está en este mismo nivel` });
     pasos.push({ ic: "OR-02", t: `Camina ${Math.round(metros)} m`, d: `Hasta ${S.c}, ${puertaTxt}` });
     return { ok: true, desde: T, sala: S, tramos, pasos, metros, min: Math.max(1, Math.round(seg / 60)), niveles, tope, puerta: w.puerta, via: "a pie" };
   }

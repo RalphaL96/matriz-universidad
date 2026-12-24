@@ -88,7 +88,7 @@ export default function Hoy() {
       </div>
 
       <div style={{ marginTop: 20, border: "1px solid var(--ink)", padding: 12, display: "flex", gap: 10 }}>
-        <Icon code="SE-18" size={18} />
+        <Icon code="IN-09" size={18} />
         <div><p className="mo mut" style={{ fontSize: 10 }}>Aviso del taller</p><p style={{ fontSize: 13.5, marginTop: 4 }}>La insoladora 2 está en mantenimiento hasta el viernes.</p></div>
       </div>
     </main>
