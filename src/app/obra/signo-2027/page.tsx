@@ -14,7 +14,7 @@ export default function Signo2027() {
       <main id="main">
         <section className="wrap" style={{ paddingTop: 40, paddingBottom: 40 }}>
           <p className="mo mut"><Link href="/obra">Obra</Link> / Obra en el signo</p>
-          <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12 }}>UM 2027: 91 obras</h1>
+          <h1 className="sa" style={{ fontSize: "clamp(min(10.2vw, 48px), 6vw, 88px)", marginTop: 12 }}>UM 2027: 91 obras</h1>
           <p className="lead" style={{ maxWidth: 640, marginTop: 16 }}>Cada año el signo se llena con 91 obras de estudiantes, una por celda. Un jurado de las cinco facultades las elige en la convocatoria de marzo. La tinta del UM es el paspartú y cada obra se ve entera, con su autor, su técnica y su año.</p>
         </section>
         <section className="wrap" style={{ paddingBottom: 72 }}><Signo /></section>

@@ -15,7 +15,10 @@ export type Facultad = {
   nombre: string;
   verbo: string;
   color: string;
-  piso: number;
+  /** Nivel de los talleres y de las aulas, como en edificio/fuente/zones.py; `donde` va en frases después de «en». */
+  nivel: string;
+  aulas: string;
+  donde: string;
   tecnica: string;
   instrumento: string;
   instrumentoDetalle: string;
@@ -38,7 +41,7 @@ const car = (nombre: string, resumen: string, talleres: [string, string][]): Car
 
 export const FACULTADES: Facultad[] = [
   {
-    id: "pigmento", tec: "PIG", n: "01", nombre: "Pigmento", verbo: "imprime", color: "#F644B9", piso: 1,
+    id: "pigmento", tec: "PIG", n: "01", nombre: "Pigmento", verbo: "imprime", color: "#F644B9", nivel: "N1", aulas: "N2", donde: "los niveles N1 y N2",
     tecnica: "Trama de semitono", instrumento: "La plancha", instrumentoDetalle: "Serigrafía, offset y riso",
     intro: "Serigrafía, grabado, ilustración, pintura y diseño gráfico. Cinco carreras que trabajan sobre una misma plancha.",
     carreras: [
@@ -59,7 +62,7 @@ export const FACULTADES: Facultad[] = [
     fotos: ["PIG-L3", "PIG-L2", "PIG-L4", "PIG-L5"],
   },
   {
-    id: "materia", tec: "MAT", n: "02", nombre: "Materia", verbo: "moldea", color: "#F45340", piso: 2,
+    id: "materia", tec: "MAT", n: "02", nombre: "Materia", verbo: "moldea", color: "#F45340", nivel: "PB", aulas: "E2 y E3", donde: "el pabellón de planta baja",
     tecnica: "Axonometría y achurado", instrumento: "El molde", instrumentoDetalle: "Vaciado, molde y modelado",
     intro: "Escultura, diseño industrial, arquitectura, textil y fabricación digital. Cinco carreras que piensan en volumen.",
     carreras: [
@@ -80,7 +83,7 @@ export const FACULTADES: Facultad[] = [
     fotos: ["MAT-L3", "MAT-L2", "MAT-L4", "MAT-L5"],
   },
   {
-    id: "luz", tec: "LUZ", n: "03", nombre: "Luz", verbo: "proyecta", color: "#FCDE3D", piso: 3,
+    id: "luz", tec: "LUZ", n: "03", nombre: "Luz", verbo: "proyecta", color: "#FCDE3D", nivel: "N5", aulas: "N6", donde: "los niveles N5 y N6",
     tecnica: "Píxel LED", instrumento: "La lente", instrumentoDetalle: "Cámara, óptica y exposición",
     intro: "Fotografía, cine, animación, mapping e iluminación. Cinco carreras que trabajan con la luz.",
     carreras: [
@@ -101,7 +104,7 @@ export const FACULTADES: Facultad[] = [
     fotos: ["LUZ-L2", "LUZ-L3", "LUZ-L4", "LUZ-L5"],
   },
   {
-    id: "onda", tec: "OND", n: "04", nombre: "Onda", verbo: "suena", color: "#4490FE", piso: 4,
+    id: "onda", tec: "OND", n: "04", nombre: "Onda", verbo: "suena", color: "#4490FE", nivel: "N3", aulas: "N4", donde: "los niveles N3 y N4",
     tecnica: "Barras de ecualizador", instrumento: "El oscilador", instrumentoDetalle: "Señal, síntesis y onda",
     intro: "Producción musical, diseño sonoro, acústica y arte sonoro. Cuatro carreras que trabajan con el aire.",
     carreras: [
@@ -121,8 +124,8 @@ export const FACULTADES: Facultad[] = [
     fotos: ["OND-L3", "OND-L2", "OND-L4", "OND-L5"],
   },
   {
-    id: "codigo", tec: "COD", n: "05", nombre: "Código", verbo: "programa", color: "#49DE78", piso: 5,
-    tecnica: "Teselas de Truchet", instrumento: "El algoritmo", instrumentoDetalle: "Programación creativa",
+    id: "codigo", tec: "COD", n: "05", nombre: "Código", verbo: "programa", color: "#49DE78", nivel: "N7", aulas: "N8", donde: "los niveles N7 y N8",
+    tecnica: "Teselas de Truchet", instrumento: "La instrucción", instrumentoDetalle: "Programación creativa",
     intro: "Arte generativo, interacción, videojuegos y arte y tecnología. Cuatro carreras que escriben reglas.",
     carreras: [
       car("Arte Generativo", "La regla como pincel.", [["Plotter", "Dibujo por máquina"], ["Shaders", "Imagen por código"]]),
@@ -181,30 +184,35 @@ export const OBRAS: Obra[] = [
     resumen: "Un bosque dibujado una sola vez e impreso doce veces. Cada pliego registra cómo el rosa y el negro se acercan hasta coincidir.",
     portada: "/img/taller/PIG-L3.jpg",
     pieza: "/img/obra/pl_tiraje.jpg", disponible: true, tutor: "Prof. Carmen Ledezma",
-    ficha: [["Técnica", "Serigrafía a dos tintas"], ["Papel", "Algodón 300 g, 50 × 70 cm"], ["Edición", "12 ejemplares"], ["Taller", "Serigrafía · piso 1"], ["Tutora", "Prof. Carmen Ledezma"], ["Pruebas", "14 en 11 semanas"]],
+    ficha: [["Técnica", "Serigrafía a dos tintas"], ["Papel", "Algodón 300 g, 50 × 70 cm"], ["Edición", "12 ejemplares"], ["Taller", "Serigrafía · PIG-101"], ["Tutora", "Prof. Carmen Ledezma"], ["Pruebas", "14 en 11 semanas"]],
     matriz: { fecha: "05 sep", img: "/img/obra/pl_matriz.jpg", nota: "Dibujo a lápiz sobre acetato" },
     pruebas: fechasPliegos.map((fecha, i) => ({
       n: i + 1, fecha, img: pl(i + 1),
       critica: i === 8 ? "El registro del negro se corre 2 mm hacia arriba. Prueba con la escuadra de registro en la esquina inferior y baja la presión de la rasqueta." : i === 13 ? "El registro ya coincide. Puedes tirar la edición completa." : undefined,
     })),
   },
-  { slug: "colada-en-cera-perdida", titulo: "Colada en cera perdida", alumno: "Andrés Pérez Lugo", facultad: "materia", carrera: "Escultura", anio: 2027, resumen: "Nueve intentos de colar una misma forma en bronce, desde la cera hasta la pátina.", portada: "/img/taller/MAT-L3.jpg", tutor: "Prof. Ramón Aguilera", ficha: [["Técnica", "Fundición a la cera perdida"], ["Material", "Bronce"], ["Taller", "Fundición · piso 2"], ["Pruebas", "9"]], pruebas: [] },
-  { slug: "rodaje-en-la-terraza", titulo: "Rodaje en la terraza", alumno: "Valentina Rincón", facultad: "luz", carrera: "Audiovisual y Cine", anio: 2027, resumen: "Un cortometraje rodado al atardecer en la terraza de Luz, frente al Ávila.", portada: "/img/taller/LUZ-L2.jpg", disponible: true, tutor: "Prof. Elena Mujica", ficha: [["Técnica", "Cortometraje"], ["Duración", "12 min"], ["Taller", "Rodaje · piso 3"], ["Pruebas", "22"]], pruebas: [] },
-  { slug: "archivo-de-pasos-de-caracas", titulo: "Archivo de pasos de Caracas", alumno: "Samuel Guédez", facultad: "onda", carrera: "Diseño Sonoro y Foley", anio: 2027, resumen: "Pasos grabados en 40 suelos de la ciudad y vueltos a hacer en la sala de foley.", portada: "/img/taller/OND-L3.jpg", disponible: true, tutor: "Prof. Tomás Briceño", ficha: [["Técnica", "Grabación de campo y foley"], ["Duración", "38 min"], ["Taller", "Foley · piso 4"], ["Pruebas", "17"]], pruebas: [] },
-  { slug: "laberinto-que-se-dibuja-solo", titulo: "Laberinto que se dibuja solo", alumno: "Isabel Contreras", facultad: "codigo", carrera: "Arte Generativo", anio: 2027, resumen: "Un algoritmo que dibuja un laberinto distinto cada vez que alguien entra a la sala.", portada: "/img/taller/COD-L5.jpg", tutor: "Prof. Lucía Zambrano", ficha: [["Técnica", "Proyección generativa"], ["Código", "Truchet y sensores"], ["Taller", "Caja negra · −1"], ["Pruebas", "31"]], pruebas: [] },
-  { slug: "torno-y-silla-roja", titulo: "Torno y silla roja", alumno: "Diego Arocha", facultad: "materia", carrera: "Diseño Industrial", anio: 2027, resumen: "Una silla de acero torneado, probada en once versiones a escala real.", portada: "/img/taller/MAT-L2.jpg", disponible: true, tutor: "Prof. Ramón Aguilera", ficha: [["Técnica", "Torneado y soldadura"], ["Material", "Acero pintado"], ["Taller", "Prototipos · piso 2"], ["Pruebas", "11"]], pruebas: [] },
+  { slug: "colada-en-cera-perdida", titulo: "Colada en cera perdida", alumno: "Andrés Pérez Lugo", facultad: "materia", carrera: "Escultura", anio: 2027, resumen: "Nueve intentos de colar una misma forma en bronce, desde la cera hasta la pátina.", portada: "/img/taller/MAT-L3.jpg", tutor: "Prof. Ramón Aguilera", ficha: [["Técnica", "Fundición a la cera perdida"], ["Material", "Bronce"], ["Taller", "Fundición · MAT-005"], ["Pruebas", "9"]], pruebas: [] },
+  { slug: "rodaje-en-la-terraza", titulo: "Rodaje en la terraza", alumno: "Valentina Rincón", facultad: "luz", carrera: "Audiovisual y Cine", anio: 2027, resumen: "Un cortometraje rodado al atardecer en la terraza de Luz, frente al Ávila.", portada: "/img/taller/LUZ-L2.jpg", disponible: true, tutor: "Prof. Elena Mujica", ficha: [["Técnica", "Cortometraje"], ["Duración", "12 min"], ["Taller", "Platós · nivel N5"], ["Pruebas", "22"]], pruebas: [] },
+  { slug: "archivo-de-pasos-de-caracas", titulo: "Archivo de pasos de Caracas", alumno: "Samuel Guédez", facultad: "onda", carrera: "Diseño Sonoro y Foley", anio: 2027, resumen: "Pasos grabados en 40 suelos de la ciudad y vueltos a hacer en la sala de foley.", portada: "/img/taller/OND-L3.jpg", disponible: true, tutor: "Prof. Tomás Briceño", ficha: [["Técnica", "Grabación de campo y foley"], ["Duración", "38 min"], ["Taller", "Estudios · nivel N3"], ["Pruebas", "17"]], pruebas: [] },
+  { slug: "laberinto-que-se-dibuja-solo", titulo: "Laberinto que se dibuja solo", alumno: "Isabel Contreras", facultad: "codigo", carrera: "Arte Generativo", anio: 2027, resumen: "Una instrucción que dibuja un laberinto distinto cada vez que alguien entra a la sala.", portada: "/img/taller/COD-L5.jpg", tutor: "Prof. Lucía Zambrano", ficha: [["Técnica", "Proyección generativa"], ["Código", "Truchet y sensores"], ["Taller", "Caja Negra · S1-02"], ["Pruebas", "31"]], pruebas: [] },
+  { slug: "torno-y-silla-roja", titulo: "Torno y silla roja", alumno: "Diego Arocha", facultad: "materia", carrera: "Diseño Industrial", anio: 2027, resumen: "Una silla de acero torneado, probada en once versiones a escala real.", portada: "/img/taller/MAT-L2.jpg", disponible: true, tutor: "Prof. Ramón Aguilera", ficha: [["Técnica", "Torneado y soldadura"], ["Material", "Acero pintado"], ["Taller", "Fundición y metal · MAT-005"], ["Pruebas", "11"]], pruebas: [] },
+  { slug: "cuaderno-de-la-quebrada", titulo: "Cuaderno de la quebrada", alumno: "Gabriela Urbaneja", facultad: "pigmento", carrera: "Gráfica y Estampa", anio: 2026, resumen: "Un libro de artista en serigrafía sobre una quebrada de Caracas, seguida desde el Ávila hasta donde la tapa el asfalto.", portada: "/img/taller/PIG-L2.jpg", disponible: true, tutor: "Prof. Carmen Ledezma", ficha: [["Técnica", "Serigrafía y encuadernación"], ["Papel", "Algodón 250 g, 24 × 32 cm"], ["Edición", "20 ejemplares"], ["Taller", "Serigrafía · PIG-101"], ["Pruebas", "11"]], pruebas: [] },
 ];
+/** Obra de la egresada de ejemplo (portales.ts): su perfil público y su portal muestran esta. */
+export const OBRA_EGRESADA = OBRAS[OBRAS.length - 1];
+/** Número de pruebas: las de la bitácora o, si no está publicada, las de la ficha. */
+export const nPruebas = (o: Obra) => o.pruebas.length || Number(o.ficha.find(([k]) => k === "Pruebas")?.[1]) || 0;
 
-export type Sala = "Caja Negra" | "Ágora" | "Galería" | "Auditorio" | "Talleres";
+export type Sala = "Caja Negra" | "Ágora" | "Sala de exposiciones" | "Auditorio" | "Talleres";
 export type Evento = {
   slug: string; dia: string; mes: string; fecha: string; tipo: string; titulo: string; fac: FacId;
   hora: string; lugar: string; sala: Sala; cupo: number; libres: number; resumen: string;
 };
 export const EVENTOS: Evento[] = [
   { slug: "mapping-fachada-agora", dia: "15", mes: "ENE", fecha: "Viernes 15 de enero de 2027", tipo: "Caja Negra", titulo: "Mapping sobre la fachada del Ágora", fac: "luz", hora: "18:00", lugar: "Plaza y Ágora", sala: "Caja Negra", cupo: 400, libres: 126, resumen: "La facultad Luz proyecta sobre la fachada del Ágora las pruebas del semestre, cuadro a cuadro, con sonido en vivo de Onda." },
-  { slug: "pruebas-de-estado-grabado", dia: "22", mes: "ENE", fecha: "Viernes 22 de enero de 2027", tipo: "Exposición", titulo: "Pruebas de estado: grabado en metal", fac: "pigmento", hora: "17:00", lugar: "Galería del piso 1", sala: "Galería", cupo: 120, libres: 64, resumen: "Cada plancha se muestra con todos sus estados, del primer trazo al tiraje. La exposición sigue abierta dos semanas." },
-  { slug: "escuchar-una-ciudad", dia: "29", mes: "ENE", fecha: "Viernes 29 de enero de 2027", tipo: "Conferencia", titulo: "Escuchar una ciudad: grabación de campo", fac: "onda", hora: "16:00", lugar: "Auditorio", sala: "Auditorio", cupo: 220, libres: 31, resumen: "Una charla sobre cómo grabar Caracas: micrófonos, horarios y los cuarenta suelos del archivo de pasos." },
-  { slug: "truchet-a-mano-y-a-maquina", dia: "05", mes: "FEB", fecha: "Viernes 5 de febrero de 2027", tipo: "Taller abierto", titulo: "Truchet a mano y a máquina", fac: "codigo", hora: "10:00", lugar: "Piso 5", sala: "Talleres", cupo: 30, libres: 9, resumen: "Un taller abierto al público para dibujar teselas de Truchet con lápiz y luego con el plotter del piso 5." },
-  { slug: "coladas-nueve-intentos", dia: "12", mes: "FEB", fecha: "Viernes 12 de febrero de 2027", tipo: "Exposición", titulo: "Coladas: nueve intentos de bronce", fac: "materia", hora: "17:00", lugar: "Galería del piso 2", sala: "Galería", cupo: 120, libres: 88, resumen: "Los nueve intentos de Andrés Pérez Lugo para colar una misma forma, ordenados del primero al último." },
+  { slug: "pruebas-de-estado-grabado", dia: "22", mes: "ENE", fecha: "Viernes 22 de enero de 2027", tipo: "Exposición", titulo: "Pruebas de estado: grabado en metal", fac: "pigmento", hora: "17:00", lugar: "Sala de exposiciones · PB-02", sala: "Sala de exposiciones", cupo: 120, libres: 64, resumen: "Cada plancha se muestra con todos sus estados, del primer trazo al tiraje. La exposición sigue abierta dos semanas." },
+  { slug: "escuchar-una-ciudad", dia: "29", mes: "ENE", fecha: "Viernes 29 de enero de 2027", tipo: "Conferencia", titulo: "Escuchar una ciudad: grabación de campo", fac: "onda", hora: "16:00", lugar: "Auditorio · S1-04", sala: "Auditorio", cupo: 220, libres: 31, resumen: "Una charla sobre cómo grabar Caracas: micrófonos, horarios y los cuarenta suelos del archivo de pasos." },
+  { slug: "truchet-a-mano-y-a-maquina", dia: "05", mes: "FEB", fecha: "Viernes 5 de febrero de 2027", tipo: "Taller abierto", titulo: "Truchet a mano y a máquina", fac: "codigo", hora: "10:00", lugar: "Laboratorios de Código · nivel N7", sala: "Talleres", cupo: 30, libres: 9, resumen: "Un taller abierto al público para dibujar teselas de Truchet con lápiz y luego con el plotter del nivel N7." },
+  { slug: "coladas-nueve-intentos", dia: "12", mes: "FEB", fecha: "Viernes 12 de febrero de 2027", tipo: "Exposición", titulo: "Coladas: nueve intentos de bronce", fac: "materia", hora: "17:00", lugar: "Sala de exposiciones · PB-02", sala: "Sala de exposiciones", cupo: 120, libres: 88, resumen: "Los nueve intentos de Andrés Pérez Lugo para colar una misma forma, ordenados del primero al último." },
 ];
 export const evento = (slug: string) => EVENTOS.find((e) => e.slug === slug);

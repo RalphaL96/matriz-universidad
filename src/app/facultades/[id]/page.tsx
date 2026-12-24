@@ -9,6 +9,7 @@ import { DOCENTES } from "@/lib/contenido";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import { TOMAS_FACULTAD } from "@/lib/tomas";
+import { nv } from "@/lib/texto";
 
 export function generateStaticParams() { return FACULTADES.map((f) => ({ id: f.id })); }
 export async function generateMetadata({ params }: PageProps<"/facultades/[id]">) {
@@ -37,10 +38,10 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
         <section className="dark" style={{ position: "relative", paddingTop: 36, paddingBottom: 24, overflow: "hidden" }}>
           <Registro style={{ right: "var(--pad)", top: 36 }} />
           <div className="wrap">
-            <p className="mo mut"><Link href="/facultades">Facultades</Link> / {f.n} · Piso {f.piso}</p>
-            <h1 className="sa" style={{ fontSize: "clamp(72px, 10.4vw, 150px)", marginTop: 12, lineHeight: 0.9 }}>{f.nombre}</h1>
+            <p className="mo mut"><Link href="/facultades">Facultades</Link> / {f.n} · Nivel {f.nivel}</p>
+            <h1 className="sa" style={{ fontSize: "clamp(min(16vw, 72px), 10.4vw, 150px)", marginTop: 12, lineHeight: 0.9 }}>{f.nombre}</h1>
           </div>
-          <Momento id="facultad-portada" style={{ display: "grid", gridTemplateColumns: "minmax(0, 72%) 1fr", gap: 40, marginTop: 40, alignItems: "start" }}>
+          <Momento id="facultad-portada" className="portada-fac" style={{ marginTop: 40 }}>
             <Tecnica tec={f.tec} color={f.color} cols={26} rows={9} seed={21} style={{ width: "100%", aspectRatio: "26/9" }} />
             <div style={{ paddingRight: "var(--pad)" }}>
               <p className="sa" style={{ fontSize: "clamp(36px, 4vw, 58px)", color: f.color }}>La matriz {f.verbo}.</p>
@@ -54,18 +55,18 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
           </div>
           <dl className="mo wrap" style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", marginTop: 28 }}>
             <div style={{ borderTop: "1px solid rgba(255,255,255,.35)", paddingTop: 14, width: "100%", display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between" }}>
-              <span>{f.carreras.length} carreras</span><span>{f.maquinas.length} áreas de máquinas</span><span>{f.instrumento}: {f.instrumentoDetalle.toLowerCase()}</span><span>Piso {f.piso}</span>
+              <span>{f.carreras.length} carreras</span><span>{f.maquinas.length} áreas de máquinas</span><span>{f.instrumento}: {f.instrumentoDetalle.toLowerCase()}</span><span>Talleres en {f.nivel}, aulas en {f.aulas}</span>
             </div>
           </dl>
         </section>
 
         <section className="wrap" id="carreras" style={{ paddingTop: 56, paddingBottom: 64 }}>
           <p className="mo mut">Carreras · 8 semestres · licenciatura</p>
-          <h2 className="sa" style={{ fontSize: "clamp(40px, 4vw, 56px)", marginTop: 12, marginBottom: 32 }}>{f.carreras.length} carreras en el piso {f.piso}</h2>
+          <h2 className="sa" style={{ fontSize: "clamp(40px, 4vw, 56px)", marginTop: 12, marginBottom: 32 }}>{f.carreras.length} carreras en {f.donde}</h2>
           {f.carreras.map((c, i) => (
-            <Link key={c.slug} href={`/facultades/${f.id}/${c.slug}`} style={{ display: "grid", gridTemplateColumns: "56px minmax(220px, 1.4fr) 1fr 1fr auto", gap: 16, alignItems: "center", borderTop: "1px solid var(--ink)", minHeight: 92, padding: "12px 0" }}>
-              <span className="mo mut">{f.piso}.{i + 1}</span>
-              <span className="sc" style={{ fontSize: 38 }}>{c.nombre}</span>
+            <Link key={c.slug} href={`/facultades/${f.id}/${c.slug}`} className="fila fila-plan" style={{ borderTop: "1px solid var(--ink)", minHeight: 92, padding: "12px 0" }}>
+              <span className="mo mut">{f.n}.{i + 1}</span>
+              <span className="sc" style={{ fontSize: 38 }}>{nv(c.nombre)}</span>
               {c.talleres.map((t) => <span key={t.nombre} className="hide-m"><span style={{ fontSize: 16 }}>{t.nombre}</span><br /><span className="mo mut" style={{ fontSize: 11 }}>{t.detalle}</span></span>)}
               <span className="mo">Ver →</span>
             </Link>
@@ -73,16 +74,16 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
           <div style={{ borderTop: "1px solid var(--ink)" }} />
         </section>
 
-        <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 48 }}>
-          <Momento id="facultad-taller" style={{ gridColumn: "span 2", minHeight: 420, background: `url(${f.render}) center/cover` }} role="img" aria-label={`Taller de ${f.nombre}`} />
+        <section className="wrap" style={{ paddingBottom: 72, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 48 }}>
+          <Momento id="facultad-taller" className="span2" style={{ minHeight: 420, background: `url(${f.render}) center/cover` }} role="img" aria-label={`Taller de ${f.nombre}`} />
           <div>
-            <p className="mo mut">Talleres del piso {f.piso}</p>
+            <p className="mo mut">Talleres · nivel {f.nivel}</p>
             <h2 className="sa" style={{ fontSize: 48, marginTop: 12 }}>Las máquinas se ganan</h2>
             <p className="lead" style={{ marginTop: 16 }}>Cada máquina pide una certificación. La obtienes con una inducción y una prueba en el taller, y la renuevas cada año desde la app.</p>
             <div className="mo" style={{ marginTop: 24 }}>
               {f.maquinas.map((m) => (
-                <div key={m.nombre} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 70px", gap: 8, borderTop: "1px solid var(--ink)", padding: "13px 0" }}>
-                  <span>{m.nombre}</span><span className="mut">{m.detalle}</span><span style={{ textAlign: "right" }}>Nivel {m.nivel}</span>
+                <div key={m.nombre} style={{ display: "grid", gridTemplateColumns: "1fr 1fr 78px", gap: 8, borderTop: "1px solid var(--ink)", padding: "13px 0" }}>
+                  <span>{nv(m.nombre)}</span><span className="mut">{nv(m.detalle)}</span><span style={{ textAlign: "right" }}>Cert. {m.nivel}</span>
                 </div>
               ))}
               <div style={{ borderTop: "1px solid var(--ink)" }} />
@@ -106,7 +107,7 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Docentes de {f.nombre}</h2>
             {docentes.map((d) => (
               <div key={d.nombre} style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
-                <span style={{ fontSize: 17 }}>{d.nombre}</span><span className="mo mut">{d.area}</span>
+                <span style={{ fontSize: 17 }}>{nv(d.nombre)}</span><span className="mo mut" style={{ textAlign: "right" }}>{nv(d.area)}</span>
               </div>
             ))}
             <div style={{ borderTop: "1px solid var(--ink)" }} />
@@ -116,7 +117,7 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
             {eventos.map((e) => (
               <Link key={e.slug} href={`/agenda/${e.slug}`} style={{ display: "grid", gridTemplateColumns: "90px 1fr auto", gap: 12, alignItems: "baseline", borderTop: "1px solid var(--ink)", padding: "14px 0" }}>
                 <span><span className="sa" style={{ fontSize: 32 }}>{e.dia}</span> <span className="mo">{e.mes}</span></span>
-                <span className="sc" style={{ fontSize: 24 }}>{e.titulo}</span><span className="mo">{e.hora} →</span>
+                <span className="sc" style={{ fontSize: 24 }}>{nv(e.titulo)}</span><span className="mo">{e.hora} →</span>
               </Link>
             ))}
             {eventos.length === 0 && <p className="lead" style={{ borderTop: "1px solid var(--ink)", paddingTop: 14 }}>Sin eventos este mes.</p>}

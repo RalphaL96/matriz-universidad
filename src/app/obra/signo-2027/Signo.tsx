@@ -71,7 +71,7 @@ export default function Signo() {
           <Credito o={sel} />
           <dl className="mo" style={{ fontSize: 10.5, marginTop: 16, display: "grid", gridTemplateColumns: "auto 1fr", gap: "8px 16px", borderTop: "1px solid var(--ink)", paddingTop: 12 }}>
             <dt className="mut">Carrera</dt><dd>{sel.carrera}</dd>
-            <dt className="mut">Facultad</dt><dd>{f.nombre} · piso {f.piso}</dd>
+            <dt className="mut">Facultad</dt><dd>{f.nombre} · nivel {f.nivel}</dd>
             <dt className="mut">Semestre</dt><dd>{sel.semestre}.º</dd>
             <dt className="mut">Original</dt><dd>{sel.formato}</dd>
           </dl>

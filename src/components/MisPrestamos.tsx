@@ -3,6 +3,7 @@ import { useState } from "react";
 import { ALUMNA } from "@/lib/store";
 import { COLOR, LIBROS, MODULOS } from "@/lib/biblioteca";
 import { POLITICA, deAlumno, diasHasta, puedeRenovar, renovar, suspendido, useRegistro } from "@/lib/prestamos";
+import { nv } from "@/lib/texto";
 
 const dm = (f: string) => `${f.slice(8)}/${f.slice(5, 7)}`;
 
@@ -31,7 +32,7 @@ export default function MisPrestamos() {
             <li key={p.id} style={{ padding: "12px 0", borderBottom: "1px solid #0e0e1322" }}>
               <div style={{ display: "grid", gridTemplateColumns: "6px 1fr auto", gap: 12 }}>
                 <span style={{ background: COLOR[sec] }} />
-                <span><span style={{ fontSize: 15, fontWeight: 500 }}>{b.titulo}</span><br /><span className="mo mut" style={{ fontSize: 10 }}>Ejemplar {p.ej} · desde {dm(p.desde)}</span></span>
+                <span><span style={{ fontSize: 15, fontWeight: 500 }}>{nv(b.titulo)}</span><br /><span className="mo mut" style={{ fontSize: 10 }}>Ejemplar {p.ej} · desde {dm(p.desde)}</span></span>
                 <span className="mo" style={{ fontSize: 11, color: tono, textAlign: "right" }}>
                   {d < 0 ? `Vencido hace ${-d} ${d === -1 ? "día" : "días"}` : d === 0 ? "Vence hoy" : `Vence en ${d} ${d === 1 ? "día" : "días"}`}<br />
                   <span className="mut" style={{ fontSize: 10 }}>{dm(p.vence)}</span>

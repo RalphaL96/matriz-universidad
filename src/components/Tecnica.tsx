@@ -7,6 +7,7 @@ import type { Tecnica as T } from "@/lib/data";
 // En reposo t sigue el degradado de marca (crece de izquierda a derecha).
 // Al pasar el cursor por el bloque que contiene la trama, las unidades se mueven con la misma
 // onda de la animación de la sobreventana (anim.py): la trama se funde y se expande.
+// En pantallas táctiles la misma onda la mueve el scroll mientras la trama cruza la pantalla.
 
 function rng(seed: number) {
   let a = seed >>> 0;
@@ -125,6 +126,8 @@ export function cell(tec: T, X: number, Y: number, s: number, tt: number, sh: Sh
 // En reposo cada técnica conserva la densidad de la trama de marca; al moverse recorre todo el cierre.
 const REST: Record<T, number> = { PIG: 0.6, MAT: 0.6, LUZ: 0.85, OND: 1, COD: 0.2 };
 
+const PERIODO = 4.5; // s de una onda completa; con el dedo, una pantalla de scroll
+
 const reduce = () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 export default function Tecnica({
@@ -132,7 +135,7 @@ export default function Tecnica({
 }: {
   tec: T; color: string; cols: number; rows: number; seed?: number;
   cells?: [number, number][]; className?: string; style?: React.CSSProperties; t0?: number;
-  /** "auto": anima al pasar sobre el enlace o bloque que contiene la trama. "off": siempre quieta. */
+  /** "auto": anima al pasar sobre el enlace o bloque que contiene la trama, o con el scroll si es táctil. "off": siempre quieta. */
   hover?: "auto" | "off";
 }) {
   const s = 40;
@@ -140,7 +143,7 @@ export default function Tecnica({
   const [{ amt, tau }, setAnim] = useState({ amt: 0, tau: 0 });
 
   useEffect(() => {
-    if (hover === "off" || !ref.current) return;
+    if (hover === "off" || !ref.current || window.matchMedia("(hover: none)").matches) return;
     const host = (ref.current.closest("a, button, [data-trama]") as HTMLElement | null) ?? ref.current.parentElement;
     if (!host) return;
     let on = false, raf = 0, last = 0, a = 0, tt = 0;
@@ -169,6 +172,38 @@ export default function Tecnica({
     };
   }, [hover]);
 
+  useEffect(() => {
+    const svg = ref.current;
+    if (hover === "off" || !svg || !window.matchMedia("(hover: none)").matches) return;
+    let visible = false, raf = 0, last = 0, y = 0, mov = 0, a = 0, tt = 0;
+    const loop = (now: number) => {
+      raf = 0;
+      if (!visible) { a = 0; last = 0; return setAnim({ amt: 0, tau: tt }); }
+      if (last && now - last < 32) { raf = requestAnimationFrame(loop); return; } // 30 cuadros por segundo bastan
+      const dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+      last = now;
+      tt += ((window.scrollY - y) / window.innerHeight) * PERIODO;
+      y = window.scrollY;
+      const on = now - mov < 160;
+      a = Math.max(0, Math.min(1, a + ((on ? 1 : -1) * dt) / 0.45));
+      setAnim({ amt: a, tau: tt });
+      if (on || a > 0) raf = requestAnimationFrame(loop); else last = 0;
+    };
+    const scroll = () => {
+      if (reduce()) return;
+      mov = performance.now();
+      if (!raf) { y = window.scrollY; raf = requestAnimationFrame(loop); }
+    };
+    const io = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting === visible) return;
+      visible = e.isIntersecting;
+      if (visible) window.addEventListener("scroll", scroll, { passive: true });
+      else window.removeEventListener("scroll", scroll);
+    });
+    io.observe(svg);
+    return () => { io.disconnect(); window.removeEventListener("scroll", scroll); cancelAnimationFrame(raf); };
+  }, [hover]);
+
   const r = rng(seed);
   const sh = shades(color);
   const list = cells ?? Array.from({ length: cols * rows }, (_, i) => [i % cols, Math.floor(i / cols)] as [number, number]);
@@ -177,7 +212,7 @@ export default function Tecnica({
     let base = (a / Math.max(cols - 1, 1)) * 0.8 + (1 - b / Math.max(rows - 1, 1)) * 0.2;
     base = (t0 + (1 - t0) * base) * REST[tec];
     // Onda de la sobreventana: periodo 4,5 s, avanza de oeste a este y baja suave por filas.
-    const wave = 0.5 - 0.5 * Math.cos((2 * Math.PI * tau) / 4.5 - a * 0.55 - b * 0.2 + Math.acos(1 - 2 * base));
+    const wave = 0.5 - 0.5 * Math.cos((2 * Math.PI * tau) / PERIODO - a * 0.55 - b * 0.2 + Math.acos(1 - 2 * base));
     const t = base + (wave - base) * ease;
     return { a, b, t, flip: r() < 0.5 };
   });

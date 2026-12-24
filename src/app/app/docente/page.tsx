@@ -28,7 +28,7 @@ export default function DocenteHoy() {
       <section aria-label="Próxima clase" className="dark" style={{ background: "var(--ink)", color: "#fff", padding: 18, marginTop: 18 }}>
         <div className="mo" style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, color: "#9a968f" }}><span>Próxima clase</span><span>{g.horario.split("·")[1]}</span></div>
         <p className="sc" style={{ fontSize: 30, marginTop: 10 }}>{g.nombre}</p>
-        <div className="mo" style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, marginTop: 8, color: "#c9c5be" }}><span>Aula {g.aula} · piso 1</span><span>{g.alumnos.length} alumnos</span></div>
+        <div className="mo" style={{ display: "flex", justifyContent: "space-between", fontSize: 10.5, marginTop: 8, color: "#c9c5be" }}><span>Taller {g.aula} · nivel N1</span><span>{g.alumnos.length} alumnos</span></div>
         <button className="btn btn-paper" style={{ width: "100%", marginTop: 14 }} onClick={() => setAbierta(!abierta)} aria-expanded={abierta}>
           <span>{abierta ? "Cerrar lista" : "Pasar lista"}</span><span>{presentes}/{g.alumnos.length}</span>
         </button>
@@ -50,7 +50,7 @@ export default function DocenteHoy() {
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 10 }}>
         {pend.map((x) => (
           <Link key={x.t} href={x.h} style={{ border: "1px solid var(--ink)", padding: "12px 12px 14px" }}>
-            <span className="sa" style={{ fontSize: 40, display: "block", color: x.n ? "var(--ink)" : "#9a968f" }}>{x.n}</span>
+            <span className="sa" style={{ fontSize: 40, display: "block", color: x.n ? "var(--ink)" : "var(--mut)" }}>{x.n}</span>
             <span className="mo" style={{ fontSize: 10, display: "block", marginTop: 4 }}>{x.t} →</span>
           </Link>
         ))}

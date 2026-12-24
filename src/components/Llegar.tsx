@@ -4,9 +4,9 @@ import Icon from "./Icon";
 // en su propia página, sin mandar a /edificio#llegar (hallazgo 7).
 const MODOS: [string, string, string][] = [
   ["CI-13", "Metro", "Bajas del andén y subes directo al nivel −1, sin salir a la calle."],
-  ["CI-11", "Autobús", "Bahía techada en la fachada norte, a 4 minutos del Ágora."],
+  ["CI-11", "Autobús", "Bahía techada en la fachada sur, a 4 minutos del Ágora."],
   ["CI-08", "Carro", "Estacionamiento subterráneo con rampa y pasarela al Ágora."],
-  ["CI-10", "Bicicleta", "Estacionamiento cubierto en el nivel −2."],
+  ["CI-10", "Bicicleta", "Puestos cubiertos en el sótano, nivel −1."],
   ["CI-12", "Cola entre alumnos", "Desde la app MATRIZ, por rutas y horarios."],
 ];
 export default function Llegar({ titulo = "Llegar", destino, compacto = false, id = "llegar" }: { titulo?: string; destino?: string; compacto?: boolean; id?: string }) {

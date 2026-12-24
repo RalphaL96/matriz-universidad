@@ -25,7 +25,7 @@ export default async function EventoPage({ params }: PageProps<"/agenda/[evento]
       <main id="main">
         <section className="dark wrap" style={{ paddingTop: 40, paddingBottom: 56 }}>
           <p className="mo mut"><Link href="/agenda">Agenda</Link> / {e.tipo}</p>
-          <Momento id="evento-portada" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 40, marginTop: 16, alignItems: "end" }}>
+          <Momento id="evento-portada" style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 320px), 1fr))", gap: 40, marginTop: 16, alignItems: "end" }}>
             <div>
               <p style={{ display: "flex", alignItems: "baseline", gap: 10 }}><span className="sa" style={{ fontSize: "clamp(80px, 10vw, 140px)", color: f.color }}>{e.dia}</span><span className="mo">{e.mes} · {e.hora}</span></p>
               <h1 className="sa" style={{ fontSize: "clamp(40px, 5vw, 72px)", marginTop: 8 }}>{e.titulo}</h1>
@@ -39,7 +39,7 @@ export default async function EventoPage({ params }: PageProps<"/agenda/[evento]
         </section>
         <section className="wrap cols2" style={{ paddingTop: 56, paddingBottom: 56 }}>
           <div id="reservar">
-            <h2 className="sa" style={{ fontSize: 56 }}>Reservar entrada</h2>
+            <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Reservar entrada</h2>
             <p className="lead" style={{ marginTop: 12 }}>Gratis. Muestra el QR en la entrada de la sala; es el mismo lector de los carnets.</p>
             <Momento id="evento-entrada"><Reservar slug={e.slug} titulo={e.titulo} cuando={`${e.fecha} · ${e.hora}`} sala={e.lugar} libres={e.libres} color={f.color} /></Momento>
           </div>

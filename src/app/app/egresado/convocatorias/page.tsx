@@ -13,7 +13,7 @@ export default function ConvocatoriasEgresado() {
   const lista = CONVOCATORIAS.filter((c) => !solo || c.fac === EGRESADA.fac || c.fac === "todas");
   return (
     <Rol rol="Egresada · Convocatorias" color="var(--cod)">
-      <h1 className="sa" style={{ fontSize: 40, marginTop: 8 }}>Convocatorias</h1>
+      <h1 className="sa" style={{ fontSize: "min(10vw, 40px)", marginTop: 8 }}>Convocatorias</h1>
       <label className="mo" style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 10.5, marginTop: 12 }}>
         <input type="checkbox" checked={solo} onChange={(e) => setSolo(e.target.checked)} style={{ width: 18, height: 18, accentColor: "var(--ink)" }} /> Solo las que son para mí
       </label>

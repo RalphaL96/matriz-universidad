@@ -13,7 +13,7 @@ export default function Universidad() {
         <section className="dark wrap" style={{ paddingTop: 48, paddingBottom: 72 }}>
           <Momento id="universidad-manifiesto">
           <p className="mo mut">Manifiesto</p>
-          <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 92px)", marginTop: 12, maxWidth: 1100 }}>La marca es el molde. Cada facultad es una técnica.</h1>
+          <h1 className="sa" style={{ fontSize: "clamp(min(10.2vw, 48px), 6vw, 92px)", marginTop: 12, maxWidth: 1100 }}>La marca es el molde. Cada facultad es una técnica.</h1>
           <p className="lead" style={{ maxWidth: 640, marginTop: 24 }}>MATRIZ se presenta como un taller. No enseña disciplinas sueltas, enseña medios: imprimir, moldear, proyectar, sonar y programar. Todo lo que se hace aquí pasa por el mismo método.</p>
           </Momento>
         </section>

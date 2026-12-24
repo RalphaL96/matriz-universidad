@@ -50,7 +50,7 @@ export default function Cuenta() {
 
       <section className="wrap" style={{ paddingBottom: 72, minHeight: "44vh" }}>
         {pest === "resumen" && (
-          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 24 }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 24 }}>
             {[[String(RESUMEN.indice).replace(".", ","), "índice académico sobre 20"], [`${RESUMEN.ucAprobadas}/${RESUMEN.ucTotal}`, "unidades de crédito aprobadas"], [solvente ? "Solvente" : "Con deuda", solvente ? "puedes inscribirte" : `${vencidas.length} cuota vencida · paga para inscribirte`], [ABIERTO.nombre, `inscripción ${ABIERTO.ventana?.toLowerCase()}`]].map(([n, t], i) => (
               <div key={t} style={{ borderTop: `3px solid ${i === 2 && !solvente ? "var(--mat)" : "var(--ink)"}`, paddingTop: 10 }}>
                 <p className="sa" style={{ fontSize: 44 }}>{n}</p><p className="mo" style={{ fontSize: 10.5, marginTop: 4 }}>{t}</p>
@@ -68,7 +68,7 @@ export default function Cuenta() {
             {LAPSOS.map((x) => <button key={x.id} onClick={() => { setLapso(x.id); history.replaceState(null, "", `?s=inscripcion&l=${x.id}`); }} className="mo" aria-pressed={lapso === x.id}
               style={{ fontSize: 10.5, padding: "7px 12px", border: "1px solid var(--ink)", background: lapso === x.id ? "var(--ink)" : "transparent", color: lapso === x.id ? "var(--paper)" : "var(--ink)" }}>{x.nombre} · {x.estado}</button>)}
           </div>
-          <p className="mo mut" style={{ fontSize: 10.5 }}>{L.semestre}.º semestre · {L.estado === "inscripción" ? `ventana de inscripción: ${L.ventana}` : L.estado}</p>
+          <p className="mo mut" style={{ fontSize: 10.5, marginBottom: 10 }}>{L.semestre}.º semestre · {L.estado === "inscripción" ? `ventana de inscripción: ${L.ventana}` : L.estado}</p>
           {L.materias.map((m) => {
             const elegida = L.estado === "inscripción" ? insc.secciones[m.cod] : m.secciones[0].s;
             const bloqueada = L.estado !== "inscripción" || !!insc.confirmada;
@@ -130,7 +130,7 @@ export default function Cuenta() {
                 <label key={q.id} style={{ display: "grid", gridTemplateColumns: "28px minmax(0,1fr) auto", gap: 14, borderTop: "1px solid var(--ink)", padding: "14px 0", alignItems: "center", cursor: marcable ? "pointer" : "default" }}>
                   <input type="checkbox" disabled={!marcable} checked={on} onChange={() => setPago((p) => { const ids = p?.ids ?? []; return { metodo: p?.metodo ?? METODOS[0], ref: p?.ref ?? "", ids: on ? ids.filter((x) => x !== q.id) : [...ids, q.id] }; })} style={{ width: 20, height: 20, accentColor: "var(--ink)" }} />
                   <span><span style={{ fontSize: 16, display: "block" }}>{q.concepto} · {q.lapso}</span><span className="mo mut" style={{ fontSize: 10 }}>vence el {fecha(q.vence)}{q.ref ? ` · ref. ${q.ref}` : ""}</span></span>
-                  <span style={{ textAlign: "right" }}><span className="sa" style={{ fontSize: 24, display: "block" }}>{usd(q.monto)}</span><span className="mo" style={{ fontSize: 10, color: col }}>● {q.estado}</span></span>
+                  <span style={{ textAlign: "right" }}><span className="sa" style={{ fontSize: 24, display: "block" }}>{usd(q.monto)}</span><span className="mo" style={{ fontSize: 10 }}><span style={{ color: col }}>●</span> {q.estado}</span></span>
                 </label>
               );
             })}
@@ -141,7 +141,7 @@ export default function Cuenta() {
               <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
                 {METODOS.map((m) => <button key={m} onClick={() => setPago({ ...pago, metodo: m })} aria-pressed={pago.metodo === m} className="mo" style={{ fontSize: 10.5, padding: "7px 12px", border: "1px solid var(--ink)", background: pago.metodo === m ? "var(--ink)" : "transparent", color: pago.metodo === m ? "var(--paper)" : "var(--ink)" }}>{m}</button>)}
               </div>
-              {pago.metodo.includes("caja") ? <p style={{ fontSize: 15, color: "var(--body)" }}>Lleva tu carnet a la caja de Administración, planta baja, ADM-02, de lunes a viernes de 8:00 a 16:00.</p> : (<>
+              {pago.metodo.includes("caja") ? <p style={{ fontSize: 15, color: "var(--body)" }}>Lleva tu carnet a la caja, planta baja, PB-08, de lunes a viernes de 8:00 a 16:00.</p> : (<>
                 <p style={{ fontSize: 15, color: "var(--body)" }}>{pago.metodo === "Pago móvil" ? "Banco de ejemplo · RIF J-00000000-0 · teléfono de ejemplo. Usa tu carnet como concepto." : "Cuenta de ejemplo de Universidad Matriz. Usa tu carnet como concepto."}</p>
                 <label className="mo mut" htmlFor="ref" style={{ fontSize: 10.5 }}>Número de referencia del pago</label>
                 <input id="ref" value={pago.ref} onChange={(e) => setPago({ ...pago, ref: e.target.value.replace(/[^0-9-]/g, "") })} inputMode="numeric" placeholder="Últimos 6 dígitos" style={{ border: "1px solid var(--ink)", padding: "12px 14px", fontSize: 16, fontFamily: "Geist", background: "#fff", marginTop: -8 }} />

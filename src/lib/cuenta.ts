@@ -9,24 +9,24 @@ export type Lapso = { id: string; nombre: string; semestre: number; estado: "cer
 const sec = (s: string, horario: string, aula: string, prof: string, cupos = 6) => ({ s, horario, aula, prof, cupos });
 export const LAPSOS: Lapso[] = [
   { id: "2027-I", nombre: "2027-I", semestre: 6, estado: "cerrado", materias: [
-    { cod: "PIG-601", nombre: "Taller avanzado de serigrafía", uc: 6, tipo: "taller", nota: 18, secciones: [sec("A", "Lun y mié · 10:30–14:30", "P1-02", "Carmen Ledezma")] },
-    { cod: "PIG-612", nombre: "Grabado en metal II", uc: 4, tipo: "taller", nota: 17, secciones: [sec("A", "Jue · 14:00–18:00", "P1-03", "Ramón Aguilera")] },
-    { cod: "TEO-604", nombre: "Historia de la imagen impresa", uc: 3, tipo: "teoría", nota: 19, secciones: [sec("B", "Mar · 08:00–10:00", "A-205", "Elena Machado")] },
-    { cod: "COM-603", nombre: "Gestión de proyectos culturales", uc: 3, tipo: "común", nota: 16, secciones: [sec("C", "Vie · 10:00–12:00", "A-108", "Tomás Briceño")] },
+    { cod: "PIG-601", nombre: "Taller avanzado de serigrafía", uc: 6, tipo: "taller", nota: 18, secciones: [sec("A", "Lun y mié · 10:30–14:30", "PIG-101", "Carmen Ledezma")] },
+    { cod: "PIG-612", nombre: "Grabado en metal II", uc: 4, tipo: "taller", nota: 17, secciones: [sec("A", "Jue · 14:00–18:00", "PIG-102", "Ramón Aguilera")] },
+    { cod: "TEO-604", nombre: "Historia de la imagen impresa", uc: 3, tipo: "teoría", nota: 19, secciones: [sec("B", "Mar · 08:00–10:00", "PIG-205", "Elena Machado")] },
+    { cod: "COM-603", nombre: "Gestión de proyectos culturales", uc: 3, tipo: "común", nota: 16, secciones: [sec("C", "Vie · 10:00–12:00", "PIG-208", "Tomás Briceño")] },
   ] },
   { id: "2027-II", nombre: "2027-II", semestre: 7, estado: "en curso", materias: [
-    { cod: "PIG-701", nombre: "Proyecto de grado I: matriz y pruebas", uc: 8, tipo: "taller", secciones: [sec("A", "Lun, mié y vie · 10:30–13:30", "P1-02", "Carmen Ledezma")] },
-    { cod: "PIG-715", nombre: "Edición y libro de artista", uc: 4, tipo: "taller", secciones: [sec("A", "Mar · 14:00–18:00", "P1-05", "Lucía Bermúdez")] },
-    { cod: "TEO-702", nombre: "Seminario de investigación", uc: 3, tipo: "teoría", secciones: [sec("A", "Jue · 08:00–10:00", "A-210", "Elena Machado")] },
+    { cod: "PIG-701", nombre: "Proyecto de grado I: matriz y pruebas", uc: 8, tipo: "taller", secciones: [sec("A", "Lun, mié y vie · 10:30–13:30", "PIG-101", "Carmen Ledezma")] },
+    { cod: "PIG-715", nombre: "Edición y libro de artista", uc: 4, tipo: "taller", secciones: [sec("A", "Mar · 14:00–18:00", "PIG-102", "Lucía Bermúdez")] },
+    { cod: "TEO-702", nombre: "Seminario de investigación", uc: 3, tipo: "teoría", secciones: [sec("A", "Jue · 08:00–10:00", "PIG-209", "Elena Machado")] },
     { cod: "COM-705", nombre: "Proyecto con aliado externo", uc: 4, tipo: "común", secciones: [sec("B", "Sáb · 08:00–12:00", "S1-08", "Vinculación")] },
   ] },
   { id: "2028-I", nombre: "2028-I", semestre: 8, estado: "inscripción", ventana: "Del 11 al 22 de enero", materias: [
-    { cod: "PIG-801", nombre: "Proyecto de grado II: tiraje", uc: 8, tipo: "taller", secciones: [sec("A", "Lun, mié y vie · 10:30–13:30", "P1-02", "Carmen Ledezma", 4), sec("B", "Lun, mié y vie · 15:00–18:00", "P1-02", "Ramón Aguilera", 9)] },
+    { cod: "PIG-801", nombre: "Proyecto de grado II: tiraje", uc: 8, tipo: "taller", secciones: [sec("A", "Lun, mié y vie · 10:30–13:30", "PIG-101", "Carmen Ledezma", 4), sec("B", "Lun, mié y vie · 15:00–18:00", "PIG-101", "Ramón Aguilera", 9)] },
     { cod: "PIG-810", nombre: "Exposición de grado", uc: 3, tipo: "taller", secciones: [sec("A", "Vie · 14:00–17:00", "PB-02", "Curaduría UM", 12)] },
-    { cod: "PIG-822", nombre: "Risografía y autoedición", uc: 4, tipo: "taller", secciones: [sec("A", "Mar · 08:00–12:00", "P1-04", "Lucía Bermúdez", 2), sec("B", "Jue · 14:00–18:00", "P1-04", "Lucía Bermúdez", 0)] },
-    { cod: "TEO-806", nombre: "Escritura sobre la propia obra", uc: 3, tipo: "teoría", secciones: [sec("A", "Mar · 14:00–16:00", "A-205", "Elena Machado", 7)] },
+    { cod: "PIG-822", nombre: "Risografía y autoedición", uc: 4, tipo: "taller", secciones: [sec("A", "Mar · 08:00–12:00", "PIG-102", "Lucía Bermúdez", 2), sec("B", "Jue · 14:00–18:00", "PIG-102", "Lucía Bermúdez", 0)] },
+    { cod: "TEO-806", nombre: "Escritura sobre la propia obra", uc: 3, tipo: "teoría", secciones: [sec("A", "Mar · 14:00–16:00", "PIG-205", "Elena Machado", 7)] },
     { cod: "COM-808", nombre: "Práctica profesional", uc: 4, tipo: "común", secciones: [sec("A", "Horario del aliado", "—", "Vinculación", 20)] },
-    { cod: "ELE-831", nombre: "Electiva: sonido para la imagen", uc: 2, tipo: "común", secciones: [sec("A", "Sáb · 09:00–11:00", "O-307", "Samuel Guédez", 5)] },
+    { cod: "ELE-831", nombre: "Electiva: sonido para la imagen", uc: 2, tipo: "común", secciones: [sec("A", "Sáb · 09:00–11:00", "OND-307", "Tomás Briceño", 5)] },
   ] },
 ];
 export const MAX_UC = 21;

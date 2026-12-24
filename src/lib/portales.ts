@@ -4,13 +4,13 @@ import type { FacId } from "./data";
 
 export const DOCENTE = {
   nombre: "Carmen Ledezma", trato: "Prof. Carmen Ledezma", fac: "pigmento" as FacId,
-  area: "Serigrafía y grabado", id: "UM-D-0112", taller: "Taller de serigrafía · P1-02",
+  area: "Serigrafía y grabado", id: "UM-D-0112", taller: "Taller de serigrafía · PIG-101",
 };
 
 export type Alumno = { id: string; nombre: string; carrera: string; sem: number; pruebas: number; ultima: string; asist: number };
 export const GRUPOS: { id: string; nombre: string; aula: string; horario: string; alumnos: Alumno[] }[] = [
   {
-    id: "seri-2a", nombre: "Serigrafía II · sección A", aula: "P1-04", horario: "Lun y mié · 10:30–12:30",
+    id: "seri-2a", nombre: "Serigrafía II · sección A", aula: "PIG-101", horario: "Lun y mié · 10:30–12:30",
     alumnos: [
       { id: "a1", nombre: "Mariana Colmenares", carrera: "Gráfica y Estampa", sem: 8, pruebas: 14, ultima: "hoy", asist: 96 },
       { id: "a2", nombre: "José Rangel", carrera: "Diseño Gráfico", sem: 4, pruebas: 6, ultima: "ayer", asist: 88 },
@@ -23,7 +23,7 @@ export const GRUPOS: { id: string; nombre: string; aula: string; horario: string
     ],
   },
   {
-    id: "graba-3", nombre: "Grabado en metal III", aula: "P1-03", horario: "Jue · 14:00–18:00",
+    id: "graba-3", nombre: "Grabado en metal III", aula: "PIG-102", horario: "Jue · 14:00–18:00",
     alumnos: [
       { id: "b1", nombre: "Paola Díaz", carrera: "Gráfica y Estampa", sem: 6, pruebas: 11, ultima: "ayer", asist: 94 },
       { id: "b2", nombre: "Héctor Blanco", carrera: "Artes Visuales", sem: 6, pruebas: 6, ultima: "hace 4 días", asist: 86 },
@@ -65,14 +65,14 @@ export const CERTIFICACIONES_POR_FIRMAR = [
 ];
 
 export const AGENDA_DOCENTE = [
-  { h: "08:00", t: "Taller abierto", d: "Guardia en P1-02 · 6 alumnos reservados" },
-  { h: "10:30", t: "Serigrafía II · sección A", d: "Aula P1-04 · 8 alumnos", clase: "seri-2a" },
+  { h: "08:00", t: "Taller abierto", d: "Guardia en PIG-101 · 6 alumnos reservados" },
+  { h: "10:30", t: "Serigrafía II · sección A", d: "Taller PIG-101 · 8 alumnos", clase: "seri-2a" },
   { h: "14:00", t: "Crítica de tiraje", d: "Mariana Colmenares · Doce pliegos" },
-  { h: "16:00", t: "Consejo de Facultad", d: "Decanato de Pigmento · P1-09" },
+  { h: "16:00", t: "Consejo de Facultad", d: "Decanato de Pigmento · PIG-213" },
 ];
 
 // Egresado
-export const EGRESADA = { nombre: "Mariana Colmenares", carrera: "Gráfica y Estampa", fac: "pigmento" as FacId, promocion: 2027, id: "UM-E-27-0417" };
+export const EGRESADA = { nombre: "Gabriela Urbaneja", carrera: "Gráfica y Estampa", fac: "pigmento" as FacId, promocion: 2026, id: "UM-E-26-0388" };
 export const ENCARGO_TIPOS = ["Ilustración editorial", "Serigrafía por encargo", "Carteles", "Talleres para niños", "Identidad para marcas"];
 export type Encargo = { id: string; de: string; tipo: string; presupuesto: string; fecha: string; msg: string };
 export const ENCARGOS: Encargo[] = [

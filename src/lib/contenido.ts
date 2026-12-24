@@ -18,11 +18,11 @@ export const DOCENTES: { nombre: string; fac: FacId; area: string }[] = [
 
 // S08 · Admisión
 export const CALENDARIO_2028: [string, string, string][] = [
-  ["01 feb", "Abren las postulaciones", "En línea, desde Postular"],
-  ["30 abr", "Cierre de postulaciones", "Hasta las 23:59, hora de Caracas"],
-  ["04 – 15 may", "Entrevista y taller de prueba", "Un día en el piso de tu facultad"],
-  ["29 may", "Resultados", "En la app MATRIZ y por correo"],
-  ["14 jun", "Inscripción", "Pago de inscripción y kit Matriz"],
+  ["03 may", "Abren las postulaciones", "En línea, desde Postular"],
+  ["31 jul", "Cierre de postulaciones", "Hasta las 23:59, hora de Caracas"],
+  ["09 – 20 ago", "Entrevista y taller de prueba", "Un día en el taller de tu facultad"],
+  ["27 ago", "Resultados", "En la app MATRIZ y por correo"],
+  ["30 ago – 10 sep", "Inscripción", "Pago de inscripción y kit Matriz"],
   ["13 sep", "Inicio de clases", "Semana Matriz en el Ágora"],
 ];
 
@@ -73,7 +73,7 @@ export const HORARIOS: [string, string][] = [
 ];
 export const SEGURIDAD = [
   "Acceso con carnet en los torniquetes del Ágora y del metro",
-  "Personal de seguridad en cada piso y en el estacionamiento",
+  "Personal de seguridad en cada nivel y en el estacionamiento",
   "Certificación obligatoria antes de usar cada máquina",
   "Enfermería en planta baja durante todo el horario",
 ];
@@ -91,7 +91,7 @@ export const CONVOCATORIAS: Convocatoria[] = [
   { slug: "residencia-imprenta-del-ateneo", tipo: "Residencia", titulo: "Residencia de tres meses en un taller de imprenta", quien: "Aliado de Pigmento", fac: "pigmento", cierre: "20 ene 2027", resumen: "Tres meses con prensa y papel a cargo del taller, para desarrollar una edición de autor.", requisitos: ["Egresado de Pigmento", "Portafolio en MATRIZ", "Propuesta de una página"] },
   { slug: "disenador-de-iluminacion-teatro", tipo: "Empleo", titulo: "Diseñador de iluminación para temporada de teatro", quien: "Aliado de Luz", fac: "luz", cierre: "31 ene 2027", resumen: "Temporada de seis obras en Caracas. Contrato por temporada con opción a renovar.", requisitos: ["Egresado de Diseño de Iluminación", "Manejo de consola DMX"] },
   { slug: "concurso-cartel-caracas", tipo: "Concurso", titulo: "Concurso de cartel: Caracas a pie", quien: "Universidad Matriz", fac: "todas", cierre: "15 feb 2027", resumen: "Un cartel por persona sobre caminar la ciudad. Los diez finalistas se imprimen en riso y se exponen en el Ágora.", requisitos: ["Alumno, docente o egresado", "Formato 50 × 70 cm"] },
-  { slug: "muestra-de-egresados-2027", tipo: "Exposición", titulo: "Muestra anual de egresados", quien: "Galería del piso 2", fac: "todas", cierre: "28 feb 2027", resumen: "Llamado abierto para la muestra de egresados de los últimos cinco años, en las galerías de los pisos 1 y 2.", requisitos: ["Egresado de MATRIZ", "Una obra con bitácora publicada"] },
+  { slug: "muestra-de-egresados-2027", tipo: "Exposición", titulo: "Muestra anual de egresados", quien: "Sala de exposiciones · PB-02", fac: "todas", cierre: "28 feb 2027", resumen: "Llamado abierto para la muestra de egresados de los últimos cinco años, en la sala de exposiciones de planta baja.", requisitos: ["Egresado de MATRIZ", "Una obra con bitácora publicada"] },
 ];
 export const convocatoria = (slug: string) => CONVOCATORIAS.find((c) => c.slug === slug);
 
@@ -106,14 +106,14 @@ export const CAMINOS_ALIADO: { id: "talento" | "convenio" | "taller"; t: string;
 
 // S18 · Sala de prensa
 export const DATOS_CLAVE: [string, string][] = [
-  ["5", "facultades, una por piso"],
+  ["5", "facultades, una por técnica"],
   ["23", "carreras de 8 semestres"],
   ["46", "talleres en un mismo edificio"],
   ["1", "método: matriz, prueba y tiraje"],
 ];
 export const NOTAS_PRENSA: [string, string][] = [
   ["Ene 2027", "MATRIZ abre la Caja Negra con un mapping sobre el Ágora"],
-  ["Dic 2026", "Admisión 2028: postulaciones del 1 de febrero al 30 de abril"],
+  ["Dic 2026", "Admisión 2028: postulaciones del 3 de mayo al 31 de julio"],
   ["Nov 2026", "El Tiraje 2027 se publica con la bitácora completa de cada obra"],
 ];
 export const VOCEROS: [string, string][] = [

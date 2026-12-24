@@ -65,7 +65,7 @@ export default function Reservar() {
 
       {paso === 1 && (<>
         <h1 className="sa" style={{ fontSize: 34, marginTop: 24 }}>¿Qué máquina?</h1>
-        <p className="mo mut" style={{ fontSize: 10.5, marginTop: 6 }}>Taller de {F.nombre} · piso {F.piso}. Solo reservas las que tienes certificadas.</p>
+        <p className="mo mut" style={{ fontSize: 10.5, marginTop: 6 }}>Taller de {F.nombre} · nivel {F.nivel}. Solo reservas las que tienes certificadas.</p>
         <div style={{ marginTop: 14 }}>
           {F.maquinas.map((x) => {
             const c = CERT[x.nombre] ?? "none", ok = c === "ok";
@@ -120,7 +120,7 @@ export default function Reservar() {
           <p className="mo" style={{ fontSize: 11, color: "var(--pig)" }}>Reserva confirmada</p>
           <h1 className="sa" style={{ fontSize: 34, marginTop: 8 }}>{maq}</h1>
           <p className="mo" style={{ fontSize: 11, marginTop: 6 }}>{diaLargo} {dia.split(" ")[1]} de enero · {hhmm(Math.min(...sel))} a {hhmm(Math.max(...sel) + 1)}</p>
-          <p className="mo mut" style={{ fontSize: 10.5, marginTop: 4 }}>{m?.detalle} · taller de {F.nombre}, piso {F.piso}</p>
+          <p className="mo mut" style={{ fontSize: 10.5, marginTop: 4 }}>{m?.detalle} · taller de {F.nombre}, nivel {F.nivel}</p>
           <div style={{ background: "#fff", padding: 14, width: 200, marginTop: 20 }}>{qr && <img src={qr} alt="Código QR de la reserva" style={{ width: "100%", display: "block" }} />}</div>
           <p className="mo" style={{ fontSize: 10.5, marginTop: 12, maxWidth: 280 }}>Pasa el carnet por el lector de la puerta del taller. La máquina se libera si no llegas en 15 minutos.</p>
           <div style={{ display: "grid", gap: 8, marginTop: 20 }}>

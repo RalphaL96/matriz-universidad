@@ -17,7 +17,7 @@ export default function Carreras({ fac: id }: { fac: FacId }) {
     <div style={{ marginTop: 48 }}>
       <p className="mo mut">Dos carreras para ti</p>
       {cs.map((c) => (
-        <div key={c.slug} style={{ display: "grid", gridTemplateColumns: "minmax(220px, 1.2fr) 1.4fr auto", gap: 20, alignItems: "center", borderTop: "1px solid rgba(255,255,255,.35)", padding: "18px 0" }}>
+        <div key={c.slug} className="fila fila-carrera" style={{ borderTop: "1px solid rgba(255,255,255,.35)", padding: "18px 0" }}>
           <Link href={`/facultades/${f.id}/${c.slug}`} className="sc" style={{ fontSize: 36 }}>{c.nombre}</Link>
           <span><span className="lead" style={{ display: "block" }}>{c.resumen}</span>{CARRERA_RASGOS[c.slug] && <span className="mut" style={{ display: "block", fontSize: 14.5, marginTop: 8 }}>Un martes cualquiera: {CARRERA_RASGOS[c.slug].dia}</span>}</span>
           <span style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>

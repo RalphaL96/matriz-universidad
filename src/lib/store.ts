@@ -25,6 +25,9 @@ export type Mov = { id: string; t: string; monto: number; fecha: string };
 
 export const ALUMNA = { nombre: "Mariana Colmenares", carrera: "Gráfica y Estampa", facultad: "pigmento" as const, semestre: 8, ci: "V-•••• 4821", id: "UM-21-0417" };
 
+/** Quien entra: la cara «Matriz» de la app es su primera semana. */
+export const ENTRANTE = { nombre: "Andreína Rondón", carrera: "Gráfica y Estampa", facultad: "pigmento" as const, semestre: 1 };
+
 export const hhmm = (slot: number) => {
   const m = 8 * 60 + slot * 30; return `${String(Math.floor(m / 60)).padStart(2, "0")}:${String(m % 60).padStart(2, "0")}`;
 };

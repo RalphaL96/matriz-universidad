@@ -1,5 +1,6 @@
 import Momento from "./Momento";
 import type { MomentoId } from "@/lib/momentos";
+import { nv, tam } from "@/lib/texto";
 
 // Cabecera común de página: migas, titular en Saira y entrada. Si se le da un momento,
 // el titular queda dentro de su punto de anclaje.
@@ -7,8 +8,8 @@ export default function Cabecera({ migas, titulo, lead, dark = false, momento, c
   const body = (
     <>
       <p className="mo mut">{migas}</p>
-      <h1 className="sa" style={{ fontSize: "clamp(48px, 6vw, 88px)", marginTop: 12, maxWidth: 1100 }}>{titulo}</h1>
-      {lead && <p className="lead" style={{ maxWidth: 620, marginTop: 20 }}>{lead}</p>}
+      <h1 className="sa" style={{ fontSize: typeof titulo === "string" ? tam(titulo, 48, 6, 88) : "clamp(min(10.2vw, 48px), 6vw, 88px)", marginTop: 12, maxWidth: 1100 }}>{typeof titulo === "string" ? nv(titulo) : titulo}</h1>
+      {lead && <p className="lead" style={{ maxWidth: 620, marginTop: 20 }}>{typeof lead === "string" ? nv(lead) : lead}</p>}
       {children}
     </>
   );

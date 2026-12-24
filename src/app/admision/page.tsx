@@ -6,16 +6,17 @@ import CostosResumen from "@/components/CostosResumen";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import { CALENDARIO_2028, CARPETA_EJEMPLOS, FAQ, REQUISITOS } from "@/lib/contenido";
+import { nv } from "@/lib/texto";
 export const metadata = { title: "Admisión 2028" };
 
 // Admisión (S08): la información vive aquí y la acción en Postular, con su propia dirección.
-const PASOS = [["01", "Postula en línea", "Hasta el 30 de abril. Eliges facultad y carrera."], ["02", "Trae tu carpeta", "Diez piezas tuyas, en papel o en pantalla. No importa la técnica."], ["03", "Entrevista y taller de prueba", "Un día en el piso de tu facultad, con una consigna y un docente."], ["04", "Resultado", "En la app MATRIZ y por correo, dos semanas después del taller."]];
+const PASOS = [["01", "Postula en línea", "Del 3 de mayo al 31 de julio. Eliges facultad y carrera."], ["02", "Trae tu carpeta", "Diez piezas tuyas, en papel o en pantalla. No importa la técnica."], ["03", "Entrevista y taller de prueba", "Un día en el taller de tu facultad, con una consigna y un docente."], ["04", "Resultado", "En la app MATRIZ y por correo, una semana después de los talleres."]];
 export default function Admision() {
   return (
     <>
       <Nav />
       <main id="main">
-        <Cabecera migas="Admisión 2028" titulo="Postulaciones abiertas hasta el 30 de abril" lead="Cómo se entra a MATRIZ, paso a paso y sin sorpresas. Cuando lo tengas claro, postulas en una página aparte y sales con tu cuenta creada.">
+        <Cabecera migas="Admisión 2028" titulo="Postulaciones del 3 de mayo al 31 de julio" lead="Cómo se entra a MATRIZ, paso a paso y sin sorpresas. Cuando lo tengas claro, postulas en una página aparte y sales con tu cuenta creada.">
           <ol style={{ listStyle: "none", marginTop: 48, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 24 }}>
             {PASOS.map(([n, t, d]) => (
               <li key={n} style={{ borderTop: "2px solid var(--ink)", paddingTop: 14 }}><p className="mo mut">{n}</p><p className="sc" style={{ fontSize: 30, marginTop: 8 }}>{t}</p><p style={{ fontSize: 15, color: "var(--body)", marginTop: 8, lineHeight: 1.5 }}>{d}</p></li>
@@ -56,8 +57,8 @@ export default function Admision() {
           <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Preguntas frecuentes</h2>
           {FAQ.map(([q, a]) => (
             <details key={q} style={{ borderTop: "1px solid var(--ink)", padding: "16px 0" }}>
-              <summary className="sc" style={{ fontSize: 24, cursor: "pointer" }}>{q}</summary>
-              <p className="lead" style={{ marginTop: 10, maxWidth: 720 }}>{a}</p>
+              <summary className="sc" style={{ fontSize: 24, cursor: "pointer" }}>{nv(q)}</summary>
+              <p className="lead" style={{ marginTop: 10, maxWidth: 720 }}>{nv(a)}</p>
             </details>
           ))}
           <div style={{ borderTop: "1px solid var(--ink)" }} />
@@ -65,7 +66,7 @@ export default function Admision() {
 
         <section className="dark wrap" id="postular" style={{ paddingTop: 56, paddingBottom: 64, display: "flex", flexWrap: "wrap", gap: 32, justifyContent: "space-between", alignItems: "end" }}>
           <div style={{ maxWidth: 640 }}>
-            <h2 className="sa" style={{ fontSize: 56 }}>Postular</h2>
+            <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Postular</h2>
             <p className="lead" style={{ marginTop: 14 }}>Tres pasos: tus datos, tu carrera y tu representante. Puedes dejarlo a medias y seguir después en este mismo navegador.</p>
           </div>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>

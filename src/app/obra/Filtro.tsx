@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import ObraCard from "@/components/ObraCard";
 import { FACULTADES, fac, tecnicaDe, type Obra } from "@/lib/data";
+import { nv } from "@/lib/texto";
 
 // Obra (S06): filtros por facultad, carrera, técnica, año y disponibilidad, guardados en la
 // dirección para compartir (principio 6), y vista en cuadrícula o en lista.
@@ -27,10 +28,10 @@ export default function Filtro({ obras }: { obras: Obra[] }) {
   const list = obras.filter((o) => (!f.facultad || o.facultad === f.facultad) && (!f.carrera || o.carrera === f.carrera) && (!f.tecnica || tecnicaDe(o) === f.tecnica) && (!f.anio || String(o.anio) === f.anio) && (!f.disponible || o.disponible));
   const activos = Object.entries(f).filter(([k, v]) => v && k !== "vista").length;
   const fila = (t: string, k: keyof F, ops: [string, string, string?][]) => (
-    <div style={{ display: "grid", gridTemplateColumns: "minmax(100px, 140px) 1fr", gap: 12, alignItems: "start", borderTop: "1px solid var(--ink)", padding: "12px 0" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "minmax(84px, 140px) minmax(0, 1fr)", gap: 12, alignItems: "start", borderTop: "1px solid var(--ink)", padding: "12px 0" }}>
       <span className="mo mut" style={{ paddingTop: 10 }}>{t}</span>
       <div className="chips" role="group" aria-label={`Filtrar por ${t.toLowerCase()}`}>
-        {ops.map(([v, l, c]) => <button key={v} className="chip" aria-pressed={f[k] === v} onClick={() => set(k, v)}>{c && <span className="sq" style={{ background: c }} />}{l}</button>)}
+        {ops.map(([v, l, c]) => <button key={v} className="chip" aria-pressed={f[k] === v} onClick={() => set(k, v)}>{c && <span className="sq" style={{ background: c }} />}{nv(l)}</button>)}
       </div>
     </div>
   );
@@ -55,7 +56,7 @@ export default function Filtro({ obras }: { obras: Obra[] }) {
           {list.map((o) => {
             const x = fac(o.facultad)!;
             return (
-              <Link key={o.slug} href={`/obra/${o.slug}`} style={{ display: "grid", gridTemplateColumns: "12px minmax(200px, 2fr) 1fr 1fr 60px", gap: 16, alignItems: "center", borderTop: "1px solid var(--ink)", minHeight: 72 }}>
+              <Link key={o.slug} href={`/obra/${o.slug}`} className="fila fila-obra" style={{ borderTop: "1px solid var(--ink)", minHeight: 72 }}>
                 <span className="sq" style={{ background: x.color }} />
                 <span className="sc" style={{ fontSize: 26 }}>{o.titulo}</span>
                 <span style={{ fontSize: 15 }}>{o.alumno}</span>
