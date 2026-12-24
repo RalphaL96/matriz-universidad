@@ -90,7 +90,7 @@ export default function Edificio() {
       </label>
       <Link href="/app/biblioteca" className="btn btn-ink" style={{ width: "100%", marginTop: 16 }}><span>Buscar un libro en la biblioteca</span><span>→</span></Link>
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 20 }}>Llegar</p>
-      {[["CI-13", "Metro", "acceso nivel −1"], ["CI-11", "Autobús", "bahía sur · 4 min"], ["CI-12", "Cola entre alumnos", "3 salen a las 17:00"]].map(([c, a, b]) => (
+      {[["CI-14", "Metro", "acceso nivel −1"], ["CI-11", "Autobús", "bahía sur · 4 min"], ["CI-12", "Cola entre alumnos", "3 salen a las 17:00"]].map(([c, a, b]) => (
         <div key={a} style={{ display: "grid", gridTemplateColumns: "28px 1fr auto", alignItems: "center", borderTop: "1px solid var(--ink)", padding: "9px 0", marginTop: a === "Metro" ? 6 : 0 }}>
           <Icon code={c} size={16} /><span style={{ fontSize: 14 }}>{a}</span><span className="mo mut" style={{ fontSize: 9.5 }}>{b}</span>
         </div>

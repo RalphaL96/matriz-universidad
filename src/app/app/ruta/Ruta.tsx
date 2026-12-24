@@ -85,7 +85,7 @@ export default function Ruta() {
               const hay = "BarcodeDetector" in window;
               setAviso(hay ? "" : "Este navegador no lee QR con la cámara. Elige el tótem en la lista.");
               setEscaneando(hay);
-            }} className="btn btn-ink" style={{ width: "100%", marginTop: 12 }}><span>Escanear el QR del tótem</span><Icon code="OR-12" size={16} color="#fff" /></button>
+            }} className="btn btn-ink" style={{ width: "100%", marginTop: 12 }}><span>Escanear el QR del tótem</span><Icon code="OR-14" size={16} color="#fff" /></button>
           )}
           {aviso && <p role="status" className="mo" style={{ fontSize: 11, marginTop: 10 }}>{aviso}</p>}
           <label className="mo mut" style={{ display: "block", fontSize: 10, marginTop: 16 }}>O elige dónde estás
