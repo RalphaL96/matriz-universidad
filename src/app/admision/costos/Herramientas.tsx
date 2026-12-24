@@ -15,7 +15,7 @@ export function Simulador() {
   const sem = COSTOS.semestre[fac];
   const pagar = sem * (1 - (b?.cubre ?? 0));
   return (
-    <Momento id="costos-simulador" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 40 }}>
+    <Momento id="costos-simulador" style={{ marginTop: 32, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 40 }}>
       <div>
         <p className="mo mut" style={{ marginBottom: 10 }}>Facultad</p>
         <div className="chips" role="radiogroup" aria-label="Facultad">{FACULTADES.map((f) => <button key={f.id} role="radio" aria-checked={fac === f.id} className="chip" onClick={() => setFac(f.id)}><span className="sq" style={{ background: f.color }} />{f.nombre}</button>)}</div>

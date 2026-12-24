@@ -27,7 +27,7 @@ export default function Aliados() {
             {CAMINOS_ALIADO.map((c) => (
               <div key={c.id} style={{ borderTop: "2px solid var(--ink)", paddingTop: 16 }}>
                 <div className="dark" style={{ padding: 12 }}><Tecnica tec={TRAMA[c.id][0]} color={TRAMA[c.id][1]} cols={9} rows={3} seed={c.id.length} style={{ width: "100%", aspectRatio: "3/1" }} /></div>
-                <h2 className="sa" style={{ fontSize: 40, marginTop: 16 }}>{c.t}</h2>
+                <h2 className="sa" style={{ fontSize: "clamp(28px, 8vw, 40px)", marginTop: 16 }}>{c.t.replace(/ (\S+)$/, "\u00a0$1")}</h2>
                 <p className="lead" style={{ marginTop: 10 }}>{c.d}</p>
                 <Link href={c.id === "talento" ? "/obra?disponible=1" : `/aliados?camino=${c.id}#solicitud`} className="btn btn-line" style={{ marginTop: 18 }}>{c.id === "talento" ? "Ver obra disponible" : "Escribir a vinculación"} →</Link>
               </div>
@@ -39,7 +39,7 @@ export default function Aliados() {
           <div className="grid3" style={{ rowGap: 48, marginTop: 24 }}>{disponibles.map((o) => <ObraCard key={o.slug} o={o} />)}</div>
         </section>
         <section className="dark wrap" id="solicitud" style={{ paddingTop: 56, paddingBottom: 56 }}>
-          <h2 className="sa" style={{ fontSize: 56 }}>Solicitud a vinculación</h2>
+          <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Solicitud a&nbsp;vinculación</h2>
           <p className="lead" style={{ maxWidth: 600, marginTop: 12 }}>Cuéntanos qué necesitas. Si escribes por una obra, se la hacemos llegar a su autor sin mostrarte sus datos personales.</p>
           <Solicitud />
         </section>

@@ -19,7 +19,8 @@ export default function Tabs() {
     <nav aria-label="Pestañas" style={{ position: "fixed", bottom: 0, left: "50%", transform: "translateX(-50%)", width: "100%", maxWidth: 480, height: 84, display: "flex", padding: "10px 6px calc(env(safe-area-inset-bottom) + 6px)", background: dark ? "var(--ink)" : "var(--paper)", borderTop: `1px solid ${dark ? "#ffffff33" : "#0e0e1333"}`, zIndex: 30 }}>
       {set.map(([t, h, c]) => {
         const on = h === raiz ? p === raiz : p.startsWith(h);
-        const col = on ? acento : dark ? "#6f6b65" : "#9a968f";
+        // El color de la cara va en la barra: sobre papel, el rosa y el verde no llegan a 4,5:1 como texto.
+        const col = on ? (dark ? acento : "var(--ink)") : dark ? "var(--mut-d)" : "var(--mut)";
         return (
           <Link key={h} href={h} aria-current={on ? "page" : undefined} style={{ flex: 1, display: "flex", flexDirection: "column", alignItems: "center", gap: 6, color: col }}>
             <Icon code={c} size={22} color={col} />

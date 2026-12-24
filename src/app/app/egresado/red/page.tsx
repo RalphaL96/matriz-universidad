@@ -13,10 +13,10 @@ const RED: Egr[] = [
   { id: "e1", nombre: "Andrés Pérez Lugo", carrera: "Escultura", fac: "materia", prom: 2027, hace: "Funde piezas para estudios de arquitectura", ciudad: "Caracas", disp: true },
   { id: "e2", nombre: "Valentina Rincón", carrera: "Audiovisual y Cine", fac: "luz", prom: 2027, hace: "Directora de foto en publicidad", ciudad: "Caracas", disp: false },
   { id: "e3", nombre: "Samuel Guédez", carrera: "Diseño Sonoro y Foley", fac: "onda", prom: 2027, hace: "Foley para series y videojuegos", ciudad: "Bogotá", disp: true },
-  { id: "e4", nombre: "Isabel Contreras", carrera: "Arte Generativo", fac: "codigo", prom: 2028, hace: "Instalaciones de luz para festivales", ciudad: "Caracas", disp: true },
-  { id: "e5", nombre: "Lucía Paredes", carrera: "Ilustración", fac: "pigmento", prom: 2028, hace: "Ilustra libros infantiles", ciudad: "Mérida", disp: true },
+  { id: "e4", nombre: "Isabel Contreras", carrera: "Arte Generativo", fac: "codigo", prom: 2027, hace: "Instalaciones de luz para festivales", ciudad: "Caracas", disp: true },
+  { id: "e5", nombre: "Beatriz Larrazábal", carrera: "Ilustración", fac: "pigmento", prom: 2025, hace: "Ilustra libros infantiles", ciudad: "Mérida", disp: true },
   { id: "e6", nombre: "Diego Arocha", carrera: "Diseño Industrial", fac: "materia", prom: 2027, hace: "Mobiliario en serie corta", ciudad: "Valencia", disp: false },
-  { id: "e7", nombre: "Camila Herrera", carrera: "Mapping y VJing", fac: "luz", prom: 2028, hace: "Visuales en vivo para conciertos", ciudad: "Caracas", disp: true },
+  { id: "e7", nombre: "Camila Herrera", carrera: "Mapping y VJing", fac: "luz", prom: 2026, hace: "Visuales en vivo para conciertos", ciudad: "Caracas", disp: true },
 ];
 const BOLSA = [
   { id: "b1", de: "Andrés Pérez Lugo", busca: "Ayudante de taller para una colada en bronce", cuando: "3 días · enero", fac: "materia" as FacId },
@@ -31,7 +31,7 @@ export default function Red() {
   const lista = RED.filter((e) => filtro === "todas" || e.fac === filtro);
   return (
     <Rol rol="Egresada · Red" color="var(--cod)">
-      <h1 className="sa" style={{ fontSize: 40, marginTop: 8 }}>Red de egresados</h1>
+      <h1 className="sa" style={{ fontSize: 40, marginTop: 8 }}>Red de&nbsp;egresados</h1>
       <p className="mo mut" style={{ fontSize: 10.5, marginTop: 6 }}>1.240 egresados · 38 abiertos a encargos esta semana</p>
       <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", marginTop: 16, border: "1px solid var(--ink)" }} role="tablist">
         {(["red", "bolsa"] as const).map((v) => <button key={v} role="tab" aria-selected={vista === v} onClick={() => setVista(v)} className="mo" style={{ padding: "10px 0", fontSize: 11, background: vista === v ? "var(--ink)" : "transparent", color: vista === v ? "var(--paper)" : "var(--ink)" }}>{v === "red" ? "Personas" : "Bolsa entre egresados"}</button>)}

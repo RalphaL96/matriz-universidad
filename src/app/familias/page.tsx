@@ -7,6 +7,7 @@ import Llegar from "@/components/Llegar";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import { HORARIOS, SEGURIDAD, TESTIMONIOS } from "@/lib/contenido";
+import { nv } from "@/lib/texto";
 export const metadata = { title: "Familias", description: "Lo que una familia necesita para confiar en Universidad Matriz: costos, seguridad, cómo llegar y quién dirige." };
 
 // Familias (S14): la puerta de quien firma y paga. Baja su recorrido de cinco pasos a dos.
@@ -24,7 +25,7 @@ export default function Familias() {
           <div>
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Seguridad y horarios</h2>
             {SEGURIDAD.map((x) => <p key={x} style={{ borderTop: "1px solid var(--ink)", padding: "12px 0", fontSize: 16 }}>{x}</p>)}
-            {HORARIOS.slice(0, 3).map(([k, v]) => <p key={k} className="mo" style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "12px 0" }}><span>{k}</span><span className="mut">{v}</span></p>)}
+            {HORARIOS.slice(0, 3).map(([k, v]) => <p key={k} className="mo" style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "12px 0" }}><span>{nv(k)}</span><span className="mut">{v}</span></p>)}
           </div>
         </section>
         <section className="dark wrap cols2" style={{ paddingTop: 56, paddingBottom: 56 }}>

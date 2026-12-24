@@ -27,7 +27,7 @@ export default async function ObraCelda({ params }: PageProps<"/obra/signo-2027/
             <Credito o={o} grande />
             <dl className="mo" style={{ fontSize: 11, marginTop: 24, display: "grid", gridTemplateColumns: "auto 1fr", gap: "10px 20px", borderTop: "1px solid var(--ink)", paddingTop: 14 }}>
               <dt className="mut">Carrera</dt><dd><Link href={`/facultades/${f.id}`} style={{ borderBottom: "1px solid var(--ink)" }}>{o.carrera}</Link></dd>
-              <dt className="mut">Facultad</dt><dd>{f.nombre} · piso {f.piso}</dd>
+              <dt className="mut">Facultad</dt><dd>{f.nombre} · nivel {f.nivel}</dd>
               <dt className="mut">Semestre</dt><dd>{o.semestre}.º</dd>
               <dt className="mut">Original</dt><dd>{o.formato}</dd>
               <dt className="mut">En el signo</dt><dd>Celda {o.celda} · columna {o.celda[0]}, fila {o.fila + 1}</dd>

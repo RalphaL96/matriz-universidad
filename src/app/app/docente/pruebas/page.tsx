@@ -33,7 +33,7 @@ export default function DocentePruebas() {
         {lista.map((p) => (
           <li key={p.id}>
             <button onClick={() => setSel(p)} style={{ width: "100%", textAlign: "left", display: "grid", gridTemplateColumns: "84px 1fr", gap: 12, padding: "12px 0", borderTop: "1px solid #0e0e1326" }}>
-              <span style={{ aspectRatio: "3/4", background: `url(${p.img}) center/cover`, display: "block" }} role="img" aria-label={`Prueba ${p.prueba}`} />
+              <span style={{ aspectRatio: "3/4", background: `url(${p.img}) center/contain no-repeat var(--paper-2)`, display: "block" }} role="img" aria-label={`Prueba ${p.prueba}`} />
               <span>
                 <span className="mo mut" style={{ fontSize: 10, display: "block" }}>P{String(p.prueba).padStart(2, "0")} · {p.fecha}{p.tiraje ? " · tiraje" : ""}</span>
                 <span className="sc" style={{ fontSize: 22, display: "block", marginTop: 4 }}>{p.obra}</span>

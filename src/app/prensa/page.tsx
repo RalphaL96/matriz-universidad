@@ -6,6 +6,7 @@ import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import UM from "@/components/UM";
 import { DATOS_CLAVE, NOTAS_PRENSA, VOCEROS } from "@/lib/contenido";
+import { nv } from "@/lib/texto";
 export const metadata = { title: "Sala de prensa", description: "Kit de prensa, datos clave, notas y voceros de Universidad Matriz." };
 
 const FOTOS = [["/img/tomas/T16.jpg", "Llegada al edificio"], ["/img/tomas/G-aerea-avila.jpg", "El edificio frente al Ávila"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/tomas/G-taller-pigmento.jpg", "Taller de Pigmento"], ["/img/tomas/T40.jpg", "Robótica de Código"]];
@@ -23,7 +24,7 @@ export default function Prensa() {
           </dl>
         </section>
         <section className="wrap" id="kit" style={{ paddingTop: 56, paddingBottom: 56 }}>
-          <h2 className="sa" style={{ fontSize: 56 }}>Kit de prensa</h2>
+          <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Kit de prensa</h2>
           <Momento id="prensa-kit" style={{ marginTop: 28, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 24 }}>
             <a href="/prensa/logo-um.svg" download="universidad-matriz-logo.svg" style={{ display: "block" }}>
               <div style={{ background: "#fff", aspectRatio: "16/10", display: "grid", placeItems: "center" }}><UM width="56%" /></div>
@@ -45,11 +46,11 @@ export default function Prensa() {
           </div>
           <div>
             <h2 className="sc" style={{ fontSize: 34, marginBottom: 16 }}>Voceros</h2>
-            {VOCEROS.map(([v, t]) => <p key={v} style={{ display: "flex", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--ink)", padding: "13px 0" }}><span style={{ fontSize: 16 }}>{v}</span><span className="mo mut">{t}</span></p>)}
+            {VOCEROS.map(([v, t]) => <p key={v} style={{ display: "flex", justifyContent: "space-between", gap: 12, borderTop: "1px solid var(--ink)", padding: "13px 0" }}><span style={{ fontSize: 16 }}>{nv(v)}</span><span className="mo mut">{t}</span></p>)}
           </div>
         </section>
         <section className="dark wrap" id="entrevista" style={{ paddingTop: 56, paddingBottom: 56 }}>
-          <h2 className="sa" style={{ fontSize: 56 }}>Pedir entrevista</h2>
+          <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Pedir entrevista</h2>
           <Formulario dark clave="um-prensa" prefijo="PRE" titulo="Solicitud de entrevista recibida" gracias="Comunicaciones te propone fecha y vocero en dos días hábiles." enviar="Pedir entrevista" campos={[
             { id: "nombre", label: "Nombre", requerido: true }, { id: "medio", label: "Medio o institución", requerido: true }, { id: "correo", label: "Correo", tipo: "email", requerido: true },
             { id: "vocero", label: "Vocero", tipo: "select", opciones: VOCEROS.map(([v]) => v), requerido: true }, { id: "tema", label: "Tema y fecha de cierre", tipo: "textarea", requerido: true },

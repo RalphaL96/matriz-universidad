@@ -4,6 +4,7 @@ import { useRegistro, vivos } from "@/lib/prestamos";
 import Link from "next/link";
 import { useListas, useReservasBib } from "@/lib/guardados";
 import { BALDAS, COLOR, EJE_Y, LIB, LIBROS, MODULOS, NOMBRE, PUERTA, VANOS, buscar, fechaCorta, ubicacion, type Libro, type Sec } from "@/lib/biblioteca";
+import { nv } from "@/lib/texto";
 
 const SUGERENCIAS = ["retícula", "serigrafía", "color", "cine", "Arduino", "cerámica", "sonido", "Barthes"];
 const ESTADO: Record<string, string> = { disponible: "Disponible", prestado: "Prestado", reservado: "Reservado", consulta: "Solo en sala" };
@@ -84,7 +85,6 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
   };
   const libre = b ? ejs(b).filter((e) => e.estado === "disponible" || e.estado === "consulta").length : 0;
   const prox = b && ejs(b).filter((e) => e.vence).map((e) => e.vence!).sort()[0];
-  const cols = compacto ? "1fr" : "minmax(320px, 5fr) 7fr";
   return (
     <div>
       <style>{`.um-led{animation:um-led 1.1s ease-in-out 3, um-led-fijo 1s 3.3s forwards}@keyframes um-led{0%,100%{opacity:.15}50%{opacity:1}}@keyframes um-led-fijo{to{opacity:.95}}
@@ -107,7 +107,7 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
         ))}
       </div>
 
-      <div style={{ display: "grid", gridTemplateColumns: cols, gap: compacto ? 20 : 40, marginTop: 24, alignItems: "start" }}>
+      <div className={compacto ? undefined : "dos-uno"} style={{ marginTop: 24, ...(compacto ? { display: "grid", gridTemplateColumns: "minmax(0, 1fr)", gap: 20 } : {}) }}>
         <div>
           <p className="mo mut" style={{ marginBottom: 6 }}>{q || sec ? `${res.length} ${res.length === 1 ? "resultado" : "resultados"}` : `${LIBROS.length} títulos en el catálogo de prueba`}</p>
           <ul style={{ listStyle: "none", maxHeight: compacto ? 300 : 620, overflowY: "auto", borderTop: "1px solid var(--ink)" }}>
@@ -118,7 +118,7 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
                   <button onClick={() => elegir(x.id)} aria-current={on ? "true" : undefined}
                     style={{ width: "100%", textAlign: "left", display: "grid", gridTemplateColumns: "6px 1fr auto", gap: 12, padding: "12px 8px 12px 0", borderBottom: "1px solid #0e0e1322", background: on ? "#fff" : "transparent" }}>
                     <span style={{ background: COLOR[mm.sec] }} />
-                    <span><span style={{ fontSize: 15, fontWeight: 500 }}>{x.titulo}</span><br /><span style={{ fontSize: 13, color: "var(--body)" }}>{x.autor} · {x.anio}</span></span>
+                    <span><span style={{ fontSize: 15, fontWeight: 500 }}>{nv(x.titulo)}</span><br /><span style={{ fontSize: 13, color: "var(--body)" }}>{x.autor} · {x.anio}</span></span>
                     <span className="mo" style={{ fontSize: 10.5, color: d ? "var(--ink)" : "var(--mut)", alignSelf: "center" }}>{d ? `${d} disp.` : "prestado"}</span>
                   </button>
                 </li>
@@ -134,7 +134,7 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
               <span className="sq" style={{ background: COLOR[m.sec], width: 14, height: 14 }} />
               <span className="mo">{NOMBRE[m.sec]} · {m.rango} · {m.tema}</span>
             </div>
-            <h2 className="sc" style={{ fontSize: compacto ? 28 : 40, marginTop: 10 }}>{b.titulo}</h2>
+            <h2 className="sc" style={{ fontSize: compacto ? 28 : 40, marginTop: 10 }}>{nv(b.titulo)}</h2>
             <p style={{ fontSize: 16, color: "var(--body)", marginTop: 6 }}>{b.autor} · {b.anio}</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: 1, background: "var(--ink)", border: "1px solid var(--ink)", marginTop: 18 }}>
               {[["Signatura", b.signatura], ["Ubicación", ubicacion(b)], ["Módulo", `${String(b.mod).padStart(2, "0")} · cara ${b.cara === "N" ? "norte" : "sur"}`], ["Vano y balda", `vano ${b.vano} · balda ${b.balda}`]].map(([k, v]) => (
@@ -150,7 +150,7 @@ export default function Buscador({ compacto = false }: { compacto?: boolean }) {
               ))}
             </ul>
 
-            <div style={{ display: "grid", gridTemplateColumns: compacto ? "1fr" : "1fr 1fr", gap: 16, marginTop: 20 }}>
+            <div style={{ display: "grid", gridTemplateColumns: compacto ? "1fr" : "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: 16, marginTop: 20 }}>
               <figure>
                 <Plano b={b} />
                 <figcaption className="mo mut" style={{ fontSize: 10.5, marginTop: 6 }}>Desde la puerta del Ágora · {metros(ruta(b))} m</figcaption>

@@ -5,6 +5,7 @@ import { ALUMNA } from "@/lib/store";
 import { COLOR, LIBROS, MODULOS, NOMBRE, fechaCorta, ubicacion, type Libro } from "@/lib/biblioteca";
 import { POLITICA, deAlumno, diasHasta, puedeRenovar, renovar, useRegistro, vivos } from "@/lib/prestamos";
 import { useListas, useReservasBib } from "@/lib/guardados";
+import { nv } from "@/lib/texto";
 
 // Mi biblioteca (web): préstamos con renovación, reservas del próximo ejemplar y listas guardadas.
 // ?s=prestados | reservas | listas abre cada pestaña (capturas del manual).
@@ -14,10 +15,10 @@ const libro = (id: string) => LIBROS.find((b) => b.id === id);
 function Fila({ b, derecha, children }: { b: Libro; derecha?: React.ReactNode; children?: React.ReactNode }) {
   const m = MODULOS[b.mod - 1];
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "6px 1fr auto", gap: 16, borderTop: "1px solid var(--ink)", padding: "16px 0", alignItems: "start" }}>
+    <div style={{ display: "grid", gridTemplateColumns: "6px minmax(0, 1fr) auto", gap: 14, borderTop: "1px solid var(--ink)", padding: "16px 0", alignItems: "start" }}>
       <span style={{ background: COLOR[m.sec], alignSelf: "stretch" }} />
       <div>
-        <p className="sc" style={{ fontSize: 24 }}>{b.titulo}</p>
+        <p className="sc" style={{ fontSize: 24 }}>{nv(b.titulo)}</p>
         <p style={{ fontSize: 14, color: "var(--body)", marginTop: 2 }}>{b.autor} · {b.anio}</p>
         <p className="mo mut" style={{ fontSize: 10.5, marginTop: 6 }}>{NOMBRE[m.sec]} · {ubicacion(b)} · {b.signatura}</p>
         {children}

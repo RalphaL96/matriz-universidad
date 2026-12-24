@@ -92,7 +92,7 @@ export default function Obra() {
       )}
 
       <div className="mo" style={{ marginTop: 18 }}>
-        {[["Publicar en la web", tiraje ? "publicado" : "al marcar el tiraje"], ["Visible para", tiraje ? "todo el público" : "tutora y jurado"], ["Taller", "Serigrafía · piso 1"]].map(([a, b]) => (
+        {[["Publicar en la web", tiraje ? "publicado" : "al marcar el tiraje"], ["Visible para", tiraje ? "todo el público" : "tutora y jurado"], ["Taller", "Serigrafía · PIG-101"]].map(([a, b]) => (
           <div key={a} style={{ display: "flex", justifyContent: "space-between", borderTop: "1px solid #fff", padding: "11px 0", fontSize: 11 }}><span>{a}</span><span className="mut">{b}</span></div>
         ))}
       </div>
