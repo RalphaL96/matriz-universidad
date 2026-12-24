@@ -48,7 +48,7 @@ export default function Carnet() {
         </div>
         <p className="mo mut" style={{ textAlign: "center", fontSize: 9.5, marginTop: 10 }}>Torniquetes · préstamos · pagos · tótems de ruta · cambia cada 30 s</p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: 12 }}>
-          <button className="mo" onClick={() => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: ALUMNA.id }); bc.close(); setMsg("Listo: el tótem muestra tu ruta. En el edificio basta con acercar este QR al lector."); }} style={{ border: "1px solid #fff", padding: "10px 14px", fontSize: 10.5 }}>Acercar al tótem · demo</button>
+          <button className="mo" onClick={() => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: ALUMNA.id }); bc.close(); setMsg("Listo: el tótem muestra tu ruta. En el edificio basta con acercar el teléfono o el carnet al anillo del lector."); }} style={{ border: "1px solid #fff", padding: "10px 14px", fontSize: 10.5 }}>Acercar al tótem · demo</button>
         </div>
         <p className="mo" style={{ fontSize: 10, color: F.color, padding: "16px 18px 8px" }}>{F.n} · {F.nombre}</p>
         <Tecnica tec={F.tec} color={F.color} cols={9} rows={2} seed={31} style={{ width: "100%", aspectRatio: "9/2", display: "block" }} />

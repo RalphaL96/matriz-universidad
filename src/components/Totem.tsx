@@ -1,5 +1,5 @@
 "use client";
-// Pantalla del tótem de ruta (1080 × 1920, vertical). El alumno acerca el QR de su carnet al lector bajo la pantalla:
+// Pantalla del tótem de ruta (1080 × 1920, vertical). El alumno acerca su carnet o su teléfono (NFC) al anillo bajo la pantalla:
 // el tótem busca su próxima clase y dibuja la ruta en 3D, sin los pisos que no hacen falta.
 import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
@@ -112,7 +112,7 @@ export default function Totem({ id, captura = false, inicial, congelar }: { id: 
           </>
         ) : (
           <>
-            <p className="sc" style={{ fontSize: 76, maxWidth: 760 }}>Acerca el QR de tu carnet al lector</p>
+            <p className="sc" style={{ fontSize: 76, maxWidth: 760 }}>Acerca tu carnet o tu teléfono al anillo</p>
             <p style={{ fontSize: 28, marginTop: 16, color: "#3d3b37", maxWidth: 640 }}>Te mostramos el camino a tu próxima clase desde aquí.</p>
             <p className="mo" style={{ fontSize: 19, color: "#6f6b65", marginTop: 34 }}>Visitas · toca un destino</p>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, marginTop: 12, maxWidth: 700 }}>
@@ -128,7 +128,7 @@ export default function Totem({ id, captura = false, inicial, congelar }: { id: 
         )}
         {/* el lector está físicamente bajo la pantalla */}
         <div className="mo" style={{ position: "absolute", left: 0, right: 0, bottom: 0, height: 70, background: "#0e0e13", color: "#fff", display: "flex", alignItems: "center", justifyContent: "center", gap: 18, fontSize: 21 }}>
-          <Icon code="OR-03" size={22} color="#fff" /> Lector de carnet <Icon code="OR-03" size={22} color="#fff" />
+          <Icon code="OR-03" size={22} color="#fff" /> Anillo NFC <Icon code="OR-03" size={22} color="#fff" />
         </div>
       </section>
     </div>
