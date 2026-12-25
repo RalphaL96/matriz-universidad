@@ -121,5 +121,15 @@ h1, h2, h3, p, .t { text-wrap: balance; }
 .signo27-celda { transition: opacity .2s; cursor: pointer; }
 .signo27-celda:hover { box-shadow: inset 0 0 0 2px var(--paper) !important; }
 @media (max-width: 900px) { .signo27 { grid-template-columns: 1fr; } .signo27 aside { position: static; } }
+/* Mi biblioteca: en teléfono el plazo y la acción bajan bajo el título, que ocupa todo el ancho */
+.fila-lib { display: grid; grid-template-columns: 6px minmax(0, 1fr) auto; gap: 14px; border-top: 1px solid var(--ink); padding: 16px 0; align-items: start; }
+.fila-lib > span { align-self: stretch; }
+.fila-lib-der { text-align: right; }
+@media (max-width: 600px) {
+  .fila-lib { grid-template-columns: 6px minmax(0, 1fr); }
+  .fila-lib > span { grid-row: 1 / span 2; }
+  .fila-lib-der { grid-column: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; text-align: left; }
+  .fila-lib-der button { margin: 0 0 0 auto !important; }
+}
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media print { .no-print { display: none !important; } body { background: #fff; } }
