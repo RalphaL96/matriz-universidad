@@ -2,12 +2,18 @@
 // Hoy cada toma muestra la vista de Blender; cuando llegue la imagen final de Higgsfield
 // (con personas en uniforme) se reemplaza el archivo public/img/tomas/Txx.jpg con el mismo nombre
 // y se cambia estado a "final". Las salas aún vacías no se publican hasta tener su final.
-export type Toma = { src: string; alt: string; estado: "vista" | "final" };
+// foco: posición vertical del recorte 21:9 en la página de carrera (por defecto, el centro).
+export type Toma = { src: string; alt: string; estado: "vista" | "final"; foco?: string };
 
-const t = (id: string, alt: string, estado: Toma["estado"] = "vista"): Toma => ({ src: `/img/tomas/${id}.jpg`, alt, estado });
+const t = (id: string, alt: string, estado: Toma["estado"] = "vista", foco?: string): Toma => ({ src: `/img/tomas/${id}.jpg`, alt, estado, foco });
 
 export const TOMAS = {
+  T03: t("T03", "Corte y costura en el taller textil", "final", "85%"),
+  T05: t("T05", "Rodaje en el plató de Luz", "final", "55%"),
+  T05foto: t("T05-foto", "Sesión de fotos en el plató de Luz", "final", "80%"),
+  T08: t("T08", "Taller de fabricación digital", "final", "75%"),
   T12: t("T12", "Control de acceso desde el metro, 7:00", "final"),
+  T15: t("T15", "Dibujo con modelo en el taller de Pigmento", "final", "78%"),
   T16: t("T16", "Llegada al edificio por la calle, con la sobreventana cinética", "final"),
   T17: t("T17", "La plaza bajo el volumen de Onda al mediodía", "final"),
   T18: t("T18", "Terraza ajardinada de Onda al atardecer", "final"),
@@ -50,13 +56,18 @@ export const TOMAS = {
   V25: t("V25", "Lavado de serigrafía en el taller de Pigmento", "final"),
 } satisfies Record<string, Toma>;
 
-// Taller donde se ve cada carrera (por nombre de carrera). Faltan las que no tienen sala propia aún.
+// Taller donde se ve cada carrera (por nombre de carrera). Las 23 tienen foto.
 export const TOMA_CARRERA: Record<string, Toma> = {
+  "Artes Visuales": TOMAS.T15,
   "Ilustración": TOMAS.T27,
   "Diseño Gráfico": TOMAS.T25,
   "Publicidad": TOMAS.T26,
   "Gráfica y Estampa": TOMAS.T28,
   "Arquitectura": TOMAS.T30,
+  "Indumentaria y Textil": TOMAS.T03,
+  "Fabricación Digital": TOMAS.T08,
+  "Fotografía": TOMAS.T05foto,
+  "Audiovisual y Cine": TOMAS.T05,
   "Animación": TOMAS.T32,
   "Mapping y VJing": TOMAS.T33,
   "Diseño de Iluminación": TOMAS.T34,
