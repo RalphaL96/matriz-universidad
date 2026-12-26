@@ -46,7 +46,7 @@ export default async function CarreraPage({ params }: PageProps<"/facultades/[id
         </section>
         {TOMA_CARRERA[c.nombre] && (
           <figure className="wrap" style={{ paddingBottom: 56 }}>
-            <div style={{ aspectRatio: "21/9", background: `url(${TOMA_CARRERA[c.nombre].src}) center/cover` }} role="img" aria-label={TOMA_CARRERA[c.nombre].alt} />
+            <div style={{ aspectRatio: "21/9", background: `url(${TOMA_CARRERA[c.nombre].src}) 50% ${TOMA_CARRERA[c.nombre].foco ?? "50%"}/cover` }} role="img" aria-label={TOMA_CARRERA[c.nombre].alt} />
             <figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{TOMA_CARRERA[c.nombre].alt}</figcaption>
           </figure>
         )}

@@ -15,15 +15,15 @@ const libro = (id: string) => LIBROS.find((b) => b.id === id);
 function Fila({ b, derecha, children }: { b: Libro; derecha?: React.ReactNode; children?: React.ReactNode }) {
   const m = MODULOS[b.mod - 1];
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "6px minmax(0, 1fr) auto", gap: 14, borderTop: "1px solid var(--ink)", padding: "16px 0", alignItems: "start" }}>
-      <span style={{ background: COLOR[m.sec], alignSelf: "stretch" }} />
+    <div className="fila-lib">
+      <span style={{ background: COLOR[m.sec] }} />
       <div>
         <p className="sc" style={{ fontSize: 24 }}>{nv(b.titulo)}</p>
         <p style={{ fontSize: 14, color: "var(--body)", marginTop: 2 }}>{b.autor} · {b.anio}</p>
         <p className="mo mut" style={{ fontSize: 10.5, marginTop: 6 }}>{NOMBRE[m.sec]} · {ubicacion(b)} · {b.signatura}</p>
         {children}
       </div>
-      <div style={{ textAlign: "right" }}>{derecha}</div>
+      <div className="fila-lib-der">{derecha}</div>
     </div>
   );
 }
