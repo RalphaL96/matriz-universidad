@@ -4,6 +4,7 @@ import Link from "next/link";
 import UM from "@/components/UM";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
+import Ubicador from "@/components/Ubicador";
 export const metadata = { title: "Universidad" };
 export default function Universidad() {
   return (
@@ -24,6 +25,14 @@ export default function Universidad() {
               <div key={t} style={{ borderTop: "2px solid var(--ink)", paddingTop: 16 }}><p className="sa" style={{ fontSize: 48 }}>{t}</p><p className="lead" style={{ marginTop: 12 }}>{d}</p></div>
             ))}
           </div>
+        </section>
+        <section className="wrap" id="ubica" style={{ paddingBottom: 64 }}>
+          <Momento id="universidad-ubicador">
+            <p className="mo mut">Los tótems, en la web</p>
+            <h2 className="sa" style={{ fontSize: "clamp(40px, 5vw, 72px)", marginTop: 10 }}>Ubica tu clase</h2>
+            <p className="lead" style={{ maxWidth: 620, marginTop: 14, marginBottom: 28 }}>El mismo mapa de los tótems y de la app. Escribe tu carnet, tu clase o el código de la sala y te mostramos el camino desde donde estés, nivel por nivel.</p>
+            <Ubicador />
+          </Momento>
         </section>
         <section className="wrap" id="autoridades" style={{ paddingBottom: 56 }}>
           <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Autoridades</h2>

@@ -1,3 +1,4 @@
+import { TOMAS, type Toma } from "./tomas";
 import type { FacId } from "./data";
 
 // Contenido de las secciones nuevas de la propuesta (S03, S10, S14 a S18).
@@ -130,4 +131,21 @@ export const PREGUNTAS: { p: string; o: [string, FacId, string][] }[] = [
   { p: "¿Dónde te imaginas trabajando?", o: [["En un estudio con mesas de dibujo", "pigmento", "ilustracion"], ["En un taller lleno de virutas", "materia", "fabricacion-digital"], ["En un set o un escenario", "luz", "diseno-de-iluminacion"], ["En una sala de grabación", "onda", "acustica"], ["Frente a varias pantallas", "codigo", "arte-generativo"]] },
   { p: "¿Qué te frustra menos repetir?", o: [["Imprimir hasta que el color coincida", "pigmento", "grafica-y-estampa"], ["Lijar hasta que la forma calce", "materia", "diseno-industrial"], ["Repetir una toma hasta que salga", "luz", "animacion"], ["Mezclar hasta que suene bien", "onda", "diseno-sonoro-y-foley"], ["Depurar hasta que corra", "codigo", "diseno-de-videojuegos"]] },
   { p: "¿Cómo quieres que la gente vea tu obra?", o: [["Colgada en una pared o en la calle", "pigmento", "publicidad"], ["Usándola con el cuerpo", "materia", "indumentaria-y-textil"], ["Proyectada sobre un edificio", "luz", "mapping-y-vjing"], ["Con los ojos cerrados", "onda", "arte-sonoro"], ["Tocándola en una pantalla", "codigo", "diseno-de-interaccion"]] },
+];
+
+// Espacios del edificio, de abajo hacia arriba y de afuera hacia adentro.
+// Imágenes: las tomas de la auditoría (src/lib/tomas.ts). Un espacio sin toma final no se publica.
+export type Espacio = { toma: Toma; t: string };
+const e = (toma: Toma, t: string): Espacio => ({ toma, t });
+const g = (id: string, alt: string): Toma => ({ src: `/img/tomas/${id}.jpg`, alt, estado: "final" });
+export const ESPACIOS: { grupo: string; nivel: string; items: Espacio[] }[] = [
+  { grupo: "Llegada", nivel: "Calle", items: [e(TOMAS.T16, "Llegada por la calle"), e(g("G-aerea-avila", "El edificio frente al Ávila"), "Vista aérea"), e(TOMAS.T17, "Plaza")] },
+  { grupo: "Metro y sótano", nivel: "S1", items: [e(TOMAS.T19, "Bajada al metro"), e(TOMAS.V22, "Gradas del metro"), e(TOMAS.T12, "Control de acceso"), e(TOMAS.T44, "Sala de conferencias")] },
+  { grupo: "Ágora", nivel: "PB", items: [e(TOMAS.T24, "Ágora"), e(TOMAS.V08, "Ágora con el pozo de luz"), e(TOMAS.T52, "Pozo de luz"), e(TOMAS.T50, "Tótem de ruta"), e(TOMAS.T45, "Sala de exposiciones")] },
+  { grupo: "Servicios", nivel: "Edificio", items: [e(TOMAS.T46, "Admisión"), e(TOMAS.T47, "Servicio médico"), e(TOMAS.T48, "Tienda UM")] },
+  { grupo: "Pigmento", nivel: "N1 y N2", items: [e(TOMAS.V25, "Lavado de serigrafía"), e(TOMAS.T27, "Taller de dibujo"), e(TOMAS.T15, "Dibujo con modelo"), e(TOMAS.T28, "Grabado e imprenta"), e(TOMAS.T25, "Diseño gráfico digital"), e(TOMAS.T26, "Sala de tutorías"), e(TOMAS.T51, "Aula de clase")] },
+  { grupo: "Materia", nivel: "Pabellón", items: [e(TOMAS.V06, "Exterior del pabellón"), e(TOMAS.T29, "Taller de máquinas"), e(TOMAS.T31, "Cerámica y hornos"), e(TOMAS.T30, "Carpintería y maquetas"), e(TOMAS.T08, "Fabricación digital"), e(TOMAS.T03, "Taller textil"), e(g("G-terraza-materia", "Jardín en la terraza de Materia"), "Terraza")] },
+  { grupo: "Onda", nivel: "N3 y N4", items: [e(TOMAS.T21, "Sala de ensayo"), e(TOMAS.T35, "Sala de foley"), e(TOMAS.T37, "Sala de mezcla"), e(TOMAS.T36, "Electroacústica"), e(TOMAS.T18, "Terraza ajardinada")] },
+  { grupo: "Luz", nivel: "N5 y N6", items: [e(TOMAS.T49, "Pasillo a primera hora"), e(TOMAS.T34, "Plató B"), e(TOMAS.T05, "Rodaje en el plató"), e(TOMAS.T05foto, "Sesión de fotos"), e(TOMAS.T33, "Sala de mapping"), e(TOMAS.T32, "Animación y posproducción"), e(TOMAS.LUZ609, "Sala de trabajo"), e(TOMAS.V14, "Terraza frente al Ávila")] },
+  { grupo: "Código", nivel: "N7 y N8", items: [e(TOMAS.T39, "Laboratorio de juegos"), e(TOMAS.T40, "Robótica"), e(TOMAS.T41, "Soldadura de placas"), e(TOMAS.T38, "Sala inmersiva"), e(TOMAS.V13, "Terraza")] },
 ];

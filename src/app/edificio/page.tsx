@@ -3,7 +3,8 @@ import Footer from "@/components/Footer";
 import Llegar from "@/components/Llegar";
 import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
-import { HORARIOS, SEGURIDAD } from "@/lib/contenido";
+import { ESPACIOS, HORARIOS, SEGURIDAD } from "@/lib/contenido";
+import Link from "next/link";
 import Visita from "./Visita";
 import { fac } from "@/lib/data";
 import { nv } from "@/lib/texto";
@@ -14,7 +15,6 @@ const PISOS = [
   { p: "S1", n: "Caja Negra y metro", d: "Auditorio, foyer y acceso directo al metro", c: "#9A968F" },
   { p: "S1", n: "Estacionamiento", d: "Carros, motos y bicicletas", c: "#9A968F" },
 ];
-const RENDERS = [["/img/tomas/G-aerea-avila.jpg", "El edificio frente al Ávila"], ["/img/tomas/T17.jpg", "Plaza"], ["/img/tomas/T24.jpg", "Ágora"], ["/img/tomas/T18.jpg", "Terraza de Onda"], ["/img/tomas/T19.jpg", "Bajada al metro"], ["/img/tomas/T12.jpg", "Control de acceso del metro"], ["/img/tomas/V22.jpg", "Gradas del metro"], ["/img/tomas/V08.jpg", "Ágora con el pozo de luz"], ["/img/tomas/V06.jpg", "Exterior de Materia"], ["/img/tomas/V13.jpg", "Terraza de Código"], ["/img/tomas/V14.jpg", "Terraza de Luz frente al Ávila"], ["/img/tomas/G-terraza-materia.jpg", "Jardín en la terraza de Materia"], ["/img/tomas/T49.jpg", "Pasillo de Luz a primera hora"], ["/img/tomas/T52.jpg", "Pozo de luz"]];
 export default function Edificio() {
   return (
     <>
@@ -48,12 +48,26 @@ export default function Edificio() {
             {HORARIOS.map(([k, v]) => <p key={k} className="mo" style={{ display: "flex", justifyContent: "space-between", gap: 16, borderTop: "1px solid var(--ink)", padding: "13px 0" }}><span>{nv(k)}</span><span className="mut">{v}</span></p>)}
           </div>
         </section>
-        <section className="wrap" style={{ paddingBottom: 64 }}>
-          <div className="grid3">
-            {RENDERS.map(([f, t]) => (
-              <figure key={f}><div style={{ aspectRatio: "16/10", background: `url(${f}) center/cover` }} role="img" aria-label={t} /><figcaption className="mo mut" style={{ marginTop: 10, fontSize: 11 }}>{t}</figcaption></figure>
+        <section className="wrap" id="espacios" style={{ paddingBottom: 64 }}>
+          <Momento id="edificio-espacios">
+            <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "end", gap: 24, marginBottom: 8 }}>
+              <h2 className="sa" style={{ fontSize: "clamp(40px, 5vw, 72px)" }}>Los espacios</h2>
+              <Link href="/universidad#ubica" className="btn btn-line"><span>Ubica tu clase en el mapa 3D</span><span>→</span></Link>
+            </div>
+            {ESPACIOS.map((g) => (
+              <div key={g.grupo} style={{ marginTop: 40 }}>
+                <p style={{ display: "flex", justifyContent: "space-between", borderTop: "2px solid var(--ink)", paddingTop: 12, marginBottom: 16 }}><span className="sc" style={{ fontSize: 30 }}>{g.grupo}</span><span className="mo mut" style={{ fontSize: 11 }}>{g.nivel}</span></p>
+                <div className="espacios">
+                  {g.items.map((x) => (
+                    <figure key={x.toma.src}>
+                      <div style={{ aspectRatio: "16/10", background: `url(${x.toma.src}) center/cover` }} role="img" aria-label={x.toma.alt} />
+                      <figcaption style={{ marginTop: 10 }}><span className="sc" style={{ fontSize: 20 }}>{x.t}</span>{x.toma.alt !== x.t && <><br /><span className="mo mut" style={{ fontSize: 11 }}>{x.toma.alt}</span></>}</figcaption>
+                    </figure>
+                  ))}
+                </div>
+              </div>
             ))}
-          </div>
+          </Momento>
         </section>
         <section className="dark wrap" id="visita" style={{ paddingTop: 56, paddingBottom: 64 }}>
           <h2 className="sa" style={{ fontSize: "clamp(36px, 10vw, 56px)" }}>Agenda una visita guiada</h2>
