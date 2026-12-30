@@ -133,3 +133,22 @@ h1, h2, h3, p, .t { text-wrap: balance; }
 }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 @media print { .no-print { display: none !important; } body { background: #fff; } }
+
+/* Chips de sonido: /nfc/sonido, /nfc/molde, /nfc/taller, /nfc/voces y /nfc/onda */
+.son { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: clamp(28px, 5vw, 88px); align-items: start; }
+.son:has(> :only-child) { grid-template-columns: minmax(0, 900px); }
+.son-um { position: sticky; top: 0; z-index: 5; background: var(--ink); padding: 16px 0; }
+.son-um svg { display: block; width: 100%; max-height: 52dvh; }
+.son-pie { display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; margin-top: 24px; min-height: 48px; }
+.son-g + .son-g { margin-top: 56px; }
+.son-g h2 { font-size: clamp(28px, 3vw, 40px); } .son-g .lead { margin-top: 10px; }
+.son-g ul { list-style: none; margin-top: 20px; border-bottom: 1px solid #3a3a44; }
+.son-g li { border-top: 1px solid #3a3a44; padding: 16px 0; display: flex; flex-wrap: wrap; gap: 12px 24px; justify-content: space-between; align-items: center; }
+.son-g li > :first-child { flex: 1 1 240px; } .son-g h3 { font-size: 18px; font-weight: 600; } .son-g li p { color: var(--sub-d); font-size: 15px; line-height: 1.45; margin-top: 4px; }
+.son-t { display: flex; flex-wrap: wrap; gap: 8px; }
+.son-b { min-height: 44px; min-width: 104px; padding: 8px 14px; border: 1px solid #6b6b76; font-size: 15px; color: inherit; }
+.son-b[aria-pressed="true"] { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+@media (max-width: 800px) {
+  .son { grid-template-columns: minmax(0, 1fr); }
+  .son-um svg { max-height: 26dvh; } .son-pie { margin-top: 14px; }
+}
