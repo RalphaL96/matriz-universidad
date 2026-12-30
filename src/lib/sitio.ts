@@ -20,7 +20,7 @@ export const PIE: { t: string; l: [string, string][] }[] = [
   { t: "Facultades", l: FACULTADES.map((f) => [f.nombre, `/facultades/${f.id}`]) },
   { t: "Admisión", l: [["Admisión 2028", "/admision"], ["Postular", "/admision/postular"], ["Costos y becas", "/admision/costos"], ["Elige tu matriz", "/elige"], ["Visita guiada", "/edificio#visita"]] },
   { t: "Comunidad", l: [["Tiraje y archivo", "/obra"], ["Convocatorias", "/convocatorias"], ["Egresados", "/egresados"], ["Aliados", "/aliados"], ["Biblioteca", "/biblioteca"]] },
-  { t: "Universidad", l: [["Manifiesto y método", "/universidad"], ["Familias", "/familias"], ["Sala de prensa", "/prensa"], ["Agenda", "/agenda"], ["App MATRIZ", "/entrar"]] },
+  { t: "Universidad", l: [["Manifiesto y método", "/universidad"], ["Cómo suena", "/sonido"], ["Familias", "/familias"], ["Sala de prensa", "/prensa"], ["Agenda", "/agenda"], ["App MATRIZ", "/entrar"]] },
 ];
 
 /** Siguiente paso al final de cada página (Parte II, «El siguiente paso en cada página»). */
@@ -32,6 +32,7 @@ export const SIGUIENTE: Record<string, [Paso, Paso?]> = {
   edificio: [{ t: "Agendar visita", h: "/edificio#visita" }, { t: "Ver agenda", h: "/agenda" }],
   agenda: [{ t: "Agendar visita", h: "/edificio#visita" }, { t: "Elige tu matriz", h: "/elige" }],
   universidad: [{ t: "Sala de prensa", h: "/prensa" }, { t: "Admisión", h: "/admision" }],
+  sonido: [{ t: "Conocer las facultades", h: "/facultades" }, { t: "Ver agenda", h: "/agenda" }],
   familias: [{ t: "Agendar visita", h: "/edificio#visita" }, { t: "Costos y becas", h: "/admision/costos" }],
   egresados: [{ t: "Mi perfil de obra", h: "/entrar?rol=egresado" }, { t: "Convocatorias", h: "/convocatorias" }],
   convocatorias: [{ t: "Mi perfil de obra", h: "/entrar?rol=egresado" }, { t: "Egresados", h: "/egresados" }],

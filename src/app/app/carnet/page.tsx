@@ -6,6 +6,7 @@ import Tecnica from "@/components/Tecnica";
 import Retrato from "@/components/Retrato";
 import { fac } from "@/lib/data";
 import { useLocal, ALUMNA, type Mov } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 
 const F = fac(ALUMNA.facultad)!;
 const fmt = (n: number) => `$ ${n.toFixed(2).replace(".", ",")}`;
@@ -26,8 +27,8 @@ export default function Carnet() {
     setMovs([{ id: crypto.randomUUID(), t, monto, fecha: new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short" }) }, ...movs].slice(0, 6));
   };
   const imprimir = () => {
-    if (saldo < 1.5) return setMsg("No te alcanza el saldo. Recarga con pago móvil.");
-    mov("Impresión riso · 30 copias", -1.5); setMsg("Pagaste 30 copias de riso.");
+    if (saldo < 1.5) { sonar(APP.carnetNo); return setMsg("No te alcanza el saldo. Recarga con pago móvil."); }
+    mov("Impresión riso · 30 copias", -1.5); setMsg("Pagaste 30 copias de riso."); sonar(APP.carnetSi);
   };
   return (
     <main className="dark" style={{ padding: "52px 20px 24px", minHeight: "100dvh" }}>
@@ -48,7 +49,7 @@ export default function Carnet() {
         </div>
         <p className="mo mut" style={{ textAlign: "center", fontSize: 9.5, marginTop: 10 }}>Torniquetes · préstamos · pagos · tótems de ruta · cambia cada 30 s</p>
         <div style={{ display: "flex", justifyContent: "center", marginTop: 12 }}>
-          <button className="mo" onClick={() => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: ALUMNA.id }); bc.close(); setMsg("Listo: el tótem muestra tu ruta. En el edificio basta con acercar este QR al lector."); }} style={{ border: "1px solid #fff", padding: "10px 14px", fontSize: 10.5 }}>Acercar al tótem · demo</button>
+          <button className="mo" onClick={() => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: ALUMNA.id }); bc.close(); sonar(APP.carnetSi); setMsg("Listo: el tótem muestra tu ruta. En el edificio basta con acercar este QR al lector."); }} style={{ border: "1px solid #fff", padding: "10px 14px", fontSize: 10.5 }}>Acercar al tótem · demo</button>
         </div>
         <p className="mo" style={{ fontSize: 10, color: F.color, padding: "16px 18px 8px" }}>{F.n} · {F.nombre}</p>
         <Tecnica tec={F.tec} color={F.color} cols={9} rows={2} seed={31} style={{ width: "100%", aspectRatio: "9/2", display: "block" }} />
@@ -63,7 +64,7 @@ export default function Carnet() {
           <div style={{ border: "1px solid #fff", padding: 12, marginTop: 12 }}>
             <p style={{ fontSize: 13.5 }}>Elige un monto. En la versión real, el banco confirma el pago móvil.</p>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 6, marginTop: 10 }}>
-              {[5, 10, 20].map((m) => <button key={m} className="mo" onClick={() => { mov("Recarga pago móvil", m); setRecarga(false); setMsg(`Recargaste ${fmt(m)}.`); }} style={{ border: "1px solid #fff", padding: "12px 0" }}>{fmt(m)}</button>)}
+              {[5, 10, 20].map((m) => <button key={m} className="mo" onClick={() => { mov("Recarga pago móvil", m); setRecarga(false); setMsg(`Recargaste ${fmt(m)}.`); sonar(APP.aviso); }} style={{ border: "1px solid #fff", padding: "12px 0" }}>{fmt(m)}</button>)}
             </div>
           </div>
         )}

@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Rol from "../../Rol";
 import { useLocal } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 import { CONVOCATORIAS } from "@/lib/contenido";
 import { EGRESADA } from "@/lib/portales";
 
@@ -23,7 +24,7 @@ export default function ConvocatoriasEgresado() {
           <Link href={`/convocatorias/${c.slug}`} className="sc" style={{ fontSize: 22, display: "block", marginTop: 4 }}>{c.titulo}</Link>
           <p style={{ fontSize: 14, marginTop: 6, color: "var(--body)" }}>{c.resumen}</p>
           {post[c.slug] ? <p className="mo" style={{ fontSize: 10.5, marginTop: 10, borderLeft: "3px solid var(--cod)", paddingLeft: 8 }}>Postulaste con tu perfil de obra</p>
-            : <button className="btn btn-ink" style={{ marginTop: 12, width: "100%" }} onClick={() => setPost({ ...post, [c.slug]: true })}><span>Postular con mi perfil</span><span>→</span></button>}
+            : <button className="btn btn-ink" style={{ marginTop: 12, width: "100%" }} onClick={() => { setPost({ ...post, [c.slug]: true }); sonar(APP.aviso); }}><span>Postular con mi perfil</span><span>→</span></button>}
         </article>
       ))}
     </Rol>

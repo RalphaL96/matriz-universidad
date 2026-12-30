@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Rol from "../../Rol";
 import { useLocal } from "@/lib/store";
+import { APP, entrega, sonar } from "@/lib/sonar";
 import { POR_CRITICAR, ETIQUETAS_CRITICA, type PorCriticar } from "@/lib/portales";
 
 type Critica = { texto: string; tags: string[]; accion: "critica" | "otra" | "tiraje"; fecha: string };
@@ -52,7 +53,7 @@ export default function DocentePruebas() {
 function Detalle({ p, hecha, volver, guardar }: { p: PorCriticar; hecha?: Critica; volver: () => void; guardar: (c: Critica) => void }) {
   const [texto, setTexto] = useState(hecha?.texto ?? "");
   const [tags, setTags] = useState<string[]>(hecha?.tags ?? []);
-  const fin = (accion: Critica["accion"]) => guardar({ texto, tags, accion, fecha: new Date().toISOString() });
+  const fin = (accion: Critica["accion"]) => { guardar({ texto, tags, accion, fecha: new Date().toISOString() }); sonar(accion === "tiraje" ? entrega("pigmento") : APP.aviso); }; // sus alumnos son de Pigmento
   return (
     <main style={{ paddingBottom: 24 }}>
       <div style={{ position: "relative", background: "var(--ink)" }}>

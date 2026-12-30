@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useRef, useState } from "react";
 import { OBRAS, fac } from "@/lib/data";
 import { useLocal, type PruebaLocal } from "@/lib/store";
+import { APP, entrega, sonar } from "@/lib/sonar";
 
 const O = OBRAS[0];
 const F = fac(O.facultad)!;
@@ -37,7 +38,7 @@ export default function Obra() {
     const fecha = new Date().toLocaleDateString("es-VE", { day: "2-digit", month: "short" });
     try { setExtra([...extra, { n, fecha, img: foto, nota: nota.trim() || undefined }]); }
     catch { return setErr("No hay espacio para la foto en este teléfono. Prueba con una más pequeña."); }
-    setNueva(false); setFoto(undefined); setNota(""); setErr(""); setAbierta(n);
+    setNueva(false); setFoto(undefined); setNota(""); setErr(""); setAbierta(n); sonar(APP.aviso);
   };
 
   return (
@@ -87,7 +88,7 @@ export default function Obra() {
       ) : (
         <div className="mo" style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginTop: 14 }}>
           <button onClick={() => setNueva(true)} style={{ border: "1px solid #fff", padding: "14px 10px", fontSize: 11, textAlign: "left" }} disabled={tiraje}>+ Nueva prueba</button>
-          <button onClick={() => setTiraje(!tiraje)} style={{ background: tiraje ? "transparent" : F.color, color: tiraje ? "#fff" : "var(--ink)", border: tiraje ? "1px solid #fff" : 0, padding: "14px 10px", fontSize: 11, textAlign: "left" }}>{tiraje ? "Reabrir pruebas" : "Marcar tiraje →"}</button>
+          <button onClick={() => { setTiraje(!tiraje); if (!tiraje) sonar(entrega(F.id)); }} style={{ background: tiraje ? "transparent" : F.color, color: tiraje ? "#fff" : "var(--ink)", border: tiraje ? "1px solid #fff" : 0, padding: "14px 10px", fontSize: 11, textAlign: "left" }}>{tiraje ? "Reabrir pruebas" : "Marcar tiraje →"}</button>
         </div>
       )}
 

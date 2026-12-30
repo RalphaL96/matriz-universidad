@@ -5,6 +5,7 @@ import Rol from "../../Rol";
 import Tecnica from "@/components/Tecnica";
 import { FACULTADES, fac, type FacId } from "@/lib/data";
 import { useLocal } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 
 // Red de egresados: quién está haciendo qué, a quién escribirle, y la bolsa de trabajo entre egresados.
 // Personas y estudios de ejemplo (prototipo de tesis).
@@ -55,7 +56,7 @@ export default function Red() {
                   <p className="mo mut" style={{ fontSize: 9.5, marginTop: 2 }}>{e.carrera} · {e.prom} · {e.ciudad}</p>
                   <p style={{ fontSize: 13, marginTop: 4 }}>{e.hace}</p>
                 </div>
-                <button onClick={() => setEscritos(escritos.includes(e.id) ? escritos : [...escritos, e.id])} className="mo" style={{ fontSize: 10, borderBottom: "1px solid var(--ink)", alignSelf: "start", marginTop: 4 }}>{escritos.includes(e.id) ? "Escrito ✓" : "Escribir"}</button>
+                <button onClick={() => { if (escritos.includes(e.id)) return; setEscritos([...escritos, e.id]); sonar(APP.aviso); }} className="mo" style={{ fontSize: 10, borderBottom: "1px solid var(--ink)", alignSelf: "start", marginTop: 4 }}>{escritos.includes(e.id) ? "Escrito ✓" : "Escribir"}</button>
               </div>
             );
           })}
@@ -71,7 +72,7 @@ export default function Red() {
                 <p className="mo mut" style={{ fontSize: 9.5 }}>{b.de} · {f.nombre}</p>
                 <p className="sc" style={{ fontSize: 20, marginTop: 6 }}>{b.busca}</p>
                 <p className="mo" style={{ fontSize: 10, marginTop: 6 }}>{b.cuando}</p>
-                <button onClick={() => setEscritos(escritos.includes(b.id) ? escritos : [...escritos, b.id])} className="btn btn-ink" style={{ width: "100%", marginTop: 12 }}><span>{escritos.includes(b.id) ? "Te postulaste" : "Me interesa"}</span><span>{escritos.includes(b.id) ? "✓" : "→"}</span></button>
+                <button onClick={() => { if (escritos.includes(b.id)) return; setEscritos([...escritos, b.id]); sonar(APP.aviso); }} className="btn btn-ink" style={{ width: "100%", marginTop: 12 }}><span>{escritos.includes(b.id) ? "Te postulaste" : "Me interesa"}</span><span>{escritos.includes(b.id) ? "✓" : "→"}</span></button>
               </div>
             );
           })}

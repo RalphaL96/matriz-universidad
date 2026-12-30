@@ -2,6 +2,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import Momento from "@/components/Momento";
+import { APP, sonar } from "@/lib/sonar";
 
 export const ROLES = [
   { id: "aspirante", t: "Aspirante", d: "Estado de tu postulación y tu entrevista", h: "/app/postulacion", c: "var(--luz)" },
@@ -17,7 +18,7 @@ export default function Roles() {
   return (
     <Momento id="entrar-roles" style={{ marginTop: 40, display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 16 }}>
       {ROLES.map((x) => (
-        <button key={x.id} onClick={() => { localStorage.setItem("um-rol", x.id); r.push(x.h); }} style={{ textAlign: "left", borderTop: `3px solid ${x.c}`, padding: "16px 0", outline: sel === x.id ? `1px solid ${x.c}` : undefined, outlineOffset: 6 }}>
+        <button key={x.id} onClick={() => { localStorage.setItem("um-rol", x.id); sonar(APP.entrar); r.push(x.h); }} style={{ textAlign: "left", borderTop: `3px solid ${x.c}`, padding: "16px 0", outline: sel === x.id ? `1px solid ${x.c}` : undefined, outlineOffset: 6 }}>
           <span className="sa" style={{ fontSize: 40, display: "block" }}>{x.t}</span>
           <span className="lead" style={{ display: "block", marginTop: 8 }}>{x.d}</span>
           <span className="mo" style={{ display: "block", marginTop: 14, color: x.c }}>Entrar →</span>

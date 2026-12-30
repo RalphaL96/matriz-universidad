@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import UM from "@/components/UM";
 import Icon from "@/components/Icon";
+import { InterruptorSonido } from "@/components/Sonido";
 import { useLocal, ALUMNA, ENTRANTE, hhmm, type Reserva } from "@/lib/store";
 
 type Momento = "Matriz" | "Prueba" | "Tiraje";
@@ -41,7 +42,7 @@ export default function Hoy() {
     <main style={{ padding: "52px 20px 24px" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <Link href="/" aria-label="Ir a la web"><UM width={44} /></Link>
-        <span className="mo mut" style={{ fontSize: 11 }}>{fecha}</span>
+        <span style={{ display: "flex", alignItems: "center", gap: 14 }}><span className="mo mut" style={{ fontSize: 11 }}>{fecha}</span><InterruptorSonido /></span>
       </div>
       <h1 className="sa" style={{ fontSize: 40, marginTop: 24 }}>Hola, {quien.nombre.split(" ")[0]}</h1>
       <div role="tablist" aria-label="Momento del alumno" style={{ display: "flex", gap: 4, marginTop: 14 }}>

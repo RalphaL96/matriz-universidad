@@ -1,6 +1,7 @@
 "use client";
 import Rol from "../../Rol";
 import { useLocal } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 import { ENCARGOS } from "@/lib/portales";
 
 // Encargos: lo que las empresas piden por vinculación. Aceptar abre la conversación; nadie ve tus datos
@@ -21,8 +22,8 @@ export default function Encargos() {
             <p className="mo" style={{ fontSize: 10.5, marginTop: 10, borderLeft: "3px solid var(--cod)", paddingLeft: 8 }}>{resp[e.id] === "si" ? "Aceptado · vinculación te pone en contacto en 48 h" : "Declinado · se lo avisamos con amabilidad"}</p>
           ) : (
             <div style={{ display: "flex", gap: 8, marginTop: 12 }}>
-              <button className="btn btn-ink" style={{ flex: 1, padding: "10px 12px" }} onClick={() => setResp({ ...resp, [e.id]: "si" })}>Me interesa</button>
-              <button className="btn btn-line" style={{ flex: 1, padding: "10px 12px" }} onClick={() => setResp({ ...resp, [e.id]: "no" })}>Ahora no</button>
+              <button className="btn btn-ink" style={{ flex: 1, padding: "10px 12px" }} onClick={() => { setResp({ ...resp, [e.id]: "si" }); sonar(APP.aviso); }}>Me interesa</button>
+              <button className="btn btn-line" style={{ flex: 1, padding: "10px 12px" }} onClick={() => { setResp({ ...resp, [e.id]: "no" }); sonar(APP.aviso); }}>Ahora no</button>
             </div>
           )}
         </article>

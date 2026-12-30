@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { CHIPS } from "@/lib/nfc";
 import { nv } from "@/lib/texto";
-import SonidoOnda from "./SonidoOnda";
 
 export function generateStaticParams() { return CHIPS.map((c) => ({ chip: c.id })); }
 export async function generateMetadata({ params }: PageProps<"/nfc/[chip]">) {
@@ -21,7 +20,7 @@ async function Contenido({ params }: { params: Promise<{ chip: string }> }) {
       <p className="mo mut">Manual de marca · {c.folio}</p>
       {c.video
         ? <video src={`/nfc/${c.id}.mp4`} poster={`/nfc/${c.id}.jpg`} width={c.video.ancho} height={c.video.alto} controls autoPlay muted loop playsInline aria-label={c.titulo} style={{ display: "block", width: "100%", height: "auto", maxHeight: "66dvh", objectFit: "contain", objectPosition: "left" }} />
-        : <SonidoOnda />}
+        : null}
       <div style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", alignItems: "end" }}>
         <div>
           <h1 className="sa" style={{ fontSize: "clamp(32px, 5vw, 64px)" }}>{nv(c.titulo)}</h1>

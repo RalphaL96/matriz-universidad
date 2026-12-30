@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { fac } from "@/lib/data";
 import { useLocal, hhmm, type Reserva } from "@/lib/store";
+import { APP, listo, sonar } from "@/lib/sonar";
 
 type Cert = "ok" | "pend" | "lock" | "none";
 const F = fac("pigmento")!;
@@ -35,6 +36,7 @@ export default function Taller() {
     const desde = Math.min(...sel), hasta = Math.max(...sel) + 1;
     setReservas((r) => [...r, { id: crypto.randomUUID(), maquina: maq, dia, desde, hasta }]);
     setMsg(`Reservado: ${maq}, ${dia}, ${hhmm(desde)} a ${hhmm(hasta)}. Lo ves en Hoy.`);
+    sonar(listo(F.id));
     setSel([]);
   };
   const chip = (s: Cert) =>
@@ -96,7 +98,7 @@ export default function Taller() {
             {cert[maq] === "lock" ? "Esta máquina pide la certificación de nivel 2. Primero aprueba el nivel 1 de tu taller." : cert[maq] === "pend" ? "Ya estás inscrita en la inducción. Al aprobar la prueba podrás reservar." : "Para reservar necesitas la inducción y la prueba de esta máquina."}
           </p>
           {(cert[maq] ?? "none") === "none" && (
-            <button className="btn btn-ink" style={{ marginTop: 14, width: "100%" }} onClick={() => setCert({ ...cert, [maq]: "pend" })}><span>Inscribirme en la inducción</span><span>→</span></button>
+            <button className="btn btn-ink" style={{ marginTop: 14, width: "100%" }} onClick={() => { setCert({ ...cert, [maq]: "pend" }); sonar(APP.aviso); }}><span>Inscribirme en la inducción</span><span>→</span></button>
           )}
         </section>
       )}

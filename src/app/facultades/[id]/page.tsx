@@ -10,6 +10,7 @@ import Momento from "@/components/Momento";
 import Siguiente from "@/components/Siguiente";
 import { TOMAS_FACULTAD } from "@/lib/tomas";
 import { nv } from "@/lib/texto";
+import { Voz } from "@/components/Sonido";
 
 export function generateStaticParams() { return FACULTADES.map((f) => ({ id: f.id })); }
 export async function generateMetadata({ params }: PageProps<"/facultades/[id]">) {
@@ -49,9 +50,10 @@ export default async function FacultadPage({ params }: PageProps<"/facultades/[i
               <Link href={`/admision/postular?facultad=${f.id}`} className="btn" style={{ background: f.color, color: "var(--ink)", marginTop: 28, width: "100%" }}><span>Postular a {f.nombre}</span><span>→</span></Link>
             </div>
           </Momento>
-          <div className="wrap" style={{ display: "flex", alignItems: "center", gap: 24, marginTop: 28 }}>
+          <div className="wrap" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 24, marginTop: 28 }}>
             <div style={{ display: "flex", gap: 2 }}>{control.map((c) => <span key={c} style={{ width: 22, height: 22, background: c }} />)}</div>
             <span className="mo mut hide-m" style={{ fontSize: 11 }}>Barra de control · {f.tecnica} · 26 × 9 celdas</span>
+            <Voz fac={f.id} nombre={f.nombre} />
           </div>
           <dl className="mo wrap" style={{ display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between", marginTop: 28 }}>
             <div style={{ borderTop: "1px solid rgba(255,255,255,.35)", paddingTop: 14, width: "100%", display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "space-between" }}>
