@@ -25,6 +25,11 @@ export default function Universidad() {
             ))}
           </div>
         </section>
+        <section className="wrap" id="sonido" style={{ paddingBottom: 56 }}>
+          <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Cómo suena</h2>
+          <p className="lead" style={{ maxWidth: 640 }}>El UM también se lee como una partitura. Seis trazos son seis notas, y con ellas suenan los timbres, los avisos y la campaña.</p>
+          <Link className="btn btn-ink" href="/sonido" style={{ marginTop: 24 }}><span>Escuchar la universidad</span><span>→</span></Link>
+        </section>
         <section className="wrap" id="autoridades" style={{ paddingBottom: 56 }}>
           <h2 className="sc" style={{ fontSize: 36, marginBottom: 16 }}>Autoridades</h2>
           <p className="lead">Rectorado, cinco decanatos (uno por facultad) y la secretaría académica. Nombres por definir en esta etapa del proyecto.</p>

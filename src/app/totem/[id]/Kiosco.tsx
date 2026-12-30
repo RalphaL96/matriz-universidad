@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Totem from "@/components/Totem";
+import { APP, sonar } from "@/lib/sonar";
 import { ALUMNOS, TOTEMS, ORDEN, sala } from "@/lib/mapa";
 
 export default function Kiosco({ id }: { id: string }) {
@@ -16,7 +17,7 @@ export default function Kiosco({ id }: { id: string }) {
     const f = () => setK(Math.min((window.innerHeight - 32) / 1920, (window.innerWidth - (window.innerWidth > 900 ? 380 : 36)) / 1080));
     f(); window.addEventListener("resize", f); return () => window.removeEventListener("resize", f);
   }, [captura]);
-  const tarjeta = (a: string) => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: a, totem: id }); bc.close(); };
+  const tarjeta = (a: string) => { const bc = new BroadcastChannel("um-totem"); bc.postMessage({ alumno: a, totem: id }); bc.close(); sonar(APP.carnetSi); };
   if (captura) return <Totem id={id} captura inicial={{ alumno: q.get("alumno") ?? undefined, a: q.get("a") ?? undefined }} congelar={q.get("t") ? Number(q.get("t")) : undefined} />;
   return (
     <div style={{ minHeight: "100dvh", background: "#1c1c22", display: "flex", flexWrap: "wrap", gap: 24, justifyContent: "center", alignItems: "flex-start", padding: 16 }}>

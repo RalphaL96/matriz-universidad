@@ -3,10 +3,15 @@
 export type Grupo = "molde" | "taller" | "voces";
 export type Sonido = { grupo: Grupo; nombre: string; uso: string; tomas: { id: string; toma: string }[] };
 
-export const GRUPOS: { id: Grupo; titulo: string; texto: string }[] = [
-  { id: "molde", titulo: "Molde", texto: "Madera y metal golpeados con mazo. Los timbres y avisos de todos los días." },
-  { id: "taller", titulo: "Taller", texto: "Prensa, rasero y barras de metal. La campaña, las funciones y los eventos." },
-  { id: "voces", titulo: "Las cinco voces", texto: "Cada facultad toca el motivo con su instrumento y al final pone la nota que falta." },
+export const GRUPOS: { id: Grupo; corto: string; titulo: string; texto: string }[] = [
+  { id: "molde", corto: "Día a día", titulo: "Molde", texto: "Madera y metal golpeados con mazo. Los timbres y avisos de todos los días." },
+  { id: "taller", corto: "Eventos", titulo: "Taller", texto: "Prensa, rasero y barras de metal. La campaña, las funciones y los eventos." },
+  { id: "voces", corto: "Facultades", titulo: "Las cinco voces", texto: "Cada facultad toca el motivo con su instrumento y al final pone la nota que falta." },
+];
+
+export const VIDEOS = [
+  { id: "firma", nombre: "La firma en movimiento", uso: "Cada golpe cae en un cambio de imagen, y cada facultad suena cuando llena el signo.", ancho: 1920, alto: 1080 },
+  { id: "tunel", nombre: "El túnel de llegada", uso: "El recorrido visto desde la ventana del tren, hasta el aviso de la estación Matriz.", ancho: 1280, alto: 720 },
 ];
 
 export const SONIDOS: Sonido[] = [

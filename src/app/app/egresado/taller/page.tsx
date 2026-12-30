@@ -2,7 +2,8 @@
 import { useState } from "react";
 import Rol from "../../Rol";
 import { useLocal } from "@/lib/store";
-import { TALLER_EGRESADO as T } from "@/lib/portales";
+import { listo, sonar } from "@/lib/sonar";
+import { EGRESADA, TALLER_EGRESADO as T } from "@/lib/portales";
 
 type R = { id: string; maq: string; dia: string; horas: number };
 const fmt = (n: number) => `$ ${n.toFixed(2).replace(".", ",")}`;
@@ -16,7 +17,7 @@ export default function TallerEgresado() {
   const [res, setRes] = useLocal<R[]>("um-egr-reservas", []);
   const [saldo, setSaldo] = useLocal<number>("um-egr-saldo", 30);
   const costo = horas * T.precioHora;
-  const reservar = () => { if (costo > saldo) return; setSaldo(saldo - costo); setRes([{ id: crypto.randomUUID(), maq, dia, horas }, ...res]); };
+  const reservar = () => { if (costo > saldo) return; setSaldo(saldo - costo); setRes([{ id: crypto.randomUUID(), maq, dia, horas }, ...res]); sonar(listo(EGRESADA.fac)); };
   return (
     <Rol rol="Egresada · Taller de los sábados" color="var(--cod)">
       <h1 className="sa" style={{ fontSize: 40, marginTop: 8 }}>Taller</h1>

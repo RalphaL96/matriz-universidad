@@ -7,6 +7,7 @@ import Link from "next/link";
 import Mapa3D from "@/components/Mapa3D";
 import Icon from "@/components/Icon";
 import { ALUMNA } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 import { ALUMNOS, COLOR, SALAS, TOTEMS, ORDEN, ruta as calcular, sala } from "@/lib/mapa";
 
 type Detector = { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> };
@@ -42,7 +43,7 @@ export default function Ruta() {
       while (vivo) {
         const r = await det.detect(video.current).catch(() => []);
         const m = r.map((x) => x.rawValue.match(/desde=([A-Z0-9]+-[OE])/)).find(Boolean);
-        if (m) { setEscaneando(false); ir({ desde: m[1] }); break; }
+        if (m) { setEscaneando(false); sonar(APP.carnetSi); ir({ desde: m[1] }); break; }
         await new Promise((ok) => setTimeout(ok, 250));
       }
     }).catch(() => { setAviso("Sin permiso de cámara. Elige el tótem en la lista."); setEscaneando(false); });
@@ -89,7 +90,7 @@ export default function Ruta() {
           )}
           {aviso && <p role="status" className="mo" style={{ fontSize: 11, marginTop: 10 }}>{aviso}</p>}
           <label className="mo mut" style={{ display: "block", fontSize: 10, marginTop: 16 }}>O elige dónde estás
-            <select defaultValue="" onChange={(e) => e.target.value && ir({ desde: e.target.value })} style={{ display: "block", width: "100%", marginTop: 6, padding: 10, border: "1px solid var(--ink)", background: "transparent", fontFamily: "Geist", color: "var(--ink)" }}>
+            <select defaultValue="" onChange={(e) => { if (e.target.value) { sonar(APP.carnetSi); ir({ desde: e.target.value }); } }} style={{ display: "block", width: "100%", marginTop: 6, padding: 10, border: "1px solid var(--ink)", background: "transparent", fontFamily: "Geist", color: "var(--ink)" }}>
               <option value="">Nivel y núcleo</option>
               {TOTEMS.map((t) => <option key={t.id} value={t.id}>{t.lv} · núcleo {t.nucleo === "O" ? "oeste" : "este"}</option>)}
             </select>

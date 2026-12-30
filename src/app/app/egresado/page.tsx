@@ -4,6 +4,7 @@ import { useState } from "react";
 import Rol from "../Rol";
 import { OBRA_EGRESADA, fac, nPruebas } from "@/lib/data";
 import { useLocal } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 import { ObraImg } from "@/components/ObraCard";
 import { EGRESADA, ENCARGO_TIPOS, ENCARGOS } from "@/lib/portales";
 
@@ -50,7 +51,7 @@ export default function Egresado() {
           <label className="mo mut" style={{ fontSize: 10.5 }}>Título<input value={form.titulo} onChange={(e) => setForm({ ...form, titulo: e.target.value })} style={{ display: "block", width: "100%", border: 0, borderBottom: "1px solid var(--ink)", fontSize: 16, padding: "6px 0", background: "transparent", fontFamily: "inherit" }} /></label>
           <label className="mo mut" style={{ fontSize: 10.5, display: "block", marginTop: 10 }}>Año<input value={form.anio} onChange={(e) => setForm({ ...form, anio: e.target.value })} inputMode="numeric" style={{ display: "block", width: "100%", border: 0, borderBottom: "1px solid var(--ink)", fontSize: 16, padding: "6px 0", background: "transparent", fontFamily: "inherit" }} /></label>
           <label className="btn btn-line" style={{ marginTop: 12, width: "100%" }}><span>{form.img ? "Foto lista" : "Subir una foto"}</span><span>＋</span><input type="file" accept="image/*" hidden onChange={(e) => leer(e.target.files?.[0])} /></label>
-          <button className="btn btn-ink" style={{ marginTop: 8, width: "100%" }} disabled={!form.titulo.trim()} onClick={() => { setNuevas([...nuevas, form]); setForm(null); }}><span>Sumar a mi perfil</span><span>→</span></button>
+          <button className="btn btn-ink" style={{ marginTop: 8, width: "100%" }} disabled={!form.titulo.trim()} onClick={() => { setNuevas([...nuevas, form]); setForm(null); sonar(APP.aviso); }}><span>Sumar a mi perfil</span><span>→</span></button>
         </div>
       ) : <button className="btn btn-line" style={{ marginTop: 12, width: "100%" }} onClick={() => setForm({ titulo: "", anio: "2027" })}><span>Sumar una obra nueva</span><span>＋</span></button>}
 

@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import QRCode from "qrcode";
 import { fac } from "@/lib/data";
 import { useLocal, hhmm, ALUMNA, type Reserva } from "@/lib/store";
+import { listo, sonar } from "@/lib/sonar";
 
 // Reservar una máquina paso a paso: 1 máquina → 2 día → 3 hora → 4 listo.
 // Cada paso se puede abrir por URL (?paso=2&maq=Serigrafía&dia=J 14&h=4-7) para las capturas del manual.
@@ -49,6 +50,7 @@ export default function Reservar() {
   const confirmar = () => {
     setReservas((r) => [...r, { id: crypto.randomUUID(), maquina: maq, dia, desde: Math.min(...sel), hasta: Math.max(...sel) + 1 }]);
     setPaso(4);
+    sonar(listo(F.id));
   };
   const m = F.maquinas.find((x) => x.nombre === maq);
   const diaLargo = DIAS.find(([k]) => k === dia)?.[1] ?? "";

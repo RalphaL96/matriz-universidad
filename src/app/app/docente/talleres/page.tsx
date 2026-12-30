@@ -1,6 +1,7 @@
 "use client";
 import Rol from "../../Rol";
 import { useLocal } from "@/lib/store";
+import { APP, sonar } from "@/lib/sonar";
 import { DOCENTE, MAQUINAS, RESERVAS_POR_APROBAR, CERTIFICACIONES_POR_FIRMAR, type Maquina } from "@/lib/portales";
 
 const PUNTO: Record<Maquina["estado"], string> = { libre: "var(--cod)", "en uso": "var(--ond)", mantenimiento: "var(--mat)" };
@@ -10,7 +11,7 @@ const PUNTO: Record<Maquina["estado"], string> = { libre: "var(--cod)", "en uso"
 export default function DocenteTalleres() {
   const [aprob, setAprob] = useLocal<Record<string, string>>("um-doc-aprob", {});
   const [fallas, setFallas] = useLocal<Record<string, boolean>>("um-doc-fallas", {});
-  const marcar = (id: string, v: string) => setAprob({ ...aprob, [id]: v });
+  const marcar = (id: string, v: string) => { setAprob({ ...aprob, [id]: v }); sonar(APP.aviso); };
   return (
     <Rol rol={`Docente · ${DOCENTE.taller}`} color="var(--ond)">
       <h1 className="sa" style={{ fontSize: 40, marginTop: 8 }}>Talleres</h1>
@@ -25,7 +26,7 @@ export default function DocenteTalleres() {
               <span><span style={{ fontSize: 15, display: "block" }}>{m.nombre}</span>
                 <span className="mo mut" style={{ fontSize: 10, display: "block", marginTop: 2 }}>{estado}{estado === "en uso" ? ` · ${m.quien} hasta ${m.hasta}` : estado === "mantenimiento" ? (fallas[m.id] ? " · reportada por ti" : ` · hasta el ${m.hasta}`) : ""}</span></span>
               {m.estado !== "mantenimiento" && (
-                <button className="mo" onClick={() => setFallas({ ...fallas, [m.id]: !fallas[m.id] })} style={{ fontSize: 10, border: "1px solid var(--ink)", padding: "6px 8px" }}>{fallas[m.id] ? "Ya funciona" : "Reportar falla"}</button>
+                <button className="mo" onClick={() => { setFallas({ ...fallas, [m.id]: !fallas[m.id] }); sonar(APP.aviso); }} style={{ fontSize: 10, border: "1px solid var(--ink)", padding: "6px 8px" }}>{fallas[m.id] ? "Ya funciona" : "Reportar falla"}</button>
               )}
             </li>
           );
